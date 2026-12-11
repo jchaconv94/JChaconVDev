@@ -146,15 +146,17 @@ export default function App() {
     setTimeout(() => setCoffeeToast(false), 2000);
   };
 
-  // Comic speech cloud bubble tracks Jordan's head across all 6 AI-generated scenes
+  // Comic speech cloud bubble anchored by bottom% directly above Jordan's hair crown in all 6 scenes
   const bubblePos =
     currentPose === 'server'
-      ? { left: '26%', top: '19%', tail: 'tail-left' }
+      ? { left: '23%', bottom: '67%', tail: 'tail-left' }
       : currentPose === 'hardware'
-      ? { left: '40%', top: '23%', tail: 'tail-center' }
+      ? { left: '40.5%', bottom: '63.5%', tail: 'tail-center' }
       : currentPose === 'automation'
-      ? { left: '72%', top: '22%', tail: 'tail-right' }
-      : { left: '49.5%', top: '22%', tail: 'tail-center' };
+      ? { left: '71.5%', bottom: '63%', tail: 'tail-center' }
+      : currentPose === 'mobile'
+      ? { left: '50.5%', bottom: '68%', tail: 'tail-center' }
+      : { left: '51%', bottom: '67.5%', tail: 'tail-center' };
 
   const POSE_FRAMES: { pose: CharacterPose; src: string; alt: string }[] = [
     { pose: 'idle', src: roomIdleImg, alt: 'Jordan Chacón en su estudio 16-bit — Bienvenida' },
@@ -387,7 +389,7 @@ export default function App() {
               </div>
             </div>
 
-            {/* COMIC SPEECH CLOUD BUBBLE ABOVE JORDAN'S HEAD (BOTH DESKTOP & MOBILE!) */}
+            {/* COMIC SPEECH CLOUD BUBBLE DIRECTLY ABOVE JORDAN'S HEAD (BOTH DESKTOP & MOBILE!) */}
             {!activeModalTab && !notebookOpen && (
               <>
                 {/* Active service bubble — visible on BOTH desktop and mobile */}
@@ -395,7 +397,7 @@ export default function App() {
                   <div
                     id="jordan-speech-bubble"
                     key={activeService.id}
-                    style={{ left: bubblePos.left, top: bubblePos.top }}
+                    style={{ left: bubblePos.left, bottom: bubblePos.bottom }}
                     className={`speech-cloud-bubble ${bubblePos.tail} absolute z-25 pointer-events-none anim-bubble-pop px-2.5 py-1 md:px-4 md:py-1.5 font-tech font-bold text-[10px] sm:text-xs md:text-[13px] max-w-[70%] sm:max-w-none text-center leading-tight`}
                   >
                     <span>{activeService.speechBubble}</span>
@@ -406,7 +408,7 @@ export default function App() {
                 {!activeService && (
                   <div
                     id="jordan-mobile-greeting-bubble"
-                    style={{ left: '50%', top: '16%' }}
+                    style={{ left: '50.5%', bottom: '67.5%' }}
                     className="md:hidden speech-cloud-bubble tail-center absolute z-25 pointer-events-none anim-bubble-pop px-2.5 py-1 font-tech font-bold text-[10px] whitespace-nowrap leading-tight"
                   >
                     <span>¡Hola! Elige un servicio abajo</span>

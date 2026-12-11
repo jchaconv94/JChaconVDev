@@ -39,6 +39,9 @@ import {
   Pin,
   CheckSquare,
   Lightbulb,
+  Award,
+  Briefcase,
+  GraduationCap,
 } from 'lucide-react';
 import jordanPortraitImg from '../assets/jordan-neon-portrait.webp';
 import {
@@ -750,10 +753,11 @@ export function MenuModalWindow({
         )}
 
         {/* ==============================================================
-            TAB 4: SOBRE MÍ (CLEAN, COMPLETE, ALL SOCIAL LINKS PRESERVED)
+            TAB 4: SOBRE MÍ (COMPLETE CV PROFILE, AWARDS, TIMELINE & SOCIALS)
             ============================================================== */}
         {tab === 'sobre' && (
           <div className="space-y-4">
+            {/* Hero Profile Card */}
             <div className="flex flex-col sm:flex-row items-start gap-4 bg-[#0b1126] border-2 border-[#2a3a6d] p-4">
               <img
                 src={jordanPortraitImg}
@@ -763,6 +767,9 @@ export function MenuModalWindow({
               <div className="space-y-2 min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-block px-2.5 py-0.5 bg-[#162654] border border-[#38bdf8] font-tech font-bold text-[11px] text-[#67e8f9] uppercase">
+                    {ABOUT_PROFILE.cip}
+                  </span>
+                  <span className="inline-block px-2.5 py-0.5 bg-[#1b2e23] border border-[#22c55e] font-tech font-bold text-[11px] text-[#4ade80] uppercase">
                     {ABOUT_PROFILE.role}
                   </span>
                   <span className="inline-flex items-center gap-1 font-tech font-semibold text-xs text-[#ffc470]">
@@ -779,29 +786,15 @@ export function MenuModalWindow({
               </div>
             </div>
 
-            <div className="bg-[#0b1126] border-2 border-[#2a3a6d] p-4 space-y-2">
-              <div className="font-tech font-bold text-xs text-[#ffc470] uppercase flex items-center gap-1.5">
-                <Layers className="w-4 h-4" />
-                <span>EXPERIENCIA Y PRODUCTOS</span>
-              </div>
-              <ul className="space-y-2">
-                {ABOUT_PROFILE.highlights.map((hl, i) => (
-                  <li key={i} className="flex items-start gap-2 text-xs sm:text-[13px] text-[#dbe4fa] leading-relaxed">
-                    <CheckCircle2 className="w-4 h-4 text-[#4ade80] shrink-0 mt-0.5" />
-                    <span>{hl}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
+            {/* Key KPI Stats */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 bg-[#0b1126] border-2 border-[#2a3a6d]">
-                <div className="font-tech font-bold text-xl text-[#ffc470]">+5</div>
+                <div className="font-tech font-bold text-xl text-[#ffc470]">+8</div>
                 <div className="font-tech font-bold text-[11px] text-[#9eb0db]">AÑOS EXP</div>
               </div>
               <div className="p-3 bg-[#0b1126] border-2 border-[#2a3a6d]">
-                <div className="font-tech font-bold text-xl text-[#4ade80]">+50</div>
-                <div className="font-tech font-bold text-[11px] text-[#9eb0db]">PROYECTOS</div>
+                <div className="font-tech font-bold text-xl text-[#4ade80]">2.º</div>
+                <div className="font-tech font-bold text-[11px] text-[#9eb0db]">MINSA 2026</div>
               </div>
               <div className="p-3 bg-[#0b1126] border-2 border-[#2a3a6d]">
                 <div className="font-tech font-bold text-xl text-[#a78bfa]">
@@ -817,32 +810,100 @@ export function MenuModalWindow({
               </div>
             </div>
 
-            {/* All Social Links Preserved */}
-            <div className="flex flex-wrap items-center gap-2">
-              <a href={CONTACT_INFO.linkedin} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-cyan px-3 py-2 text-xs">
-                <Linkedin className="w-4 h-4" />
-                <span>LINKEDIN</span>
-              </a>
-              <a href={CONTACT_INFO.github} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-slate px-3 py-2 text-xs">
-                <Github className="w-4 h-4" />
-                <span>GITHUB</span>
-              </a>
-              <a href={CONTACT_INFO.youtube} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-slate px-3 py-2 text-xs">
-                <Youtube className="w-4 h-4 text-[#fb7185]" />
-                <span>YOUTUBE</span>
-              </a>
-              <a href={CONTACT_INFO.tiktok} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-slate px-3 py-2 text-xs">
-                <TiktokIcon className="w-4 h-4 text-[#f472b6]" />
-                <span>TIKTOK</span>
-              </a>
-              <a href={CONTACT_INFO.facebook} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-slate px-3 py-2 text-xs">
-                <Facebook className="w-4 h-4 text-[#60a5fa]" />
-                <span>FACEBOOK</span>
-              </a>
-              <a href={buildWhatsAppUrl()} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-emerald px-3 py-2 text-xs">
-                <WhatsappIcon className="w-4 h-4" />
-                <span>WHATSAPP</span>
-              </a>
+            {/* Awards & Impact Highlights */}
+            <div className="bg-[#0b1126] border-2 border-[#2a3a6d] p-4 space-y-2">
+              <div className="font-tech font-bold text-xs text-[#ffc470] uppercase flex items-center gap-1.5">
+                <Award className="w-4 h-4" />
+                <span>LOGROS Y RECONOCIMIENTOS DESTACADOS</span>
+              </div>
+              <ul className="space-y-2">
+                {ABOUT_PROFILE.highlights.map((hl, i) => (
+                  <li key={i} className="flex items-start gap-2 text-xs sm:text-[13px] text-[#dbe4fa] leading-relaxed">
+                    <CheckCircle2 className="w-4 h-4 text-[#4ade80] shrink-0 mt-0.5" />
+                    <span>{hl}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Career Timeline & Certifications (2 Columns on Desktop) */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <div className="lg:col-span-7 bg-[#0b1126] border-2 border-[#2a3a6d] p-4 space-y-3">
+                <div className="font-tech font-bold text-xs text-[#67e8f9] uppercase flex items-center gap-1.5">
+                  <Briefcase className="w-4 h-4" />
+                  <span>TRAYECTORIA PROFESIONAL (+8 AÑOS)</span>
+                </div>
+                <div className="space-y-2.5">
+                  {ABOUT_PROFILE.experience.map((exp, i) => (
+                    <div key={i} className="border-l-2 border-[#38bdf8] pl-3 space-y-0.5">
+                      <div className="flex flex-wrap items-center justify-between gap-1">
+                        <span className="font-tech font-bold text-xs text-[#fff7eb]">
+                          {exp.role}
+                        </span>
+                        <span className="font-tech font-bold text-[10px] text-[#ffc470] uppercase">
+                          {exp.period}
+                        </span>
+                      </div>
+                      <div className="text-[11px] text-[#67e8f9] font-medium">{exp.org}</div>
+                      <p className="text-[11px] sm:text-xs text-[#b8c7ea] leading-snug">
+                        {exp.summary}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 bg-[#0b1126] border-2 border-[#2a3a6d] p-4 space-y-3 flex flex-col justify-between">
+                <div className="space-y-2.5">
+                  <div className="font-tech font-bold text-xs text-[#ffc470] uppercase flex items-center gap-1.5">
+                    <GraduationCap className="w-4 h-4" />
+                    <span>FORMACIÓN Y CERTIFICACIONES</span>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {ABOUT_PROFILE.certifications.map((cert) => (
+                      <span
+                        key={cert}
+                        className="px-2 py-1 bg-[#141f44] border border-[#2d3e73] font-tech font-semibold text-[11px] text-[#dbe4fa]"
+                      >
+                        {cert}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* All Social Links Preserved */}
+                <div className="pt-3 border-t border-[#243261] space-y-2">
+                  <div className="font-tech font-bold text-[11px] text-[#9eb0db] uppercase">
+                    CONECTA CONMIGO
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <a href={CONTACT_INFO.linkedin} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-cyan px-2.5 py-1.5 text-[11px]">
+                      <Linkedin className="w-3.5 h-3.5" />
+                      <span>LINKEDIN</span>
+                    </a>
+                    <a href={CONTACT_INFO.github} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-slate px-2.5 py-1.5 text-[11px]">
+                      <Github className="w-3.5 h-3.5" />
+                      <span>GITHUB</span>
+                    </a>
+                    <a href={CONTACT_INFO.youtube} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-slate px-2.5 py-1.5 text-[11px]">
+                      <Youtube className="w-3.5 h-3.5 text-[#fb7185]" />
+                      <span>YOUTUBE</span>
+                    </a>
+                    <a href={CONTACT_INFO.tiktok} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-slate px-2.5 py-1.5 text-[11px]">
+                      <TiktokIcon className="w-3.5 h-3.5 text-[#f472b6]" />
+                      <span>TIKTOK</span>
+                    </a>
+                    <a href={CONTACT_INFO.facebook} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-slate px-2.5 py-1.5 text-[11px]">
+                      <Facebook className="w-3.5 h-3.5 text-[#60a5fa]" />
+                      <span>FACEBOOK</span>
+                    </a>
+                    <a href={buildWhatsAppUrl()} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-emerald px-2.5 py-1.5 text-[11px]">
+                      <WhatsappIcon className="w-3.5 h-3.5" />
+                      <span>WHATSAPP</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         )}

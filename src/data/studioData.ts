@@ -107,19 +107,58 @@ export const CONTACT_INFO = {
 
 export const ABOUT_PROFILE = {
   fullName: 'Ing. Jordan Chacón Villacís',
-  role: 'Ingeniero de Sistemas • Software, Apps Móviles & Automatización',
-  location: 'San Martín, Perú',
-  bio: 'Soy Ingeniero de Sistemas enfocado en construir software a medida, aplicativos móviles, automatización de procesos, redes, soporte técnico y seguridad informática. Desarrollo soluciones prácticas para negocios, comercios y el sector salud.',
+  cip: 'CIP N.º 263541',
+  role: 'Ingeniero de Sistemas Colegiado • Egresado Maestría en TI',
+  location: 'Rioja, San Martín, Perú',
+  bio: 'Ingeniero de Sistemas colegiado y habilitado (CIP N.º 263541), egresado de la Maestría en Ciencias con mención en Tecnologías de la Información (UNSM) y 1.er puesto (Quinto Superior) en la UCV Tarapoto. Cuento con más de 8 años de experiencia en desarrollo de software, gestión de TI, soporte tecnológico y transformación digital en el sector público y privado.',
   highlights: [
-    'Creador de aplicativos propios en producción: Yupana + Yupana POS (Yape/Plin y facturación), Khipuy (finanzas), Pagadia (tarjetas de crédito) y Tenlo (documentos personales).',
-    'Desarrollador de sistemas web y sectoriales: Inmunia, ToolKit SISMED (web y escritorio), Easy Farma, Comprobante OK, EcoPiel, Serviqo Finanzas, Restaurante SaaS y Agroacopio.',
-    'Especialista en automatización empresarial (n8n, AppScript, AppSheet, bots WhatsApp), soporte técnico TI, redes y seguridad informática.',
+    '2.º Puesto Nacional del MINSA (2026) y 1.er Puesto Regional DIRESA San Martín con Toolkit SISMED: redujo informes de farmacia de 1 día a menos de 1 hora, usado por 7 de las 10 UNGET de San Martín.',
+    'Creador de aplicativos y plataformas en producción: Yupana + Yupana POS, Khipuy, Pagadia, Tenlo, Inmunia, Serviqo Finanzas, Comprobante OK y EcoPiel.',
+    'Especialista en automatización empresarial (n8n, AppScript, AppSheet, bots WhatsApp), soporte técnico TI, redes, backups y seguridad informática.',
+  ],
+  experience: [
+    {
+      period: '2022 – Actualidad',
+      role: 'Responsable Informático SISMED',
+      org: 'UNGET Bellavista • DIRESA San Martín (Sector Público)',
+      summary: 'Creador de Toolkit SISMED y herramientas internas de automatización de datos y disponibilidad de medicamentos.',
+    },
+    {
+      period: '2019 – 2022',
+      role: 'Coordinador de Innovación y Soporte Tecnológico (CIST)',
+      org: 'UGEL San Martín • I.E. San Juan Bautista / I.E. Daniel Alcides Carrión',
+      summary: 'Implementación de plataforma web institucional, Google Workspace for Education, soporte TI y capacitación docente.',
+    },
+    {
+      period: '2018 – 2019',
+      role: 'Analista Programador & Diseñador Web',
+      org: 'Gokiebox E.I.R.L. (Sector Privado)',
+      summary: 'Desarrollo de sistemas de información a medida y páginas web optimizadas (+60% visibilidad SEO).',
+    },
+    {
+      period: '2015 – 2017',
+      role: 'Encargado de Soporte Técnico e Informático',
+      org: 'Ábaco Ingenieros S.A.C. (Sector Privado)',
+      summary: 'Soporte técnico de equipos de cómputo, sistemas empresariales y elaboración de guías de usuario.',
+    },
+  ],
+  certifications: [
+    'Maestría en TI (UNSM – Egresado)',
+    'Colegiado CIP N.º 263541',
+    '1.er Puesto Quinto Superior (UCV)',
+    '2.º Puesto Nacional MINSA (2026)',
+    'Scrum Foundation (CertiProf)',
+    'Python Essentials (Cisco)',
+    'IA Servidores Públicos (ENAP – Nota 20)',
+    'IA en Salud (INSN San Borja)',
+    'Diplomados SIGA · SIAF · Contrataciones',
+    'Pruebas Web con Cypress',
   ],
 };
 
 export const NOTEBOOK_DATA = {
   title: 'Cuaderno de Ingeniería — Jordan Chacón',
-  subtitle: 'Notas del escritorio • Proceso de trabajo y apuntes clave',
+  subtitle: 'Ing. de Sistemas (CIP 263541) • Proceso de trabajo y apuntes clave',
   workSteps: [
     {
       step: '01',
@@ -133,8 +172,8 @@ export const NOTEBOOK_DATA = {
     },
     {
       step: '03',
-      title: 'Desarrollo ágil con avances reales',
-      detail: 'Ves tu sistema, app o bot funcionando en etapas cortas para validar cada detalle contigo.',
+      title: 'Desarrollo ágil (Scrum) con avances reales',
+      detail: 'Ves tu sistema, app o bot funcionando en entregas cortas para validar cada detalle contigo.',
     },
     {
       step: '04',
@@ -143,10 +182,10 @@ export const NOTEBOOK_DATA = {
     },
   ],
   quickNotes: [
+    '+8 años de experiencia real en sector público y privado (CIP N.º 263541, Maestría en TI).',
     'Trato directo conmigo de inicio a fin (sin agencias ni intermediarios).',
-    'Soluciones pensadas para funcionar rápido en celular y en la realidad de negocios peruanos (Yape, Plin, SUNAT, SISMED).',
-    'Backups automáticos y buenas prácticas de seguridad para que nunca pierdas tu información.',
-    'Cotizaciones claras el mismo día por WhatsApp (+51 956 606 972).',
+    'Soluciones pensadas para negocios peruanos: Yape, Plin, SUNAT, SISMED, reportes y automatización.',
+    'Reconocimiento 2.º Puesto Nacional MINSA (2026) por impacto real en optimización de tiempos.',
   ],
   stickyNote: {
     label: 'NOTA IMPORTANTE',
@@ -155,7 +194,7 @@ export const NOTEBOOK_DATA = {
   activeLab: [
     'Yupana + Yupana POS (Yape/Plin y facturación)',
     'Khipuy (App móvil de finanzas compartidas)',
-    'Inmunia & ToolKit SISMED (Sector Salud)',
+    'ToolKit SISMED (2.º Puesto Nacional MINSA 2026) & Inmunia',
     'Comprobante OK, EcoPiel y Serviqo Finanzas',
   ],
 };
@@ -437,13 +476,13 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: 'toolkit-sismed-web',
     name: 'ToolKit SISMED Web',
-    platformBadge: 'WEB EN VIVO • SALUD',
+    platformBadge: '2.º PUESTO MINSA 2026',
     category: 'salud',
     accentColor: '#34d399',
     iconKey: 'pharmacy-web',
     logoUrl: iconToolkitSismed,
-    desc: 'Herramientas del SISMED para la DIRESA San Martín: análisis de requerimiento, stock, redistribución, claves de envío y gestión de backups SISMED.',
-    techs: ['React 19', 'TypeScript', 'Supabase', 'Salud / SISMED'],
+    desc: '2.º Puesto Nacional MINSA 2026 (DIRESA San Martín): redujo informes de farmacia de 1 día a menos de 1 hora; usado por 7 de 10 UNGET para stock, requerimiento y backups SISMED.',
+    techs: ['React 19', 'TypeScript', 'Supabase', 'Premio MINSA 2026'],
     liveUrl: 'https://jchaconv94.github.io/ToolkitSISMED/inicio',
     repoUrl: 'https://github.com/jchaconv94/ToolkitSISMED',
     linkedServiceId: 'software',
