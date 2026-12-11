@@ -395,15 +395,29 @@ export function MenuModalWindow({
           ))}
         </div>
 
-        <button
-          id={`${idPrefix}close-menu-modal-btn`}
-          type="button"
-          onClick={onClose}
-          aria-label="Cerrar ventana"
-          className="w-8 h-8 bg-[#0b1024] border border-[#3d4f85] hover:border-[#ff9f38] text-[#ccd6f2] hover:text-white flex items-center justify-center cursor-pointer shrink-0 rounded-md md:rounded-none"
-        >
-          <X className="w-4 h-4" />
-        </button>
+        <div className="flex items-center gap-2 shrink-0">
+          {tab === 'portafolio' && (
+            <a
+              id={`${idPrefix}portfolio-header-github-btn`}
+              href={CONTACT_INFO.github}
+              target="_blank"
+              rel="noreferrer"
+              className="pixel-btn pixel-btn-slate px-2.5 h-8 text-[11px] shrink-0"
+            >
+              <Github className="w-3.5 h-3.5 shrink-0" />
+              <span>GITHUB</span>
+            </a>
+          )}
+          <button
+            id={`${idPrefix}close-menu-modal-btn`}
+            type="button"
+            onClick={onClose}
+            aria-label="Cerrar ventana"
+            className="w-8 h-8 bg-[#0b1024] border border-[#3d4f85] hover:border-[#ff9f38] text-[#ccd6f2] hover:text-white flex items-center justify-center cursor-pointer shrink-0 rounded-md md:rounded-none"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
       </div>
 
       {/* Scrollable Content Area */}
@@ -412,30 +426,13 @@ export function MenuModalWindow({
             TAB 1: PORTAFOLIO (17 VERIFIED SYSTEMS WITH CLEAN FILTERS)
             ============================================================== */}
         {tab === 'portafolio' && (
-          <div className="space-y-3.5">
-            <div className="flex items-start justify-between gap-3">
-              <div className="min-w-0">
-                <h2 className="hidden md:block font-tech font-bold text-xl text-[#fff7eb] uppercase">
-                  PORTAFOLIO DE SISTEMAS, APPS Y WEBS ({filteredProjects.length})
-                </h2>
-                <p className="text-xs sm:text-sm text-[#9eb0db] leading-snug">
-                  Aplicativos móviles, plataformas web, salud y automatizaciones en producción.
-                </p>
-              </div>
-              <a
-                href={CONTACT_INFO.github}
-                target="_blank"
-                rel="noreferrer"
-                className="pixel-btn pixel-btn-slate px-2.5 py-1.5 text-[11px] shrink-0"
-              >
-                <Github className="w-3.5 h-3.5" />
-                <span className="sm:hidden">GITHUB</span>
-                <span className="hidden sm:inline">GITHUB.COM/JCHACONV94</span>
-              </a>
-            </div>
+          <div className="space-y-3">
+            <h2 className="hidden md:block font-tech font-bold text-xl text-[#fff7eb] uppercase">
+              PORTAFOLIO DE SISTEMAS, APPS Y WEBS ({filteredProjects.length})
+            </h2>
 
-            {/* Single-Row Scrollable Category Filter Strip on Mobile, Wrapped on Desktop */}
-            <div className="flex items-center gap-1.5 overflow-x-auto flex-nowrap sm:flex-wrap retro-scroll pb-1">
+            {/* Single-Row Scrollable Category Filter Strip (invisible scrollbar on mobile, wrapped on desktop) */}
+            <div className="flex items-center gap-1.5 overflow-x-auto flex-nowrap sm:flex-wrap no-scrollbar">
               {PORTFOLIO_FILTERS.map((f) => {
                 const active = portfolioFilter === f.id;
                 return (
@@ -677,7 +674,7 @@ export function MenuModalWindow({
                 </div>
                 <div
                   id={`${idPrefix}stack-carousel`}
-                  className="flex items-center gap-2 overflow-x-auto flex-nowrap retro-scroll pb-1.5"
+                  className="flex items-center gap-2 overflow-x-auto flex-nowrap no-scrollbar pb-0.5"
                 >
                   {TECHNOLOGIES.map((tech) => {
                     const isSelected = tech.name === activeTech.name;
