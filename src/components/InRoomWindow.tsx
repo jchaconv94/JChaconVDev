@@ -16,15 +16,31 @@ import {
   Linkedin,
   Youtube,
   Facebook,
+  Github,
   ChevronRight,
+  ExternalLink,
+  Pill,
+  Gift,
+  Dices,
+  Radio,
+  HardDriveUpload,
+  LayoutGrid,
+  Gamepad2,
+  CreditCard,
+  Wallet,
+  FileBadge2,
+  MapPin,
 } from 'lucide-react';
 import jordanPortraitImg from '../assets/jordan-pixel-portrait.webp';
 import {
   ALL_SERVICES,
-  PORTFOLIO_CASES,
+  GITHUB_PROJECTS,
   TECHNOLOGIES,
   CONTACT_INFO,
+  ABOUT_PROFILE,
   ServiceItem,
+  GitHubProject,
+  ProjectIconKey,
   ModalTab,
   buildWhatsAppUrl,
   buildMailtoUrl,
@@ -60,6 +76,52 @@ export function getServiceIcon(id: string, className = 'w-4 h-4') {
     default:
       return <Server className={className} />;
   }
+}
+
+function ProjectIcon({ project }: { project: GitHubProject }) {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  if (project.logoUrl && !imgFailed) {
+    return (
+      <img
+        src={project.logoUrl}
+        alt={`Icono de ${project.name}`}
+        onError={() => setImgFailed(true)}
+        className="w-7 h-7 object-contain"
+        referrerPolicy="no-referrer"
+      />
+    );
+  }
+
+  const cls = 'w-5 h-5';
+  const renderIcon = (key: ProjectIconKey) => {
+    switch (key) {
+      case 'pharmacy-desktop':
+        return <Pill className={cls} />;
+      case 'gift-web':
+        return <Gift className={cls} />;
+      case 'bingo':
+        return <Dices className={cls} />;
+      case 'bingo-online':
+        return <Radio className={cls} />;
+      case 'backup':
+        return <HardDriveUpload className={cls} />;
+      case 'pharmacy-web':
+        return <Pill className={cls} />;
+      case 'portfolio-v1':
+        return <LayoutGrid className={cls} />;
+      case 'studio-16bit':
+        return <Gamepad2 className={cls} />;
+      case 'pagadia':
+        return <CreditCard className={cls} />;
+      case 'yupana':
+        return <Wallet className={cls} />;
+      case 'tenlo':
+        return <FileBadge2 className={cls} />;
+    }
+  };
+
+  return <span style={{ color: project.accentColor }}>{renderIcon(project.iconKey)}</span>;
 }
 
 interface ServiceDetailWindowProps {
@@ -110,7 +172,7 @@ export function ServiceDetailWindow({
         </button>
       </div>
 
-      {/* Scrollable Body (inside the window only!) */}
+      {/* Scrollable Body */}
       <div className="flex-1 min-h-0 p-3.5 sm:p-4 overflow-y-auto retro-scroll space-y-3">
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="px-2 py-0.5 bg-[#162654] border border-[#38bdf8]/60 font-tech font-bold text-[11px] text-[#67e8f9]">
@@ -133,7 +195,6 @@ export function ServiceDetailWindow({
           </p>
         </div>
 
-        {/* Deliverables */}
         <ul className="space-y-1.5 bg-[#0a1024] border-2 border-[#253363] p-3">
           {service.deliverables.map((item, idx) => (
             <li key={idx} className="flex items-start gap-2 text-xs sm:text-[13px] text-[#fff7eb] leading-snug">
@@ -143,7 +204,6 @@ export function ServiceDetailWindow({
           ))}
         </ul>
 
-        {/* Tech Chips */}
         <div className="flex flex-wrap gap-1.5">
           {service.techs.map((t) => (
             <span
@@ -156,7 +216,7 @@ export function ServiceDetailWindow({
         </div>
       </div>
 
-      {/* Sticky Footer CTA inside Window */}
+      {/* Sticky Footer CTA */}
       <div className="p-3 bg-[#0c1229] border-t-2 border-[#253363] space-y-2 shrink-0">
         <a
           id="window-quote-whatsapp-btn"
@@ -229,8 +289,8 @@ export function MenuModalWindow({
   };
 
   const TABS: { id: ModalTab; label: string }[] = [
+    { id: 'portafolio', label: `PORTAFOLIO (${GITHUB_PROJECTS.length})` },
     { id: 'servicios', label: 'SERVICIOS' },
-    { id: 'portafolio', label: 'PORTAFOLIO' },
     { id: 'stack', label: 'STACK' },
     { id: 'sobre', label: 'SOBRE MÍ' },
     { id: 'contacto', label: 'CONTACTO' },
@@ -275,17 +335,17 @@ export function MenuModalWindow({
         </button>
       </div>
 
-      {/* Scrollable Content Area (guaranteed bounded height!) */}
+      {/* Scrollable Content Area */}
       <div className="flex-1 min-h-0 p-4 sm:p-5 overflow-y-auto retro-scroll">
         {/* TAB 1: ALL SERVICES */}
         {tab === 'servicios' && (
           <div className="space-y-3.5">
             <div>
-              <h2 className="font-pixel font-bold text-lg sm:text-xl text-[#fff7eb]">
+              <h2 className="font-tech font-bold text-lg sm:text-xl text-[#fff7eb] uppercase">
                 CATÁLOGO COMPLETO DE SERVICIOS ({ALL_SERVICES.length})
               </h2>
               <p className="text-xs sm:text-sm text-[#9eb0db] mt-0.5">
-                Toca cualquier servicio para ver a Jordan en acción y cotizar directo por WhatsApp.
+                Toca cualquier servicio para ver a Jordan en acción en el cuarto y cotizar directo por WhatsApp.
               </p>
             </div>
 
@@ -340,71 +400,115 @@ export function MenuModalWindow({
           </div>
         )}
 
-        {/* TAB 2: PORTAFOLIO */}
+        {/* TAB 2: PORTAFOLIO — ALL 11 REAL GITHUB REPOSITORIES (FIRST TO LATEST) */}
         {tab === 'portafolio' && (
-          <div className="space-y-3.5">
-            <div>
-              <h2 className="font-pixel font-bold text-lg sm:text-xl text-[#fff7eb]">
-                SOLUCIONES &amp; CASOS IMPLEMENTADOS (+50 PROYECTOS)
-              </h2>
-              <p className="text-xs sm:text-sm text-[#9eb0db] mt-0.5">
-                Ejemplos reales de soluciones que desarrollo para empresas y emprendedores.
-              </p>
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <h2 className="font-tech font-bold text-lg sm:text-xl text-[#fff7eb] uppercase">
+                  PORTAFOLIO REAL DE GITHUB ({GITHUB_PROJECTS.length} PROYECTOS)
+                </h2>
+                <p className="text-xs sm:text-sm text-[#9eb0db] mt-0.5">
+                  Todos mis sistemas, apps móviles, automatizaciones y webs públicas en orden cronológico (del primero al más reciente).
+                </p>
+              </div>
+              <a
+                href={CONTACT_INFO.github}
+                target="_blank"
+                rel="noreferrer"
+                className="pixel-btn pixel-btn-slate px-3 py-1.5 text-[11px]"
+              >
+                <Github className="w-3.5 h-3.5" />
+                <span>GITHUB.COM/JCHACONV94</span>
+              </a>
             </div>
-            <div className="grid sm:grid-cols-2 gap-3.5">
-              {PORTFOLIO_CASES.map((item) => (
-                <div
-                  key={item.id}
-                  className="bg-[#0b1126] border-2 border-[#2a3a6d] p-4 flex flex-col justify-between gap-3"
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {GITHUB_PROJECTS.map((project) => (
+                <article
+                  key={project.id}
+                  className="bg-[#0b1126] border-2 border-[#2a3a6d] hover:border-[#67e8f9] p-3.5 flex flex-col justify-between gap-3 transition-colors"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-1.5">
-                      <span className="font-tech font-bold text-[11px] text-[#67e8f9] uppercase">
-                        {item.tag}
-                      </span>
-                      <span className="px-2 py-0.5 bg-[#122b25] border border-[#4ade80]/50 font-tech font-semibold text-[11px] text-[#4ade80]">
-                        {item.impact}
+                    {/* Header: Project Icon + Order & Date */}
+                    <div className="flex items-start justify-between gap-2.5 mb-2">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="w-10 h-10 bg-[#141d3f] border-2 border-[#304178] flex items-center justify-center shrink-0 p-1">
+                          <ProjectIcon project={project} />
+                        </div>
+                        <div className="min-w-0">
+                          <span
+                            className="font-tech font-bold text-[10px] uppercase block truncate"
+                            style={{ color: project.accentColor }}
+                          >
+                            #{project.order} • {project.category}
+                          </span>
+                          <h3 className="font-tech font-bold text-sm text-[#fff7eb] leading-tight truncate">
+                            {project.name}
+                          </h3>
+                        </div>
+                      </div>
+                      <span className="px-1.5 py-0.5 bg-[#141d3f] border border-[#2d3e73] font-tech font-semibold text-[10px] text-[#9eb0db] shrink-0">
+                        {project.date}
                       </span>
                     </div>
-                    <h3 className="font-tech font-bold text-sm sm:text-base text-[#fff7eb]">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs sm:text-[13px] text-[#ccd6f2] mt-1 leading-relaxed">
-                      {item.desc}
+
+                    <p className="text-xs text-[#ccd6f2] leading-relaxed">
+                      {project.desc}
                     </p>
                   </div>
-                  <div className="space-y-2.5 pt-2.5 border-t border-[#1e2c57]">
-                    <div className="flex flex-wrap gap-1.5">
-                      {item.techs.map((t) => (
+
+                  <div className="space-y-2.5 pt-2 border-t border-[#1e2c57]">
+                    <div className="flex flex-wrap gap-1">
+                      {project.techs.map((t) => (
                         <span
                           key={t}
-                          className="px-2 py-0.5 bg-[#141d3f] border border-[#2d3e73] font-tech font-semibold text-[11px] text-[#ccd6f2]"
+                          className="px-1.5 py-0.5 bg-[#141d3f] border border-[#2d3e73] font-tech font-semibold text-[10px] text-[#dbe4fa]"
                         >
                           {t}
                         </span>
                       ))}
                     </div>
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => onSelectService(item.linkedServiceId)}
-                        className="pixel-btn pixel-btn-slate flex-1 py-2 text-[11px]"
+
+                    <div className="flex items-center gap-1.5">
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="pixel-btn pixel-btn-cyan flex-1 py-1.5 px-2 text-[10px]"
+                        >
+                          <ExternalLink className="w-3 h-3 shrink-0" />
+                          <span>VER WEB</span>
+                        </a>
+                      )}
+                      <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={`pixel-btn pixel-btn-slate py-1.5 px-2 text-[10px] ${
+                          project.liveUrl ? '' : 'flex-1'
+                        }`}
                       >
-                        VER ESTACIÓN
-                      </button>
+                        <Github className="w-3 h-3 shrink-0" />
+                        <span>CÓDIGO</span>
+                      </a>
                       <a
                         href={buildWhatsAppUrl(
-                          `Hola Ing. Jordan, me interesa un proyecto similar a: *${item.title}*.`
+                          `Hola Ing. Jordan, vi tu proyecto *${project.name}* (${project.repoName}) en tu portafolio y me interesa algo similar.`
                         )}
                         target="_blank"
                         rel="noreferrer"
-                        className="pixel-btn pixel-btn-emerald flex-1 py-2 text-[11px]"
+                        onClick={() => playQuestConfirmSfx(sfxEnabled)}
+                        className="pixel-btn pixel-btn-emerald py-1.5 px-2.5 text-[10px]"
+                        title="Cotizar un proyecto similar por WhatsApp"
                       >
-                        QUIERO ALGO ASÍ
+                        <WhatsappIcon className="w-3 h-3 shrink-0" />
+                        <span>SIMILAR</span>
                       </a>
                     </div>
                   </div>
-                </div>
+                </article>
               ))}
             </div>
           </div>
@@ -414,11 +518,11 @@ export function MenuModalWindow({
         {tab === 'stack' && (
           <div className="space-y-3.5">
             <div>
-              <h2 className="font-pixel font-bold text-lg sm:text-xl text-[#fff7eb]">
+              <h2 className="font-tech font-bold text-lg sm:text-xl text-[#fff7eb] uppercase">
                 INVENTARIO TECNOLÓGICO ({TECHNOLOGIES.length} HERRAMIENTAS)
               </h2>
               <p className="text-xs sm:text-sm text-[#9eb0db] mt-0.5">
-                Stack moderno y probado para desarrollo web, apps móviles, bots e infraestructura.
+                Stack moderno y probado para desarrollo web, escritorio, apps móviles, bots e infraestructura.
               </p>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-2.5">
@@ -447,64 +551,100 @@ export function MenuModalWindow({
           </div>
         )}
 
-        {/* TAB 4: SOBRE MÍ */}
+        {/* TAB 4: SOBRE MÍ (ENRICHED WITH REAL BIO, LOCATION, PRODUCTS & LINKS) */}
         {tab === 'sobre' && (
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row items-start gap-4 bg-[#0b1126] border-2 border-[#2a3a6d] p-4">
               <img
                 src={jordanPortraitImg}
-                alt="Ing. Jordan Chacón Villacís"
+                alt={ABOUT_PROFILE.fullName}
                 className="w-20 h-24 object-cover object-top border-2 border-[#050711] shadow-[0_4px_0_#050711] shrink-0"
               />
-              <div className="space-y-2">
-                <span className="inline-block px-2.5 py-0.5 bg-[#162654] border border-[#38bdf8] font-tech font-bold text-[11px] text-[#67e8f9]">
-                  INGENIERO DE SISTEMAS • FULL-STACK &amp; AUTOMATIZACIÓN
-                </span>
-                <h2 className="font-pixel font-bold text-xl text-[#fff7eb]">
-                  JORDAN CHACÓN VILLACÍS
+              <div className="space-y-2 min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-block px-2.5 py-0.5 bg-[#162654] border border-[#38bdf8] font-tech font-bold text-[11px] text-[#67e8f9] uppercase">
+                    {ABOUT_PROFILE.role}
+                  </span>
+                  <span className="inline-flex items-center gap-1 font-tech font-semibold text-xs text-[#ffc470]">
+                    <MapPin className="w-3.5 h-3.5" />
+                    {ABOUT_PROFILE.location}
+                  </span>
+                </div>
+                <h2 className="font-tech font-bold text-xl text-[#fff7eb] uppercase">
+                  {ABOUT_PROFILE.fullName}
                 </h2>
                 <p className="text-xs sm:text-sm text-[#dbe4fa] leading-relaxed">
-                  Ayudo a empresas y emprendedores a vender más, automatizar procesos repetitivos y mantener su infraestructura tecnológica segura y operando sin fallas.
+                  {ABOUT_PROFILE.bio}
                 </p>
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-3 text-center">
+            {/* Key Real Achievements */}
+            <div className="bg-[#0b1126] border-2 border-[#2a3a6d] p-4 space-y-2">
+              <div className="font-tech font-bold text-xs text-[#ffc470] uppercase">
+                EXPERIENCIA Y PRODUCTOS DESTACADOS
+              </div>
+              <ul className="space-y-2">
+                {ABOUT_PROFILE.highlights.map((hl, i) => (
+                  <li key={i} className="flex items-start gap-2 text-xs sm:text-[13px] text-[#dbe4fa] leading-relaxed">
+                    <CheckCircle2 className="w-4 h-4 text-[#4ade80] shrink-0 mt-0.5" />
+                    <span>{hl}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 bg-[#0b1126] border-2 border-[#2a3a6d]">
-                <div className="font-pixel font-bold text-xl text-[#ffc470]">+5</div>
+                <div className="font-tech font-bold text-xl text-[#ffc470]">+5</div>
                 <div className="font-tech font-bold text-[11px] text-[#9eb0db]">AÑOS EXP</div>
               </div>
               <div className="p-3 bg-[#0b1126] border-2 border-[#2a3a6d]">
-                <div className="font-pixel font-bold text-xl text-[#4ade80]">+50</div>
+                <div className="font-tech font-bold text-xl text-[#4ade80]">+50</div>
                 <div className="font-tech font-bold text-[11px] text-[#9eb0db]">PROYECTOS</div>
               </div>
               <div className="p-3 bg-[#0b1126] border-2 border-[#2a3a6d]">
-                <div className="font-pixel font-bold text-xl text-[#67e8f9]">
+                <div className="font-tech font-bold text-xl text-[#a78bfa]">
+                  {GITHUB_PROJECTS.length}
+                </div>
+                <div className="font-tech font-bold text-[11px] text-[#9eb0db]">REPOS GITHUB</div>
+              </div>
+              <div className="p-3 bg-[#0b1126] border-2 border-[#2a3a6d]">
+                <div className="font-tech font-bold text-xl text-[#67e8f9]">
                   {visitCount !== null ? visitCount.toLocaleString() : '142'}
                 </div>
                 <div className="font-tech font-bold text-[11px] text-[#9eb0db]">VISITAS LIVE</div>
               </div>
             </div>
 
-            <div className="grid sm:grid-cols-3 gap-3">
-              <div className="p-3.5 bg-[#0b1126] border border-[#2a3a6d]">
-                <div className="font-tech font-bold text-xs text-[#ff9f38]">1. DIAGNÓSTICO GRATIS</div>
-                <p className="text-xs text-[#ccd6f2] mt-1 leading-relaxed">
-                  Conversamos 15 min por WhatsApp y te doy una propuesta clara y sin rodeos.
-                </p>
-              </div>
-              <div className="p-3.5 bg-[#0b1126] border border-[#2a3a6d]">
-                <div className="font-tech font-bold text-xs text-[#67e8f9]">2. CONSTRUCCIÓN ÁGIL</div>
-                <p className="text-xs text-[#ccd6f2] mt-1 leading-relaxed">
-                  Avances reales visibles para validar juntos cada detalle de tu proyecto.
-                </p>
-              </div>
-              <div className="p-3.5 bg-[#0b1126] border border-[#2a3a6d]">
-                <div className="font-tech font-bold text-xs text-[#4ade80]">3. ENTREGA + SOPORTE</div>
-                <p className="text-xs text-[#ccd6f2] mt-1 leading-relaxed">
-                  Puesta en producción, capacitación y soporte continuo garantizado.
-                </p>
-              </div>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <a
+                href={CONTACT_INFO.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="pixel-btn pixel-btn-cyan px-4 py-2 text-xs"
+              >
+                <Linkedin className="w-4 h-4" />
+                <span>VER MI LINKEDIN</span>
+              </a>
+              <a
+                href={CONTACT_INFO.github}
+                target="_blank"
+                rel="noreferrer"
+                className="pixel-btn pixel-btn-slate px-4 py-2 text-xs"
+              >
+                <Github className="w-4 h-4" />
+                <span>VER MI GITHUB</span>
+              </a>
+              <a
+                href={buildWhatsAppUrl()}
+                target="_blank"
+                rel="noreferrer"
+                className="pixel-btn pixel-btn-emerald px-4 py-2 text-xs"
+              >
+                <WhatsappIcon className="w-4 h-4" />
+                <span>HABLEMOS POR WHATSAPP</span>
+              </a>
             </div>
           </div>
         )}
@@ -513,7 +653,7 @@ export function MenuModalWindow({
         {tab === 'contacto' && (
           <div className="space-y-4">
             <div>
-              <h2 className="font-pixel font-bold text-lg sm:text-xl text-[#fff7eb]">
+              <h2 className="font-tech font-bold text-lg sm:text-xl text-[#fff7eb] uppercase">
                 COTIZACIÓN RÁPIDA EN 10 SEGUNDOS
               </h2>
               <p className="text-xs sm:text-sm text-[#9eb0db] mt-0.5">
@@ -601,16 +741,19 @@ export function MenuModalWindow({
                 {CONTACT_INFO.email}
               </span>
               <div className="flex items-center gap-2">
-                <a href={CONTACT_INFO.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="pixel-btn pixel-btn-slate p-2">
+                <a href={CONTACT_INFO.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn" className="pixel-btn pixel-btn-slate p-2">
                   <Linkedin className="w-4 h-4 text-[#38bdf8]" />
                 </a>
-                <a href={CONTACT_INFO.youtube} target="_blank" rel="noreferrer" aria-label="YouTube" className="pixel-btn pixel-btn-slate p-2">
+                <a href={CONTACT_INFO.github} target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub" className="pixel-btn pixel-btn-slate p-2">
+                  <Github className="w-4 h-4 text-[#fff7eb]" />
+                </a>
+                <a href={CONTACT_INFO.youtube} target="_blank" rel="noreferrer" aria-label="YouTube" title="YouTube" className="pixel-btn pixel-btn-slate p-2">
                   <Youtube className="w-4 h-4 text-[#fb7185]" />
                 </a>
-                <a href={CONTACT_INFO.tiktok} target="_blank" rel="noreferrer" aria-label="TikTok" className="pixel-btn pixel-btn-slate p-2">
+                <a href={CONTACT_INFO.tiktok} target="_blank" rel="noreferrer" aria-label="TikTok" title="TikTok" className="pixel-btn pixel-btn-slate p-2">
                   <TiktokIcon className="w-4 h-4 text-[#f472b6]" />
                 </a>
-                <a href={CONTACT_INFO.facebook} target="_blank" rel="noreferrer" aria-label="Facebook" className="pixel-btn pixel-btn-slate p-2">
+                <a href={CONTACT_INFO.facebook} target="_blank" rel="noreferrer" aria-label="Facebook" title="Facebook" className="pixel-btn pixel-btn-slate p-2">
                   <Facebook className="w-4 h-4 text-[#60a5fa]" />
                 </a>
               </div>

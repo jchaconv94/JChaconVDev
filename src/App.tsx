@@ -19,6 +19,9 @@ import { doc, getDoc, setDoc, updateDoc, onSnapshot, increment } from 'firebase/
 import roomIdleImg from './assets/room-idle-16bit.webp';
 import roomCodingImg from './assets/room-coding-16bit.webp';
 import roomHardwareImg from './assets/room-hardware-16bit.webp';
+import roomServerImg from './assets/room-server-16bit.webp';
+import roomAutomationImg from './assets/room-automation-16bit.webp';
+import roomMobileImg from './assets/room-mobile-16bit.webp';
 import {
   ALL_SERVICES,
   ServiceItem,
@@ -124,15 +127,23 @@ export default function App() {
     setTimeout(() => setCoffeeToast(false), 2000);
   };
 
+  // Speech bubble tracks Jordan's exact position across all 6 AI-generated scenes
   const bubblePos =
-    currentPose === 'hardware'
+    currentPose === 'server'
+      ? { left: '20%', top: '28%' }
+      : currentPose === 'hardware'
       ? { left: '38%', top: '31%' }
+      : currentPose === 'automation'
+      ? { left: '72%', top: '31%' }
       : { left: '50%', top: '26%' };
 
   const POSE_FRAMES: { pose: CharacterPose; src: string; alt: string }[] = [
     { pose: 'idle', src: roomIdleImg, alt: 'Jordan Chacón en su estudio 16-bit — Bienvenida' },
     { pose: 'coding', src: roomCodingImg, alt: 'Jordan Chacón programando en su laptop' },
-    { pose: 'hardware', src: roomHardwareImg, alt: 'Jordan Chacón girando en su silla revisando la PC y servidores' },
+    { pose: 'hardware', src: roomHardwareImg, alt: 'Jordan Chacón girando en su silla revisando la PC' },
+    { pose: 'server', src: roomServerImg, alt: 'Jordan Chacón de pie revisando el rack de servidores' },
+    { pose: 'automation', src: roomAutomationImg, alt: 'Jordan Chacón programando en las computadoras de la derecha' },
+    { pose: 'mobile', src: roomMobileImg, alt: 'Jordan Chacón sosteniendo su celular probando una app móvil' },
   ];
 
   const NAV_ITEMS: { id: ModalTab; label: string }[] = [
@@ -239,17 +250,9 @@ export default function App() {
           {/* Exact 16:9 Locked Coordinate Canvas (guarantees 100% pixel-aligned hotspots on ALL screens!) */}
           <div className="relative w-full h-full md:w-auto md:h-full md:max-w-full aspect-[16/9] overflow-hidden shadow-[0_0_60px_rgba(0,0,0,0.9)]">
             {/* ==========================================================
-                3 PURE AI-GENERATED CHARACTER ACTION FRAMES + SMOOTH FOCUS
+                6 PURE AI-GENERATED CHARACTER ACTION FRAMES (PIXEL-LOCKED)
                 ========================================================== */}
-            <div
-              className="absolute inset-0 transition-transform duration-500 ease-out"
-              style={{
-                transform:
-                  activeService && !activeModalTab
-                    ? activeService.cameraFocus
-                    : 'scale(1) translate(0%, 0%)',
-              }}
-            >
+            <div className="absolute inset-0">
               {POSE_FRAMES.map((frame) => (
                 <img
                   key={frame.pose}
@@ -286,17 +289,17 @@ export default function App() {
                 style={{ left: '53%', top: '46%', width: '16%', height: '20%' }}
                 className="absolute pointer-events-none z-15"
               >
-                <span className="absolute left-[15%] bottom-0 font-pixel text-xs text-[#67e8f9] anim-code-glyph">
+                <span className="absolute left-[15%] bottom-0 font-tech font-bold text-xs text-[#67e8f9] anim-code-glyph">
                   &lt;/&gt;
                 </span>
                 <span
-                  className="absolute left-[55%] bottom-2 font-pixel text-xs text-[#4ade80] anim-code-glyph"
+                  className="absolute left-[55%] bottom-2 font-tech font-bold text-xs text-[#4ade80] anim-code-glyph"
                   style={{ animationDelay: '0.55s' }}
                 >
                   {'{ }'}
                 </span>
                 <span
-                  className="absolute left-[35%] bottom-4 font-pixel text-[10px] text-[#ffc470] anim-code-glyph"
+                  className="absolute left-[35%] bottom-4 font-tech font-bold text-[11px] text-[#ffc470] anim-code-glyph"
                   style={{ animationDelay: '1.1s' }}
                 >
                   01
@@ -325,65 +328,31 @@ export default function App() {
               <div
                 aria-hidden="true"
                 style={{ left: '1%', top: '34%', width: '12.5%', height: '59%' }}
-                className="absolute pointer-events-none z-15 border-2 border-[#4ade80]/80 bg-[#22c55e]/10 overflow-hidden"
+                className="absolute pointer-events-none z-15 border-2 border-[#4ade80]/75 bg-[#22c55e]/10 overflow-hidden"
               >
-                <div className="absolute left-0 right-0 h-1.5 bg-[#4ade80] shadow-[0_0_16px_#4ade80] anim-scan-beam" />
-                <span className="absolute top-1.5 left-1.5 px-1 py-0.5 bg-[#050711]/90 font-pixel text-[7px] text-[#4ade80]">
-                  SCAN OK
-                </span>
-              </div>
-            )}
-
-            {/* AUTOMATION EFFECT: Glowing dual monitors & active robot gears */}
-            {currentEffect === 'automation' && (
-              <div
-                aria-hidden="true"
-                style={{ left: '72%', top: '16%', width: '26%', height: '52%' }}
-                className="absolute pointer-events-none z-15"
-              >
-                <div className="absolute right-[6%] top-[2%] w-[45%] h-[32%] border-2 border-[#ff9f38]/80 bg-[#ff9f38]/12 animate-pulse" />
-                <div className="absolute left-[2%] bottom-[6%] right-[2%] h-[46%] border-2 border-[#22d3ee]/80 bg-[#22d3ee]/10" />
-                <span className="absolute right-[20%] top-[14%] w-2.5 h-2.5 bg-[#ffc470] anim-spark" />
-                <span
-                  className="absolute left-[46%] bottom-[26%] w-2.5 h-2.5 bg-[#67e8f9] anim-spark"
-                  style={{ animationDelay: '0.3s' }}
-                />
-              </div>
-            )}
-
-            {/* MOBILE APPS EFFECT: Holographic App Preview rising over Smartphone Dock */}
-            {currentEffect === 'mobile' && (
-              <div
-                aria-hidden="true"
-                style={{ left: '82%', top: '57%', width: '10%', height: '24%' }}
-                className="absolute pointer-events-none z-15 flex flex-col items-center"
-              >
-                <div className="w-full h-[65%] border-2 border-[#a78bfa] bg-[#141c3c]/90 shadow-[0_0_20px_rgba(167,139,250,0.65)] p-1 flex flex-col justify-between animate-pulse">
-                  <span className="block h-1 bg-[#a78bfa] w-3/4" />
-                  <span className="block h-2 bg-[#22d3ee]/60 w-full" />
-                  <span className="block h-1.5 bg-[#4ade80] w-2/3" />
-                </div>
+                <div className="absolute left-0 right-0 h-1 bg-[#4ade80] shadow-[0_0_14px_#4ade80] anim-scan-beam" />
               </div>
             )}
 
             {/* ==========================================================
-                HANGING LED VISITOR COUNTER (LIVE FIREBASE)
+                HANGING LED VISITOR COUNTER (EXACT REFERENCE PROPORTIONS)
                 ========================================================== */}
             <div
-              style={{ left: '3.2%', top: '5%' }}
-              className="absolute z-20 pointer-events-none"
+              style={{ left: '4.2%', top: '0%' }}
+              className="absolute z-20 pointer-events-none flex flex-col"
             >
-              <div className="flex justify-between px-3 -mt-5">
-                <span className="w-1 h-5 bg-[#202b52] border-x border-[#050711] block" />
-                <span className="w-1 h-5 bg-[#202b52] border-x border-[#050711] block" />
+              {/* Two vertical ceiling mounting rods */}
+              <div className="flex justify-between px-4 sm:px-7">
+                <span className="w-1 sm:w-1.5 h-3 sm:h-6 bg-[#232f5c] border-x border-[#050711] block" />
+                <span className="w-1 sm:w-1.5 h-3 sm:h-6 bg-[#232f5c] border-x border-[#050711] block" />
               </div>
-              <div className="led-board px-2 py-1 sm:px-3.5 sm:py-1.5 flex items-center gap-1.5 sm:gap-2">
-                <span className="font-pixel text-[8px] sm:text-xs text-[#67e8f9]">
+              <div className="led-board px-2.5 py-1 sm:px-4 sm:py-2 flex items-center gap-1.5 sm:gap-2.5 -mt-0.5">
+                <span className="font-tech font-bold text-[10px] sm:text-base md:text-lg text-[#67e8f9] tracking-wider leading-none">
                   VISITAS:
                 </span>
                 <span
                   id="led-visits-counter"
-                  className="led-digits text-[9px] sm:text-sm tracking-widest"
+                  className="led-digits text-xs sm:text-xl md:text-2xl font-bold leading-none tracking-widest"
                 >
                   {formattedVisits}
                 </span>
@@ -397,9 +366,9 @@ export default function App() {
               <div
                 key={activeService.id}
                 style={{ left: bubblePos.left, top: bubblePos.top }}
-                className="hidden sm:flex absolute z-25 pointer-events-none anim-bubble-pop items-center gap-1.5 px-2.5 py-1 bg-[#fff7eb] text-[#0b1024] border-2 border-[#050711] shadow-[0_4px_0_#050711] font-pixel font-bold text-[10px] whitespace-nowrap"
+                className="hidden sm:flex absolute z-25 pointer-events-none anim-bubble-pop items-center gap-1.5 px-3 py-1 bg-[#fff7eb] text-[#0b1024] border-2 border-[#050711] shadow-[0_4px_0_#050711] font-tech font-bold text-xs whitespace-nowrap"
               >
-                <Sparkles className="w-3 h-3 text-[#b85d14] shrink-0" />
+                <Sparkles className="w-3.5 h-3.5 text-[#b85d14] shrink-0" />
                 <span>{activeService.speechBubble}</span>
               </div>
             )}
@@ -408,7 +377,7 @@ export default function App() {
             {coffeeToast && (
               <div
                 style={{ left: '44%', top: '71%' }}
-                className="absolute z-30 -translate-x-1/2 pointer-events-none px-2 py-0.5 bg-[#22c55e] text-[#03150a] border-2 border-[#050711] font-pixel font-bold text-[10px] whitespace-nowrap anim-bubble-pop"
+                className="absolute z-30 -translate-x-1/2 pointer-events-none px-2.5 py-1 bg-[#22c55e] text-[#03150a] border-2 border-[#050711] font-tech font-bold text-xs whitespace-nowrap anim-bubble-pop"
               >
                 +10 CAFEÍNA! HP 100%
               </div>
@@ -476,7 +445,7 @@ export default function App() {
                   type="button"
                   onClick={() => handleSelectService(srv.id)}
                   style={{ left: pin.x, top: pin.y }}
-                  className={`room-tag z-20 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[8px] sm:text-[11px] whitespace-nowrap ${
+                  className={`room-tag z-20 px-2 py-0.5 sm:px-3 sm:py-1 text-[9px] sm:text-xs whitespace-nowrap ${
                     isSelected ? 'is-active' : ''
                   }`}
                 >
@@ -485,18 +454,21 @@ export default function App() {
               );
             })}
 
-            {/* Neon Green WHATSAPP DIRECTO Callout on Desk Smartphone (exact reference look!) */}
+            {/* Neon Green WHATSAPP DIRECTO Callout on Desk Smartphone (exact stacked reference look!) */}
             <a
               id="room-tag-whatsapp"
               href={buildWhatsAppUrl(activeService?.whatsappMsg)}
               target="_blank"
               rel="noreferrer"
               onClick={() => playQuestConfirmSfx(sfxEnabled)}
-              style={{ left: '78%', top: '81%' }}
-              className="room-tag-whatsapp z-20 px-2 py-1 sm:px-3 sm:py-1.5 text-[8px] sm:text-[11px] flex items-center gap-1.5 whitespace-nowrap"
+              style={{ left: '76%', top: '81%' }}
+              className="room-tag-whatsapp z-20 px-2 py-1 sm:px-3 sm:py-1.5 flex items-center gap-1.5 sm:gap-2 whitespace-nowrap"
             >
-              <WhatsappIcon className="w-3 h-3 sm:w-4 sm:h-4 shrink-0" />
-              <span>WHATSAPP DIRECTO</span>
+              <WhatsappIcon className="w-3.5 h-3.5 sm:w-5 sm:h-5 shrink-0" />
+              <span className="flex flex-col leading-[1.05] text-[8px] sm:text-[11px] text-left">
+                <span>WHATSAPP</span>
+                <span>DIRECTO</span>
+              </span>
             </a>
 
             {/* Subtle CRT Scanline Finish */}
