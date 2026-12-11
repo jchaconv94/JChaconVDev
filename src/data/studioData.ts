@@ -125,8 +125,8 @@ export const ABOUT_PROFILE = {
 };
 
 export const NOTEBOOK_DATA = {
-  title: 'Cuaderno de Ingeniería — Jordan Chacón',
-  subtitle: 'Ing. de Sistemas (CIP 263541) • Proceso de trabajo y apuntes clave',
+  title: 'Proceso de Trabajo',
+  subtitle: 'Cuaderno de Ingeniería — Ing. Jordan Chacón',
   workSteps: [
     {
       step: '01',
