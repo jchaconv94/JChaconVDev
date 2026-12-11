@@ -327,12 +327,10 @@ export default function App() {
               type="button"
               onClick={handleExitFullscreen}
               aria-label="Volver a pantalla normal"
-              title="Salir de pantalla completa"
-              className="pixel-btn pixel-btn-amber px-2 py-1 sm:px-3 sm:py-1.5 text-[10px] sm:text-xs"
+              title="Volver a pantalla normal"
+              className="pixel-btn pixel-btn-amber p-1.5 sm:p-2"
             >
-              <Minimize2 className="w-3.5 h-3.5 shrink-0" />
-              <span className="hidden sm:inline">PANTALLA NORMAL</span>
-              <span className="sm:hidden">NORMAL</span>
+              <Minimize2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
             </button>
           )}
 
