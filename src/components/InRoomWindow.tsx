@@ -84,7 +84,7 @@ export function ServiceDetailWindow({
     <div
       role="dialog"
       aria-label={service.title}
-      className="pixel-frame-amber bg-[#101733]/96 flex flex-col max-h-full overflow-hidden anim-window-in"
+      className="pixel-frame-amber bg-[#101733]/96 flex flex-col max-h-full min-h-0 overflow-hidden anim-window-in"
     >
       {/* Window Title Bar */}
       <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 bg-[#19244d] border-b-2 border-[#050711] shrink-0">
@@ -95,7 +95,7 @@ export function ServiceDetailWindow({
           >
             {getServiceIcon(service.id, 'w-3.5 h-3.5')}
           </span>
-          <span className="font-pixel text-[11px] text-[#ffc470] truncate">
+          <span className="font-tech font-bold text-xs text-[#ffc470] uppercase truncate">
             SERVICIO #{service.code} • {service.shortLabel}
           </span>
         </div>
@@ -111,33 +111,33 @@ export function ServiceDetailWindow({
       </div>
 
       {/* Scrollable Body (inside the window only!) */}
-      <div className="p-3.5 sm:p-4 overflow-y-auto retro-scroll space-y-3">
+      <div className="flex-1 min-h-0 p-3.5 sm:p-4 overflow-y-auto retro-scroll space-y-3">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="px-2 py-0.5 bg-[#162654] border border-[#38bdf8]/60 font-pixel text-[10px] text-[#67e8f9]">
+          <span className="px-2 py-0.5 bg-[#162654] border border-[#38bdf8]/60 font-tech font-bold text-[11px] text-[#67e8f9]">
             {service.roiBadge}
           </span>
-          <span className="px-2 py-0.5 bg-[#122b25] border border-[#4ade80]/60 font-pixel text-[10px] text-[#4ade80]">
+          <span className="px-2 py-0.5 bg-[#122b25] border border-[#4ade80]/60 font-tech font-bold text-[11px] text-[#4ade80]">
             {service.responseTime}
           </span>
         </div>
 
         <div>
-          <h2 className="font-pixel font-bold text-sm sm:text-base text-[#fff7eb] leading-snug">
+          <h2 className="font-tech font-bold text-base sm:text-lg text-[#fff7eb] leading-snug">
             {service.title}
           </h2>
-          <p className="text-xs font-semibold text-[#67e8f9] mt-1">
+          <p className="text-xs sm:text-sm font-medium text-[#67e8f9] mt-1">
             {service.tagline}
           </p>
-          <p className="text-xs sm:text-[13px] text-[#ccd6f2] leading-relaxed mt-1.5">
+          <p className="text-xs sm:text-sm text-[#dbe4fa] leading-relaxed mt-1.5">
             {service.desc}
           </p>
         </div>
 
         {/* Deliverables */}
-        <ul className="space-y-1.5 bg-[#0a1024] border-2 border-[#253363] p-2.5">
+        <ul className="space-y-1.5 bg-[#0a1024] border-2 border-[#253363] p-3">
           {service.deliverables.map((item, idx) => (
-            <li key={idx} className="flex items-start gap-2 text-xs text-[#fff7eb]">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#4ade80] shrink-0 mt-0.5" />
+            <li key={idx} className="flex items-start gap-2 text-xs sm:text-[13px] text-[#fff7eb] leading-snug">
+              <CheckCircle2 className="w-4 h-4 text-[#4ade80] shrink-0 mt-0.5" />
               <span>{item}</span>
             </li>
           ))}
@@ -148,7 +148,7 @@ export function ServiceDetailWindow({
           {service.techs.map((t) => (
             <span
               key={t}
-              className="px-2 py-0.5 bg-[#0b1024] border border-[#304178] font-pixel text-[9px] text-[#ccd6f2]"
+              className="px-2 py-0.5 bg-[#0b1024] border border-[#304178] font-tech font-semibold text-[11px] text-[#ccd6f2]"
             >
               {t}
             </span>
@@ -164,7 +164,7 @@ export function ServiceDetailWindow({
           target="_blank"
           rel="noreferrer"
           onClick={() => playQuestConfirmSfx(sfxEnabled)}
-          className="pixel-btn pixel-btn-emerald w-full py-2.5 px-3 text-xs"
+          className="pixel-btn pixel-btn-emerald w-full py-2.5 px-3 text-xs sm:text-sm"
         >
           <WhatsappIcon className="w-4 h-4 shrink-0" />
           <span>COTIZAR POR WHATSAPP</span>
@@ -173,17 +173,17 @@ export function ServiceDetailWindow({
           <button
             type="button"
             onClick={onOpenAllServices}
-            className="pixel-btn pixel-btn-slate py-1.5 px-2 text-[10px]"
+            className="pixel-btn pixel-btn-slate py-1.5 px-2 text-[11px]"
           >
             <span>VER TODOS ({ALL_SERVICES.length})</span>
           </button>
           <button
             type="button"
             onClick={() => onSelectService(nextService.id)}
-            className="pixel-btn pixel-btn-cyan py-1.5 px-2 text-[10px]"
+            className="pixel-btn pixel-btn-cyan py-1.5 px-2 text-[11px]"
           >
             <span className="truncate">SIG: {nextService.shortLabel}</span>
-            <ChevronRight className="w-3 h-3 shrink-0" />
+            <ChevronRight className="w-3.5 h-3.5 shrink-0" />
           </button>
         </div>
       </div>
@@ -240,11 +240,11 @@ export function MenuModalWindow({
     <div
       role="dialog"
       aria-label={`Ventana ${tab}`}
-      className="pixel-frame bg-[#101733]/97 flex flex-col max-h-full overflow-hidden anim-window-in"
+      className="pixel-frame bg-[#101733]/97 flex flex-col max-h-full min-h-0 overflow-hidden anim-window-in"
     >
       {/* Top Tabs + Close */}
-      <div className="flex items-center justify-between gap-2 px-3 py-2 bg-[#18234c] border-b-2 border-[#050711] shrink-0">
-        <div className="flex items-center gap-1 overflow-x-auto retro-scroll">
+      <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 bg-[#18234c] border-b-2 border-[#050711] shrink-0">
+        <div className="flex items-center gap-1.5 overflow-x-auto retro-scroll">
           {TABS.map((t) => (
             <button
               key={t.id}
@@ -254,10 +254,10 @@ export function MenuModalWindow({
                 playPixelBlip(sfxEnabled);
                 onChangeTab(t.id);
               }}
-              className={`px-2.5 py-1 font-pixel text-[10px] sm:text-[11px] uppercase cursor-pointer whitespace-nowrap border-2 transition-colors ${
+              className={`px-3 py-1.5 font-tech font-bold text-xs uppercase cursor-pointer whitespace-nowrap border-2 transition-colors ${
                 tab === t.id
                   ? 'bg-[#ff9f38] text-[#140902] border-[#050711]'
-                  : 'bg-[#0c1228] text-[#ccd6f2] border-[#2d3e73] hover:border-[#67e8f9]'
+                  : 'bg-[#0c1228] text-[#dbe4fa] border-[#2d3e73] hover:border-[#67e8f9]'
               }`}
             >
               {t.label}
@@ -269,59 +269,57 @@ export function MenuModalWindow({
           type="button"
           onClick={onClose}
           aria-label="Cerrar ventana"
-          className="w-7 h-7 bg-[#0b1024] border border-[#3d4f85] hover:border-[#ff9f38] text-[#ccd6f2] hover:text-white flex items-center justify-center cursor-pointer shrink-0"
+          className="w-8 h-8 bg-[#0b1024] border border-[#3d4f85] hover:border-[#ff9f38] text-[#ccd6f2] hover:text-white flex items-center justify-center cursor-pointer shrink-0"
         >
           <X className="w-4 h-4" />
         </button>
       </div>
 
-      {/* Content Area */}
-      <div className="p-3.5 sm:p-5 overflow-y-auto retro-scroll">
+      {/* Scrollable Content Area (guaranteed bounded height!) */}
+      <div className="flex-1 min-h-0 p-4 sm:p-5 overflow-y-auto retro-scroll">
         {/* TAB 1: ALL SERVICES */}
         {tab === 'servicios' && (
-          <div className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h2 className="font-pixel font-bold text-sm sm:text-base text-[#fff7eb]">
-                  CATÁLOGO COMPLETO DE SERVICIOS ({ALL_SERVICES.length})
-                </h2>
-                <p className="text-xs text-[#8d9dc7]">
-                  Toca cualquier servicio para ver a Jordan en acción y cotizar directo por WhatsApp.
-                </p>
-              </div>
+          <div className="space-y-3.5">
+            <div>
+              <h2 className="font-pixel font-bold text-lg sm:text-xl text-[#fff7eb]">
+                CATÁLOGO COMPLETO DE SERVICIOS ({ALL_SERVICES.length})
+              </h2>
+              <p className="text-xs sm:text-sm text-[#9eb0db] mt-0.5">
+                Toca cualquier servicio para ver a Jordan en acción y cotizar directo por WhatsApp.
+              </p>
             </div>
 
-            <div className="grid sm:grid-cols-2 gap-2.5">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {ALL_SERVICES.map((srv) => (
                 <div
                   key={srv.id}
-                  className="bg-[#0b1126] border-2 border-[#2a3a6d] hover:border-[#ff9f38] p-3 flex flex-col justify-between gap-2.5 transition-colors"
+                  className="bg-[#0b1126] border-2 border-[#2a3a6d] hover:border-[#ff9f38] p-3.5 flex flex-col justify-between gap-3 transition-colors"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-1.5">
                       <span
-                        className="inline-flex items-center gap-1.5 font-pixel text-[11px] font-bold"
+                        className="inline-flex items-center gap-1.5 font-tech font-bold text-xs uppercase"
                         style={{ color: srv.accentColor }}
                       >
-                        {getServiceIcon(srv.id, 'w-3.5 h-3.5')}
+                        {getServiceIcon(srv.id, 'w-4 h-4')}
                         <span>{srv.shortLabel}</span>
                       </span>
-                      <span className="font-pixel text-[9px] text-[#4ade80]">
+                      <span className="font-tech font-semibold text-[11px] text-[#4ade80]">
                         {srv.roiBadge}
                       </span>
                     </div>
-                    <h3 className="font-pixel font-bold text-xs text-[#fff7eb]">
+                    <h3 className="font-tech font-bold text-sm sm:text-[15px] text-[#fff7eb] leading-snug">
                       {srv.title}
                     </h3>
-                    <p className="text-[11px] text-[#ccd6f2] mt-1 leading-snug">
+                    <p className="text-xs text-[#ccd6f2] mt-1 leading-relaxed">
                       {srv.tagline}
                     </p>
                   </div>
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => onSelectService(srv.id)}
-                      className="pixel-btn pixel-btn-cyan flex-1 py-1.5 px-2 text-[10px]"
+                      className="pixel-btn pixel-btn-cyan flex-1 py-1.5 px-2 text-[11px]"
                     >
                       <span>VER EN CUARTO</span>
                     </button>
@@ -330,7 +328,7 @@ export function MenuModalWindow({
                       target="_blank"
                       rel="noreferrer"
                       onClick={() => playQuestConfirmSfx(sfxEnabled)}
-                      className="pixel-btn pixel-btn-emerald py-1.5 px-2.5 text-[10px]"
+                      className="pixel-btn pixel-btn-emerald py-1.5 px-2.5 text-[11px]"
                     >
                       <WhatsappIcon className="w-3.5 h-3.5" />
                       <span>COTIZAR</span>
@@ -344,43 +342,43 @@ export function MenuModalWindow({
 
         {/* TAB 2: PORTAFOLIO */}
         {tab === 'portafolio' && (
-          <div className="space-y-3">
+          <div className="space-y-3.5">
             <div>
-              <h2 className="font-pixel font-bold text-sm sm:text-base text-[#fff7eb]">
+              <h2 className="font-pixel font-bold text-lg sm:text-xl text-[#fff7eb]">
                 SOLUCIONES &amp; CASOS IMPLEMENTADOS (+50 PROYECTOS)
               </h2>
-              <p className="text-xs text-[#8d9dc7]">
+              <p className="text-xs sm:text-sm text-[#9eb0db] mt-0.5">
                 Ejemplos reales de soluciones que desarrollo para empresas y emprendedores.
               </p>
             </div>
-            <div className="grid sm:grid-cols-2 gap-3">
+            <div className="grid sm:grid-cols-2 gap-3.5">
               {PORTFOLIO_CASES.map((item) => (
                 <div
                   key={item.id}
-                  className="bg-[#0b1126] border-2 border-[#2a3a6d] p-3.5 flex flex-col justify-between gap-2.5"
+                  className="bg-[#0b1126] border-2 border-[#2a3a6d] p-4 flex flex-col justify-between gap-3"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-1">
-                      <span className="font-pixel text-[9px] text-[#67e8f9]">
+                    <div className="flex items-center justify-between gap-2 mb-1.5">
+                      <span className="font-tech font-bold text-[11px] text-[#67e8f9] uppercase">
                         {item.tag}
                       </span>
-                      <span className="px-1.5 py-0.5 bg-[#122b25] border border-[#4ade80]/50 font-pixel text-[9px] text-[#4ade80]">
+                      <span className="px-2 py-0.5 bg-[#122b25] border border-[#4ade80]/50 font-tech font-semibold text-[11px] text-[#4ade80]">
                         {item.impact}
                       </span>
                     </div>
-                    <h3 className="font-pixel font-bold text-xs sm:text-sm text-[#fff7eb]">
+                    <h3 className="font-tech font-bold text-sm sm:text-base text-[#fff7eb]">
                       {item.title}
                     </h3>
-                    <p className="text-xs text-[#ccd6f2] mt-1 leading-relaxed">
+                    <p className="text-xs sm:text-[13px] text-[#ccd6f2] mt-1 leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
-                  <div className="space-y-2 pt-2 border-t border-[#1e2c57]">
-                    <div className="flex flex-wrap gap-1">
+                  <div className="space-y-2.5 pt-2.5 border-t border-[#1e2c57]">
+                    <div className="flex flex-wrap gap-1.5">
                       {item.techs.map((t) => (
                         <span
                           key={t}
-                          className="px-1.5 py-0.5 bg-[#141d3f] border border-[#2d3e73] font-pixel text-[9px] text-[#ccd6f2]"
+                          className="px-2 py-0.5 bg-[#141d3f] border border-[#2d3e73] font-tech font-semibold text-[11px] text-[#ccd6f2]"
                         >
                           {t}
                         </span>
@@ -390,7 +388,7 @@ export function MenuModalWindow({
                       <button
                         type="button"
                         onClick={() => onSelectService(item.linkedServiceId)}
-                        className="pixel-btn pixel-btn-slate flex-1 py-1.5 text-[10px]"
+                        className="pixel-btn pixel-btn-slate flex-1 py-2 text-[11px]"
                       >
                         VER ESTACIÓN
                       </button>
@@ -400,7 +398,7 @@ export function MenuModalWindow({
                         )}
                         target="_blank"
                         rel="noreferrer"
-                        className="pixel-btn pixel-btn-emerald flex-1 py-1.5 text-[10px]"
+                        className="pixel-btn pixel-btn-emerald flex-1 py-2 text-[11px]"
                       >
                         QUIERO ALGO ASÍ
                       </a>
@@ -414,12 +412,12 @@ export function MenuModalWindow({
 
         {/* TAB 3: TECH STACK */}
         {tab === 'stack' && (
-          <div className="space-y-3">
+          <div className="space-y-3.5">
             <div>
-              <h2 className="font-pixel font-bold text-sm sm:text-base text-[#fff7eb]">
+              <h2 className="font-pixel font-bold text-lg sm:text-xl text-[#fff7eb]">
                 INVENTARIO TECNOLÓGICO ({TECHNOLOGIES.length} HERRAMIENTAS)
               </h2>
-              <p className="text-xs text-[#8d9dc7]">
+              <p className="text-xs sm:text-sm text-[#9eb0db] mt-0.5">
                 Stack moderno y probado para desarrollo web, apps móviles, bots e infraestructura.
               </p>
             </div>
@@ -427,20 +425,20 @@ export function MenuModalWindow({
               {TECHNOLOGIES.map((tech) => (
                 <div
                   key={tech.name}
-                  className="bg-[#0b1126] border-2 border-[#2a3a6d] hover:border-[#67e8f9] p-2.5 flex flex-col items-center text-center gap-1.5 transition-colors"
+                  className="bg-[#0b1126] border-2 border-[#2a3a6d] hover:border-[#67e8f9] p-3 flex flex-col items-center text-center gap-1.5 transition-colors"
                 >
-                  <div className="w-9 h-9 bg-[#141d3f] border border-[#304178] flex items-center justify-center p-1.5">
+                  <div className="w-10 h-10 bg-[#141d3f] border border-[#304178] flex items-center justify-center p-1.5">
                     <img
                       src={tech.logo}
                       alt={tech.name}
-                      className="w-5 h-5 object-contain"
+                      className="w-6 h-6 object-contain"
                       referrerPolicy="no-referrer"
                     />
                   </div>
-                  <div className="font-pixel font-bold text-[10px] text-[#fff7eb]">
+                  <div className="font-tech font-bold text-xs text-[#fff7eb]">
                     {tech.name}
                   </div>
-                  <div className="text-[10px] text-[#8d9dc7] leading-none">
+                  <div className="text-[11px] text-[#9eb0db] leading-none">
                     {tech.cat}
                   </div>
                 </div>
@@ -459,51 +457,51 @@ export function MenuModalWindow({
                 className="w-20 h-24 object-cover object-top border-2 border-[#050711] shadow-[0_4px_0_#050711] shrink-0"
               />
               <div className="space-y-2">
-                <span className="inline-block px-2 py-0.5 bg-[#162654] border border-[#38bdf8] font-pixel text-[10px] text-[#67e8f9]">
+                <span className="inline-block px-2.5 py-0.5 bg-[#162654] border border-[#38bdf8] font-tech font-bold text-[11px] text-[#67e8f9]">
                   INGENIERO DE SISTEMAS • FULL-STACK &amp; AUTOMATIZACIÓN
                 </span>
-                <h2 className="font-pixel font-bold text-base text-[#fff7eb]">
+                <h2 className="font-pixel font-bold text-xl text-[#fff7eb]">
                   JORDAN CHACÓN VILLACÍS
                 </h2>
-                <p className="text-xs sm:text-sm text-[#ccd6f2] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#dbe4fa] leading-relaxed">
                   Ayudo a empresas y emprendedores a vender más, automatizar procesos repetitivos y mantener su infraestructura tecnológica segura y operando sin fallas.
                 </p>
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-2.5 text-center">
-              <div className="p-2.5 bg-[#0b1126] border-2 border-[#2a3a6d]">
-                <div className="font-pixel font-bold text-base text-[#ffc470]">+5</div>
-                <div className="font-pixel text-[9px] text-[#8d9dc7]">AÑOS EXP</div>
+            <div className="grid grid-cols-3 gap-3 text-center">
+              <div className="p-3 bg-[#0b1126] border-2 border-[#2a3a6d]">
+                <div className="font-pixel font-bold text-xl text-[#ffc470]">+5</div>
+                <div className="font-tech font-bold text-[11px] text-[#9eb0db]">AÑOS EXP</div>
               </div>
-              <div className="p-2.5 bg-[#0b1126] border-2 border-[#2a3a6d]">
-                <div className="font-pixel font-bold text-base text-[#4ade80]">+50</div>
-                <div className="font-pixel text-[9px] text-[#8d9dc7]">PROYECTOS</div>
+              <div className="p-3 bg-[#0b1126] border-2 border-[#2a3a6d]">
+                <div className="font-pixel font-bold text-xl text-[#4ade80]">+50</div>
+                <div className="font-tech font-bold text-[11px] text-[#9eb0db]">PROYECTOS</div>
               </div>
-              <div className="p-2.5 bg-[#0b1126] border-2 border-[#2a3a6d]">
-                <div className="font-pixel font-bold text-base text-[#67e8f9]">
+              <div className="p-3 bg-[#0b1126] border-2 border-[#2a3a6d]">
+                <div className="font-pixel font-bold text-xl text-[#67e8f9]">
                   {visitCount !== null ? visitCount.toLocaleString() : '142'}
                 </div>
-                <div className="font-pixel text-[9px] text-[#8d9dc7]">VISITAS LIVE</div>
+                <div className="font-tech font-bold text-[11px] text-[#9eb0db]">VISITAS LIVE</div>
               </div>
             </div>
 
-            <div className="grid sm:grid-cols-3 gap-2.5">
-              <div className="p-3 bg-[#0b1126] border border-[#2a3a6d]">
-                <div className="font-pixel text-[10px] text-[#ff9f38]">1. DIAGNÓSTICO</div>
-                <p className="text-[11px] text-[#ccd6f2] mt-1">
+            <div className="grid sm:grid-cols-3 gap-3">
+              <div className="p-3.5 bg-[#0b1126] border border-[#2a3a6d]">
+                <div className="font-tech font-bold text-xs text-[#ff9f38]">1. DIAGNÓSTICO GRATIS</div>
+                <p className="text-xs text-[#ccd6f2] mt-1 leading-relaxed">
                   Conversamos 15 min por WhatsApp y te doy una propuesta clara y sin rodeos.
                 </p>
               </div>
-              <div className="p-3 bg-[#0b1126] border border-[#2a3a6d]">
-                <div className="font-pixel text-[10px] text-[#67e8f9]">2. CONSTRUCCIÓN</div>
-                <p className="text-[11px] text-[#ccd6f2] mt-1">
+              <div className="p-3.5 bg-[#0b1126] border border-[#2a3a6d]">
+                <div className="font-tech font-bold text-xs text-[#67e8f9]">2. CONSTRUCCIÓN ÁGIL</div>
+                <p className="text-xs text-[#ccd6f2] mt-1 leading-relaxed">
                   Avances reales visibles para validar juntos cada detalle de tu proyecto.
                 </p>
               </div>
-              <div className="p-3 bg-[#0b1126] border border-[#2a3a6d]">
-                <div className="font-pixel text-[10px] text-[#4ade80]">3. ENTREGA + SOPORTE</div>
-                <p className="text-[11px] text-[#ccd6f2] mt-1">
+              <div className="p-3.5 bg-[#0b1126] border border-[#2a3a6d]">
+                <div className="font-tech font-bold text-xs text-[#4ade80]">3. ENTREGA + SOPORTE</div>
+                <p className="text-xs text-[#ccd6f2] mt-1 leading-relaxed">
                   Puesta en producción, capacitación y soporte continuo garantizado.
                 </p>
               </div>
@@ -515,10 +513,10 @@ export function MenuModalWindow({
         {tab === 'contacto' && (
           <div className="space-y-4">
             <div>
-              <h2 className="font-pixel font-bold text-sm sm:text-base text-[#fff7eb]">
+              <h2 className="font-pixel font-bold text-lg sm:text-xl text-[#fff7eb]">
                 COTIZACIÓN RÁPIDA EN 10 SEGUNDOS
               </h2>
-              <p className="text-xs text-[#8d9dc7]">
+              <p className="text-xs sm:text-sm text-[#9eb0db] mt-0.5">
                 Elige tu servicio, escribe una línea opcional y abre tu WhatsApp listo para enviar.
               </p>
             </div>
@@ -534,10 +532,10 @@ export function MenuModalWindow({
                       playPixelBlip(sfxEnabled);
                       setContactServiceId(srv.id);
                     }}
-                    className={`p-2 font-pixel text-[10px] text-left cursor-pointer border-2 transition-colors flex items-center gap-1.5 ${
+                    className={`p-2.5 font-tech font-bold text-xs text-left cursor-pointer border-2 transition-colors flex items-center gap-1.5 ${
                       active
                         ? 'bg-[#ff9f38] text-[#140902] border-[#050711]'
-                        : 'bg-[#0b1126] text-[#ccd6f2] border-[#2a3a6d] hover:border-[#67e8f9]'
+                        : 'bg-[#0b1126] text-[#dbe4fa] border-[#2a3a6d] hover:border-[#67e8f9]'
                     }`}
                   >
                     <span className="truncate">{srv.shortLabel}</span>
@@ -552,43 +550,43 @@ export function MenuModalWindow({
               value={contactNote}
               onChange={(e) => setContactNote(e.target.value)}
               placeholder="Ej: Necesito un sistema web / app móvil / bot WhatsApp / soporte..."
-              className="w-full px-3 py-2.5 bg-[#090e22] border-2 border-[#3d4f85] focus:border-[#ff9f38] focus:outline-none text-xs text-[#fff7eb] placeholder-[#7384b0]"
+              className="w-full px-3.5 py-2.5 bg-[#090e22] border-2 border-[#3d4f85] focus:border-[#ff9f38] focus:outline-none text-sm text-[#fff7eb] placeholder-[#7384b0]"
             />
 
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               <a
                 id="modal-whatsapp-send"
                 href={buildWhatsAppUrl(finalMessage)}
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => playQuestConfirmSfx(sfxEnabled)}
-                className="pixel-btn pixel-btn-emerald w-full py-3 px-4 text-xs"
+                className="pixel-btn pixel-btn-emerald w-full py-3 px-4 text-xs sm:text-sm"
               >
                 <WhatsappIcon className="w-4 h-4 shrink-0" />
                 <span>ENVIAR A WHATSAPP ({CONTACT_INFO.whatsappShort})</span>
               </a>
 
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 gap-2.5">
                 <a
                   href={buildMailtoUrl(`Cotización: ${selectedContactService.title}`, finalMessage)}
-                  className="pixel-btn pixel-btn-cyan py-2 px-3 text-[10px]"
+                  className="pixel-btn pixel-btn-cyan py-2.5 px-3 text-xs"
                 >
-                  <Mail className="w-3.5 h-3.5 shrink-0" />
+                  <Mail className="w-4 h-4 shrink-0" />
                   <span>ENVIAR CORREO</span>
                 </a>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="pixel-btn pixel-btn-slate py-2 px-3 text-[10px]"
+                  className="pixel-btn pixel-btn-slate py-2.5 px-3 text-xs"
                 >
                   {copied ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-[#4ade80]" />
+                      <Check className="w-4 h-4 text-[#4ade80]" />
                       <span className="text-[#4ade80]">COPIADO</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="w-3.5 h-3.5 text-[#ffc470]" />
+                      <Copy className="w-4 h-4 text-[#ffc470]" />
                       <span>COPIAR EMAIL</span>
                     </>
                   )}
@@ -598,22 +596,22 @@ export function MenuModalWindow({
 
             {/* Social Links */}
             <div className="pt-3 border-t border-[#253363] flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[11px] text-[#8d9dc7] flex items-center gap-1">
-                <Sparkles className="w-3.5 h-3.5 text-[#4ade80]" />
+              <span className="text-xs text-[#9eb0db] flex items-center gap-1.5">
+                <Sparkles className="w-4 h-4 text-[#4ade80]" />
                 {CONTACT_INFO.email}
               </span>
-              <div className="flex items-center gap-1.5">
-                <a href={CONTACT_INFO.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="pixel-btn pixel-btn-slate p-1.5">
-                  <Linkedin className="w-3.5 h-3.5 text-[#38bdf8]" />
+              <div className="flex items-center gap-2">
+                <a href={CONTACT_INFO.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="pixel-btn pixel-btn-slate p-2">
+                  <Linkedin className="w-4 h-4 text-[#38bdf8]" />
                 </a>
-                <a href={CONTACT_INFO.youtube} target="_blank" rel="noreferrer" aria-label="YouTube" className="pixel-btn pixel-btn-slate p-1.5">
-                  <Youtube className="w-3.5 h-3.5 text-[#fb7185]" />
+                <a href={CONTACT_INFO.youtube} target="_blank" rel="noreferrer" aria-label="YouTube" className="pixel-btn pixel-btn-slate p-2">
+                  <Youtube className="w-4 h-4 text-[#fb7185]" />
                 </a>
-                <a href={CONTACT_INFO.tiktok} target="_blank" rel="noreferrer" aria-label="TikTok" className="pixel-btn pixel-btn-slate p-1.5">
-                  <TiktokIcon className="w-3.5 h-3.5 text-[#f472b6]" />
+                <a href={CONTACT_INFO.tiktok} target="_blank" rel="noreferrer" aria-label="TikTok" className="pixel-btn pixel-btn-slate p-2">
+                  <TiktokIcon className="w-4 h-4 text-[#f472b6]" />
                 </a>
-                <a href={CONTACT_INFO.facebook} target="_blank" rel="noreferrer" aria-label="Facebook" className="pixel-btn pixel-btn-slate p-1.5">
-                  <Facebook className="w-3.5 h-3.5 text-[#60a5fa]" />
+                <a href={CONTACT_INFO.facebook} target="_blank" rel="noreferrer" aria-label="Facebook" className="pixel-btn pixel-btn-slate p-2">
+                  <Facebook className="w-4 h-4 text-[#60a5fa]" />
                 </a>
               </div>
             </div>

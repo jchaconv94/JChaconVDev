@@ -687,9 +687,9 @@ export default function App() {
             onClick={(e) => {
               if (e.target === e.currentTarget) setActiveModalTab(null);
             }}
-            className="hidden md:flex absolute inset-0 z-40 bg-[#050814]/65 backdrop-blur-[2px] items-center justify-center p-6"
+            className="hidden md:flex absolute inset-0 z-40 bg-[#050814]/70 backdrop-blur-[2px] items-center justify-center p-4 lg:p-6 overflow-hidden"
           >
-            <div className="w-full max-w-3xl max-h-[86%]">
+            <div className="w-full max-w-5xl max-h-full flex flex-col min-h-0">
               <MenuModalWindow
                 tab={activeModalTab}
                 visitCount={visitCount}
