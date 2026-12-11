@@ -37,16 +37,18 @@ export interface ServiceItem {
 
 export type ProjectIconKey =
   | 'yupana'
+  | 'yupana-pos'
+  | 'khipuy'
   | 'pagadia'
   | 'tenlo'
+  | 'inmunia'
   | 'pharmacy-web'
   | 'pharmacy-desktop'
   | 'backup'
   | 'bingo-online'
   | 'studio-16bit'
-  | 'amarchay'
   | 'comprobante-ok'
-  | 'servicop'
+  | 'serviq'
   | 'ecopiel'
   | 'restaurante-saas'
   | 'easy-farma'
@@ -96,8 +98,8 @@ export const ABOUT_PROFILE = {
   location: 'San Martín, Perú',
   bio: 'Soy Ingeniero de Sistemas enfocado en construir software a medida, aplicativos móviles, automatización de procesos, redes, soporte técnico y seguridad informática. Desarrollo soluciones prácticas para negocios, comercios y el sector salud.',
   highlights: [
-    'Creador de aplicativos propios en producción: Yupana (control automático de caja para Yape/Plin), Pagadia (tarjetas de crédito) y Tenlo (documentos personales).',
-    'Desarrollador de sistemas sectoriales: ToolKit SISMED (web y escritorio), Easy Farma, Agroacopio, Restaurante SaaS, Servicop Finanzas y Comprobante OK.',
+    'Creador de aplicativos propios en producción: Yupana + Yupana POS (Yape/Plin y facturación), Khipuy (finanzas), Pagadia (tarjetas de crédito) y Tenlo (documentos personales).',
+    'Desarrollador de sistemas web y sectoriales: Inmunia, ToolKit SISMED (web y escritorio), Easy Farma, Comprobante OK, EcoPiel, ServiQ Finanzas, Restaurante SaaS y Agroacopio.',
     'Especialista en automatización empresarial (n8n, AppScript, AppSheet, bots WhatsApp), soporte técnico TI, redes y seguridad informática.',
   ],
 };
@@ -306,15 +308,43 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: 'yupana',
     name: 'Yupana — ¡Tu caja se anota sola!',
-    platformBadge: 'APP MÓVIL + WEB POS',
+    platformBadge: 'APP MÓVIL + WEB',
     category: 'movil',
     accentColor: '#4ade80',
     iconKey: 'yupana',
     logoUrl: 'https://raw.githubusercontent.com/jchaconv94/yupana-web/main/icono.svg',
-    desc: 'Aplicativo móvil + plataforma web POS: cada Yape y Plin que llega al celular se anota solo, cuadra tu caja al cierre y controla cuánto cobró cada miembro del equipo.',
-    techs: ['App Móvil', 'Web POS', 'Yape / Plin', 'Automatización'],
+    desc: 'Aplicativo móvil Android + web: cada Yape y Plin que llega al celular se anota solo, cuadra tu caja al cierre y controla cuánto cobró cada miembro del equipo.',
+    techs: ['App Móvil', 'Yape / Plin', 'Caja Automática', 'Web'],
     liveUrl: 'https://jchaconv94.github.io/yupana-web/',
     repoUrl: 'https://github.com/jchaconv94/yupana-web',
+    linkedServiceId: 'moviles',
+    featured: true,
+  },
+  {
+    id: 'yupana-pos',
+    name: 'Yupana POS',
+    platformBadge: 'WEB EN VIVO • POS',
+    category: 'web-saas',
+    accentColor: '#22c55e',
+    iconKey: 'yupana-pos',
+    logoUrl: 'https://raw.githubusercontent.com/jchaconv94/yupana-web/main/pos/icono.svg',
+    desc: 'Sistema Punto de Venta web conectado al ecosistema Yupana para emitir boletas y facturas electrónicas, consultar DNI al instante y sincronizar turnos y caja en tiempo real.',
+    techs: ['Web POS', 'Boletas & Facturas', 'Consulta DNI', 'PWA'],
+    liveUrl: 'https://jchaconv94.github.io/yupana-web/pos/',
+    repoUrl: 'https://github.com/jchaconv94/yupana-web',
+    linkedServiceId: 'software',
+    featured: true,
+  },
+  {
+    id: 'khipuy',
+    name: 'Khipuy',
+    platformBadge: 'APP MÓVIL • FINANZAS',
+    category: 'movil',
+    accentColor: '#f43f5e',
+    iconKey: 'khipuy',
+    logoUrl: 'https://raw.githubusercontent.com/jchaconv94/yupana-web/main/khipuy/icono.svg',
+    desc: 'Aplicativo móvil de finanzas personales y grupales para Android: registra ingresos, gastos y metas compartidas mediante invitaciones rápidas con sincronización en la nube.',
+    techs: ['App Móvil', 'Finanzas', 'Android', 'Invitaciones'],
     linkedServiceId: 'moviles',
     featured: true,
   },
@@ -363,6 +393,52 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     featured: true,
   },
   {
+    id: 'inmunia',
+    name: 'Inmunia',
+    platformBadge: 'APLICATIVO WEB • SALUD',
+    category: 'salud',
+    accentColor: '#38bdf8',
+    iconKey: 'inmunia',
+    desc: 'Aplicativo web especializado para gestión, seguimiento y control de inmunizaciones y registros de salud con reportes rápidos y trazabilidad.',
+    techs: ['Web App', 'Salud', 'Inmunizaciones', 'Reportes'],
+    linkedServiceId: 'software',
+  },
+  {
+    id: 'comprobante-ok',
+    name: 'Comprobante OK',
+    platformBadge: 'WEB EN VIVO • SUNAT',
+    category: 'web-saas',
+    accentColor: '#38bdf8',
+    iconKey: 'comprobante-ok',
+    desc: 'Plataforma web validadora de facturas y comprobantes electrónicos SUNAT al instante, con organización por lotes y verificación rápida para empresas y contadores.',
+    techs: ['Next.js', 'Validador SUNAT', 'Comprobantes', 'Lotes'],
+    liveUrl: 'https://comprobante-ok.vercel.app/',
+    linkedServiceId: 'software',
+  },
+  {
+    id: 'ecopiel',
+    name: 'EcoPiel — Jabones Artesanales',
+    platformBadge: 'WEB EN VIVO • E-COMMERCE',
+    category: 'web-saas',
+    accentColor: '#34d399',
+    iconKey: 'ecopiel',
+    desc: 'Tienda web y catálogo interactivo de jabones artesanales de glicerina vegetal hechos a mano en San Martín, Perú, con explorador de ingredientes y pedidos rápidos.',
+    techs: ['Next.js', 'Catálogo Web', 'PWA', 'UX Móvil'],
+    liveUrl: 'https://ecopielperu.vercel.app/',
+    linkedServiceId: 'web',
+  },
+  {
+    id: 'serviq-finanzas',
+    name: 'ServiQ Finanzas',
+    platformBadge: 'APLICATIVO WEB • FINANZAS',
+    category: 'web-saas',
+    accentColor: '#60a5fa',
+    iconKey: 'serviq',
+    desc: 'Sistema web de gestión financiera y control administrativo para seguimiento de ingresos, egresos, cuotas, cartera de clientes y reportes gerenciales.',
+    techs: ['Web App', 'Finanzas', 'Reportes', 'Control de Caja'],
+    linkedServiceId: 'software',
+  },
+  {
     id: 'toolkit-ogm',
     name: 'ToolKit SISMED (Desktop)',
     platformBadge: 'SOFTWARE WINDOWS',
@@ -382,18 +458,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     accentColor: '#2dd4bf',
     iconKey: 'easy-farma',
     desc: 'Sistema de gestión diseñado para boticas y farmacias: control rápido de ventas, inventario por lotes y fechas de vencimiento, caja diaria y reportes comerciales.',
-    techs: ['Sistema Web', 'Inventario', 'Lotes & Vencimientos', 'POS'],
-    linkedServiceId: 'software',
-  },
-  {
-    id: 'comprobante-ok',
-    name: 'Comprobante OK',
-    platformBadge: 'PLATAFORMA WEB',
-    category: 'web-saas',
-    accentColor: '#38bdf8',
-    iconKey: 'comprobante-ok',
-    desc: 'Plataforma web para verificación, control y gestión ágil de comprobantes de pago electrónicos y operaciones comerciales para negocios.',
-    techs: ['Web App', 'Comprobantes', 'Validación', 'Gestión'],
+    techs: ['Sistema POS', 'Inventario', 'Lotes & Vencimientos', 'Farmacias'],
     linkedServiceId: 'software',
   },
   {
@@ -408,17 +473,6 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     linkedServiceId: 'software',
   },
   {
-    id: 'servicop-finanzas',
-    name: 'Servicop Finanzas',
-    platformBadge: 'SISTEMA FINANCIERO',
-    category: 'web-saas',
-    accentColor: '#60a5fa',
-    iconKey: 'servicop',
-    desc: 'Sistema web de gestión financiera y control administrativo para seguimiento de ingresos, egresos, cuotas, cartera de clientes y reportes gerenciales.',
-    techs: ['Web App', 'Finanzas', 'Reportes', 'Control de Caja'],
-    linkedServiceId: 'software',
-  },
-  {
     id: 'agroacopio',
     name: 'Agroacopio',
     platformBadge: 'SISTEMA AGRÍCOLA',
@@ -428,28 +482,6 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     desc: 'Sistema de control para centros de acopio agrícola: registro de productores, pesaje, control de calidad/humedad, liquidaciones de compra y trazabilidad de lotes.',
     techs: ['Sistema Web', 'Acopio', 'Liquidaciones', 'Trazabilidad'],
     linkedServiceId: 'software',
-  },
-  {
-    id: 'amarchay',
-    name: 'Amarchay',
-    platformBadge: 'PLATAFORMA WEB',
-    category: 'web-saas',
-    accentColor: '#f472b6',
-    iconKey: 'amarchay',
-    desc: 'Sistema y plataforma digital a medida desarrollada para optimizar la gestión operativa, atención y presencia comercial del negocio.',
-    techs: ['Web App', 'Gestión Digital', 'Responsive'],
-    linkedServiceId: 'web',
-  },
-  {
-    id: 'ecopiel',
-    name: 'Ecopiel',
-    platformBadge: 'WEB & GESTIÓN',
-    category: 'web-saas',
-    accentColor: '#34d399',
-    iconKey: 'ecopiel',
-    desc: 'Solución web comercial orientada a ventas y catálogo digital para potenciar la marca y agilizar pedidos directos de clientes.',
-    techs: ['Web Comercial', 'Catálogo', 'UX Móvil'],
-    linkedServiceId: 'web',
   },
   {
     id: 'virtual-bingo-online',

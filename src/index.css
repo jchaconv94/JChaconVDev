@@ -69,6 +69,17 @@ body,
   image-rendering: crisp-edges;
 }
 
+@media (min-width: 768px) {
+  .room-stage-outer {
+    container-type: size;
+  }
+
+  .room-stage-canvas {
+    width: min(100cqw, calc(100cqh * 16 / 9));
+    height: min(100cqh, calc(100cqw * 9 / 16));
+  }
+}
+
 /* =========================================================
    16-BIT FRAMES, BUTTONS & HUD BAR
    ========================================================= */

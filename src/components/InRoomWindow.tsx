@@ -29,11 +29,12 @@ import {
   Building2,
   UtensilsCrossed,
   Sprout,
-  Store,
+  ShieldPlus,
   Leaf,
   Cross,
   Layers,
   Send,
+  PiggyBank,
 } from 'lucide-react';
 import jordanPortraitImg from '../assets/jordan-pixel-portrait.webp';
 import {
@@ -101,11 +102,16 @@ function ProjectIcon({ project }: { project: PortfolioProject }) {
   const renderIcon = (key: ProjectIconKey) => {
     switch (key) {
       case 'yupana':
+      case 'yupana-pos':
         return <Wallet className={cls} />;
+      case 'khipuy':
+        return <PiggyBank className={cls} />;
       case 'pagadia':
         return <CreditCard className={cls} />;
       case 'tenlo':
         return <FileBadge2 className={cls} />;
+      case 'inmunia':
+        return <ShieldPlus className={cls} />;
       case 'pharmacy-web':
       case 'pharmacy-desktop':
         return <Pill className={cls} />;
@@ -113,14 +119,12 @@ function ProjectIcon({ project }: { project: PortfolioProject }) {
         return <Cross className={cls} />;
       case 'comprobante-ok':
         return <Receipt className={cls} />;
-      case 'servicop':
+      case 'serviq':
         return <Building2 className={cls} />;
       case 'restaurante-saas':
         return <UtensilsCrossed className={cls} />;
       case 'agroacopio':
         return <Sprout className={cls} />;
-      case 'amarchay':
-        return <Store className={cls} />;
       case 'ecopiel':
         return <Leaf className={cls} />;
       case 'bingo-online':

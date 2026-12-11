@@ -23,6 +23,7 @@ import roomAutomationImg from './assets/room-automation-16bit.webp';
 import roomMobileImg from './assets/room-mobile-16bit.webp';
 import {
   ALL_SERVICES,
+  PORTFOLIO_PROJECTS,
   ServiceItem,
   ModalTab,
   CharacterPose,
@@ -158,13 +159,13 @@ export default function App() {
       {/* ================================================================
           TOP 16-BIT HUD HEADER BAR (EXACT REFERENCE AESTHETIC)
           ================================================================ */}
-      <header className="h-14 sm:h-16 bg-[#0d132b] border-b-[3px] border-[#3d4f85] shadow-[0_3px_0_#050711] px-2.5 sm:px-5 flex items-center justify-between gap-2 shrink-0 z-40">
+      <header className="h-12 sm:h-14 bg-[#0d132b] border-b-[3px] border-[#3d4f85] shadow-[0_3px_0_#050711] px-2.5 sm:px-5 flex items-center justify-between gap-2 shrink-0 z-40">
         {/* Left: Name + Heart + HP Bar + Status */}
         <div className="flex flex-col justify-center min-w-0">
           <button
             type="button"
             onClick={handleResetIdle}
-            className="text-left font-tech font-bold text-sm sm:text-lg md:text-xl text-[#fff7eb] leading-none truncate cursor-pointer hover:text-[#ffc470] transition-colors tracking-wide"
+            className="text-left font-tech font-bold text-xs sm:text-base md:text-lg text-[#fff7eb] leading-none truncate cursor-pointer hover:text-[#ffc470] transition-colors tracking-wide"
             title="Volver al inicio del cuarto"
           >
             JORDAN CHACÓN - ING. DE SISTEMAS
@@ -176,8 +177,8 @@ export default function App() {
               className="flex items-center gap-1.5"
               title={`Energía: ${hpLevel}% (haz clic en la taza de café para recargar)`}
             >
-              <Heart className="w-3.5 h-3.5 text-[#f43f5e] fill-[#f43f5e] shrink-0" />
-              <div className="w-16 sm:w-24 h-2.5 bg-[#070b1a] border-2 border-[#3d4f85] p-[1px]">
+              <Heart className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#f43f5e] fill-[#f43f5e] shrink-0" />
+              <div className="w-14 sm:w-24 h-2 sm:h-2.5 bg-[#070b1a] border-2 border-[#3d4f85] p-[1px]">
                 <div
                   className="h-full bg-[#22c55e] transition-all duration-300"
                   style={{ width: `${hpLevel}%` }}
@@ -196,7 +197,7 @@ export default function App() {
         </div>
 
         {/* Right: Sound Toggle + COTIZAR AHORA + Mail Icon */}
-        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             id="hud-sfx-btn"
             type="button"
@@ -210,9 +211,9 @@ export default function App() {
             className="pixel-btn pixel-btn-slate p-1.5 sm:p-2"
           >
             {sfxEnabled ? (
-              <Volume2 className="w-4 h-4 text-[#67e8f9]" />
+              <Volume2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#67e8f9]" />
             ) : (
-              <VolumeX className="w-4 h-4 text-[#8d9dc7]" />
+              <VolumeX className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#8d9dc7]" />
             )}
           </button>
 
@@ -220,7 +221,7 @@ export default function App() {
             id="hud-cotizar-btn"
             type="button"
             onClick={() => handleOpenTab('contacto')}
-            className="pixel-btn pixel-btn-emerald px-3 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-xs"
+            className="pixel-btn pixel-btn-emerald px-2.5 py-1 sm:px-4 sm:py-1.5 text-[11px] sm:text-xs"
           >
             <span>COTIZAR AHORA</span>
           </button>
@@ -231,7 +232,7 @@ export default function App() {
             onClick={() => handleOpenTab('contacto')}
             aria-label="Abrir contacto y correo"
             title="Correo y contacto rápido"
-            className="hidden sm:inline-flex pixel-btn pixel-btn-cyan p-2"
+            className="hidden sm:inline-flex pixel-btn pixel-btn-cyan p-1.5 sm:p-2"
           >
             <Mail className="w-4 h-4" />
           </button>
@@ -239,13 +240,34 @@ export default function App() {
       </header>
 
       {/* ================================================================
-          MAIN SINGLE-SCREEN WORKSPACE (FULL-BLEED 100% WIDTH & HEIGHT!)
+          MAIN SINGLE-SCREEN WORKSPACE
           ================================================================ */}
       <main className="flex-1 min-h-0 flex flex-col md:block relative overflow-hidden bg-[#060916]">
-        {/* Full-Bleed Interactive Room Container */}
-        <div className="relative w-full aspect-[16/9] md:aspect-auto md:h-full shrink-0 flex items-center justify-center bg-[#060916] overflow-hidden">
-          {/* Full-Bleed 16:9 Cover Canvas (fills 100% of screen width & height with ZERO black bars!) */}
-          <div className="relative w-full aspect-[16/9] md:min-w-full md:min-h-full shrink-0 overflow-hidden">
+        {/* Interactive Room Stage:
+            - Desktop: 100% uncropped 16:9 room (full ceiling VISITAS + full desk) over seamless ambient studio wall (zero stark black bars!)
+            - Mobile: Clean unobstructed 16:9 room (zero floating tags covering character), collapses when browsing full modal tabs */}
+        <div
+          className={`room-stage-outer relative w-full aspect-[16/9] md:aspect-auto md:h-full shrink-0 items-center justify-center bg-[#060916] overflow-hidden ${
+            activeModalTab ? 'hidden md:flex' : 'flex'
+          }`}
+        >
+          {/* Ambient Blurred Studio Wall Extension (fills ultra-wide side edges seamlessly on desktop) */}
+          <img
+            src={
+              POSE_FRAMES.find((f) => f.pose === currentPose)?.src || roomIdleImg
+            }
+            alt=""
+            aria-hidden="true"
+            className="hidden md:block absolute inset-0 w-full h-full object-cover scale-110 blur-2xl brightness-[0.38] saturate-125 pointer-events-none select-none"
+            draggable={false}
+          />
+          <div
+            aria-hidden="true"
+            className="hidden md:block absolute inset-0 bg-radial from-transparent via-transparent to-[#050814]/75 pointer-events-none"
+          />
+
+          {/* Sharp 100% Uncropped 16:9 Room Canvas (exact pixel alignment for every tag, desk item & LED counter) */}
+          <div className="room-stage-canvas relative w-full aspect-[16/9] md:aspect-auto shrink-0 overflow-hidden md:shadow-[0_0_60px_rgba(4,7,18,0.85)]">
             {/* 6 PURE AI-GENERATED CHARACTER ACTION FRAMES */}
             <div className="absolute inset-0">
               {POSE_FRAMES.map((frame) => (
@@ -321,36 +343,52 @@ export default function App() {
               </div>
             )}
 
-            {/* HANGING LED VISITOR COUNTER (EXACT WALL PERSPECTIVE) */}
+            {/* HANGING LED VISITOR COUNTER (EXACT WALL PERSPECTIVE — NEVER CLIPPED) */}
             <div
               style={{ left: '4.2%', top: '5.5%' }}
               className="absolute z-20 pointer-events-none flex flex-col"
             >
-              <div className="flex justify-between px-4 sm:px-7 -mt-5 sm:-mt-8">
-                <span className="w-1 sm:w-1.5 h-5 sm:h-9 bg-[#232f5c] border-x border-[#050711] block" />
-                <span className="w-1 sm:w-1.5 h-5 sm:h-9 bg-[#232f5c] border-x border-[#050711] block" />
+              <div className="hidden md:flex justify-between px-6 -mt-8">
+                <span className="w-1.5 h-9 bg-[#232f5c] border-x border-[#050711] block" />
+                <span className="w-1.5 h-9 bg-[#232f5c] border-x border-[#050711] block" />
               </div>
-              <div className="led-board px-2.5 py-1 sm:px-4 sm:py-2 flex items-center gap-1.5 sm:gap-2.5 -mt-0.5">
-                <span className="font-tech font-bold text-[10px] sm:text-base md:text-lg text-[#67e8f9] tracking-wider leading-none">
+              <div className="led-board px-2 py-0.5 md:px-4 md:py-1.5 flex items-center gap-1.5 md:gap-2.5 -mt-0.5">
+                <span className="font-tech font-bold text-[9px] md:text-base lg:text-lg text-[#67e8f9] tracking-wider leading-none">
                   VISITAS:
                 </span>
                 <span
                   id="led-visits-counter"
-                  className="led-digits text-xs sm:text-xl md:text-2xl font-bold leading-none tracking-widest"
+                  className="led-digits text-[11px] md:text-xl lg:text-2xl font-bold leading-none tracking-widest"
                 >
                   {formattedVisits}
                 </span>
               </div>
             </div>
 
-            {/* JORDAN'S SPEECH BUBBLE (NO MAGIC STAR ICON!) */}
+            {/* DESKTOP JORDAN SPEECH BUBBLE */}
             {activeService && !activeModalTab && (
               <div
                 key={activeService.id}
                 style={{ left: bubblePos.left, top: bubblePos.top }}
-                className="hidden sm:flex absolute z-25 pointer-events-none anim-bubble-pop items-center gap-1.5 px-3 py-1 bg-[#fff7eb] text-[#0b1024] border-2 border-[#050711] shadow-[0_4px_0_#050711] font-tech font-bold text-xs whitespace-nowrap"
+                className="hidden md:flex absolute z-25 pointer-events-none anim-bubble-pop items-center gap-1.5 px-3 py-1 bg-[#fff7eb] text-[#0b1024] border-2 border-[#050711] shadow-[0_4px_0_#050711] font-tech font-bold text-xs whitespace-nowrap"
               >
                 <span>{activeService.speechBubble}</span>
+              </div>
+            )}
+
+            {/* MOBILE SLIM BOTTOM ACTION CAPTION (NEVER COVERS CHARACTER!) */}
+            {activeService && !activeModalTab && (
+              <div className="md:hidden absolute bottom-1.5 left-2 right-2 z-25 flex items-center justify-between gap-2 px-2.5 py-1 bg-[#0b1024]/90 border border-[#ff9f38] backdrop-blur-[2px]">
+                <span className="font-tech font-bold text-[11px] text-[#fff7eb] truncate">
+                  {activeService.speechBubble}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleResetIdle}
+                  className="font-tech font-bold text-[10px] text-[#67e8f9] uppercase shrink-0 cursor-pointer"
+                >
+                  Reiniciar
+                </button>
               </div>
             )}
 
@@ -407,7 +445,7 @@ export default function App() {
               className="absolute z-20 cursor-pointer bg-transparent border-0 focus:outline-none"
             />
 
-            {/* Clickable Floating 16-Bit Speech-Pointer Tags */}
+            {/* DESKTOP-ONLY Floating 16-Bit Speech-Pointer Tags (hidden on mobile so they NEVER cover Jordan!) */}
             {roomPinnedServices.map((srv) => {
               const pin = srv.roomPin!;
               const isSelected = activeServiceId === srv.id;
@@ -418,7 +456,7 @@ export default function App() {
                   type="button"
                   onClick={() => handleSelectService(srv.id)}
                   style={{ left: pin.x, top: pin.y }}
-                  className={`room-tag z-20 px-2 py-0.5 sm:px-3 sm:py-1 text-[9px] sm:text-xs whitespace-nowrap ${
+                  className={`hidden md:block room-tag z-20 px-3 py-1 text-xs whitespace-nowrap ${
                     isSelected ? 'is-active' : ''
                   }`}
                 >
@@ -427,7 +465,7 @@ export default function App() {
               );
             })}
 
-            {/* Neon Green WHATSAPP DIRECTO Callout on Desk Smartphone */}
+            {/* DESKTOP-ONLY Neon Green WHATSAPP DIRECTO Callout on Desk Smartphone */}
             <a
               id="room-tag-whatsapp"
               href={buildWhatsAppUrl(activeService?.whatsappMsg)}
@@ -435,10 +473,10 @@ export default function App() {
               rel="noreferrer"
               onClick={() => playQuestConfirmSfx(sfxEnabled)}
               style={{ left: '76%', top: '81%' }}
-              className="room-tag-whatsapp z-20 px-2 py-1 sm:px-3 sm:py-1.5 flex items-center gap-1.5 sm:gap-2 whitespace-nowrap"
+              className="hidden md:flex room-tag-whatsapp z-20 px-3 py-1.5 items-center gap-2 whitespace-nowrap"
             >
-              <WhatsappIcon className="w-3.5 h-3.5 sm:w-5 sm:h-5 shrink-0" />
-              <span className="flex flex-col leading-[1.05] text-[8px] sm:text-[11px] text-left">
+              <WhatsappIcon className="w-5 h-5 shrink-0" />
+              <span className="flex flex-col leading-[1.05] text-[11px] text-left">
                 <span>WHATSAPP</span>
                 <span>DIRECTO</span>
               </span>
@@ -449,8 +487,7 @@ export default function App() {
           </div>
 
           {/* ============================================================
-              DESKTOP OVERLAYS ANCHORED TO OUTER FULL-SCREEN VIEWPORT
-              (NEVER CLIPPED BY 16:9 COVER OVERSCAN!)
+              DESKTOP OVERLAYS ANCHORED TO OUTER VIEWPORT
               ============================================================ */}
           {/* Desktop Floating In-Room Service Window */}
           {activeService && !activeModalTab && (
@@ -495,11 +532,11 @@ export default function App() {
             ))}
           </nav>
 
-          {/* Quick Hint Pill on Bottom-Right (when idle on desktop) */}
+          {/* Subtle Hint Pill at Top-Center (never collides with WHATSAPP DIRECTO or desk!) */}
           {!activeService && !activeModalTab && (
-            <div className="hidden md:flex items-center gap-2 absolute right-4 bottom-3 z-25 px-3 py-1.5 bg-[#0b1024]/92 border-2 border-[#3d4f85] font-tech font-bold text-[11px] text-[#dbe4fa]">
+            <div className="hidden md:flex items-center gap-2 absolute top-2.5 left-1/2 -translate-x-1/2 z-25 px-3.5 py-1 bg-[#0b1024]/88 border-2 border-[#3d4f85] font-tech font-bold text-[11px] text-[#dbe4fa] whitespace-nowrap">
               <span className="w-2 h-2 bg-[#4ade80] animate-pulse" />
-              <span>HAZ CLIC EN CUALQUIER OBJETO DEL CUARTO PARA INTERACTUAR</span>
+              <span>HAZ CLIC EN CUALQUIER ESTACIÓN DEL CUARTO PARA INTERACTUAR</span>
             </div>
           )}
 
@@ -517,41 +554,52 @@ export default function App() {
         </div>
 
         {/* ==============================================================
-            MOBILE IN-SCREEN INTERACTIVE PANEL (ZERO OUTER PAGE SCROLL)
+            MOBILE IN-SCREEN INTERACTIVE DECK (CLEAN, TOUCH-FRIENDLY UX)
             ============================================================== */}
         <div className="md:hidden flex-1 min-h-0 flex flex-col bg-[#0b1126] border-t-[3px] border-[#3d4f85] overflow-hidden">
-          <div className="flex items-center gap-1.5 px-2.5 py-2 bg-[#0f1733] border-b-2 border-[#253363] overflow-x-auto retro-scroll shrink-0">
-            {ALL_SERVICES.map((srv) => {
-              const isSelected = activeServiceId === srv.id && !activeModalTab;
-              return (
-                <button
-                  key={`mob-${srv.id}`}
-                  type="button"
-                  onClick={() => handleSelectService(srv.id)}
-                  className={`px-2.5 py-1 font-tech font-bold text-[11px] uppercase whitespace-nowrap cursor-pointer border-2 flex items-center gap-1 shrink-0 ${
-                    isSelected
-                      ? 'bg-[#ff9f38] text-[#140902] border-[#050711]'
-                      : 'bg-[#0b1024] text-[#dbe4fa] border-[#2d3e73]'
-                  }`}
-                >
-                  {getServiceIcon(srv.id, 'w-3 h-3')}
-                  <span>{srv.shortLabel}</span>
-                </button>
-              );
-            })}
-          </div>
+          {/* Interactive Station Strip (visible when room is shown so tapping animates Jordan cleanly!) */}
+          {!activeModalTab && (
+            <div className="bg-[#0f1733] border-b-2 border-[#253363] px-2.5 py-2 shrink-0 space-y-1.5">
+              <div className="flex items-center justify-between text-[10px] font-tech font-bold text-[#8d9dc7] uppercase tracking-wider px-0.5">
+                <span>ESTACIONES INTERACTIVAS</span>
+                <span className="text-[#4ade80]">TOCA PARA VER EN ACCIÓN</span>
+              </div>
+              <div className="flex items-center gap-1.5 overflow-x-auto retro-scroll pb-0.5">
+                {ALL_SERVICES.map((srv) => {
+                  const isSelected = activeServiceId === srv.id;
+                  return (
+                    <button
+                      key={`mob-${srv.id}`}
+                      type="button"
+                      onClick={() => handleSelectService(srv.id)}
+                      className={`px-3 py-1.5 font-tech font-bold text-[11px] uppercase whitespace-nowrap cursor-pointer border-2 flex items-center gap-1.5 shrink-0 transition-colors ${
+                        isSelected
+                          ? 'bg-[#ff9f38] text-[#140902] border-[#050711]'
+                          : 'bg-[#0b1024] text-[#dbe4fa] border-[#2d3e73]'
+                      }`}
+                    >
+                      {getServiceIcon(srv.id, 'w-3.5 h-3.5')}
+                      <span>{srv.shortLabel}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
-          <div className="flex-1 min-h-0 overflow-y-auto retro-scroll p-3">
+          <div className="flex-1 min-h-0 overflow-y-auto retro-scroll p-2.5 flex flex-col">
             {activeModalTab ? (
-              <MenuModalWindow
-                tab={activeModalTab}
-                visitCount={visitCount}
-                sfxEnabled={sfxEnabled}
-                onChangeTab={setActiveModalTab}
-                onSelectService={handleSelectService}
-                onClose={() => setActiveModalTab(null)}
-                idPrefix="mobile-"
-              />
+              <div className="flex-1 min-h-0 flex flex-col">
+                <MenuModalWindow
+                  tab={activeModalTab}
+                  visitCount={visitCount}
+                  sfxEnabled={sfxEnabled}
+                  onChangeTab={setActiveModalTab}
+                  onSelectService={handleSelectService}
+                  onClose={() => setActiveModalTab(null)}
+                  idPrefix="mobile-"
+                />
+              </div>
             ) : activeService ? (
               <ServiceDetailWindow
                 service={activeService}
@@ -563,33 +611,42 @@ export default function App() {
             ) : (
               <div className="pixel-frame p-3.5 bg-[#121a38] space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-tech font-bold text-[11px] text-[#67e8f9]">
-                    // TOCA UN OBJETO ARRIBA O UN SERVICIO
+                  <span className="font-tech font-bold text-xs text-[#67e8f9] uppercase">
+                    ESTUDIO DE INGENIERÍA TI
                   </span>
-                  <span className="font-tech font-bold text-[11px] text-[#ffc470]">
+                  <span className="px-2 py-0.5 bg-[#18234c] border border-[#3d4f85] font-tech font-bold text-[10px] text-[#ffc470]">
                     +50 PROYECTOS
                   </span>
                 </div>
                 <p className="text-xs text-[#dbe4fa] leading-relaxed">
                   Soy el <strong className="text-[#fff7eb]">Ing. Jordan Chacón</strong>. Desarrollo software a medida, apps móviles, automatizaciones con bots, soporte TI, redes y seguridad informática.
                 </p>
+
+                <a
+                  href={buildWhatsAppUrl()}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => playQuestConfirmSfx(sfxEnabled)}
+                  className="pixel-btn pixel-btn-emerald w-full py-2.5 px-3 text-xs"
+                >
+                  <WhatsappIcon className="w-4 h-4 shrink-0" />
+                  <span>WHATSAPP DIRECTO (+51 956 606 972)</span>
+                </a>
+
                 <div className="grid grid-cols-2 gap-2">
-                  <a
-                    href={buildWhatsAppUrl()}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={() => playQuestConfirmSfx(sfxEnabled)}
-                    className="pixel-btn pixel-btn-emerald py-2.5 px-2 text-[11px]"
+                  <button
+                    type="button"
+                    onClick={() => handleOpenTab('portafolio')}
+                    className="pixel-btn pixel-btn-cyan py-2 px-2 text-[11px]"
                   >
-                    <WhatsappIcon className="w-3.5 h-3.5 shrink-0" />
-                    <span>WHATSAPP YA</span>
-                  </a>
+                    <span>PORTAFOLIO ({PORTFOLIO_PROJECTS.length})</span>
+                  </button>
                   <button
                     type="button"
                     onClick={() => handleOpenTab('servicios')}
-                    className="pixel-btn pixel-btn-amber py-2.5 px-2 text-[11px]"
+                    className="pixel-btn pixel-btn-amber py-2 px-2 text-[11px]"
                   >
-                    <span>VER {ALL_SERVICES.length} SERVICIOS</span>
+                    <span>{ALL_SERVICES.length} SERVICIOS</span>
                   </button>
                 </div>
               </div>
