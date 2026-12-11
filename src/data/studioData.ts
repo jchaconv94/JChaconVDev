@@ -2,7 +2,11 @@ export type CharacterPose = 'idle' | 'coding' | 'hardware' | 'server' | 'automat
 
 export type StationEffect = 'none' | 'coding' | 'hardware' | 'server' | 'automation' | 'mobile';
 
-export type ModalTab = 'servicios' | 'portafolio' | 'stack' | 'sobre' | 'contacto';
+export type ModalTab = 'portafolio' | 'servicios' | 'stack' | 'sobre' | 'contacto';
+
+export type PortfolioCategory = 'todos' | 'movil' | 'web-saas' | 'salud' | 'automatizacion';
+
+export type TechCategory = 'todos' | 'frontend' | 'backend' | 'automatizacion';
 
 export interface ServiceItem {
   id: string;
@@ -17,7 +21,6 @@ export interface ServiceItem {
   pose: CharacterPose;
   effect: StationEffect;
   dockSide: 'left' | 'right';
-  cameraFocus: string;
   speechBubble: string;
   deliverables: string[];
   techs: string[];
@@ -33,33 +36,46 @@ export interface ServiceItem {
 }
 
 export type ProjectIconKey =
-  | 'pharmacy-desktop'
-  | 'gift-web'
-  | 'bingo'
-  | 'bingo-online'
-  | 'backup'
-  | 'pharmacy-web'
-  | 'portfolio-v1'
-  | 'studio-16bit'
-  | 'pagadia'
   | 'yupana'
-  | 'tenlo';
+  | 'pagadia'
+  | 'tenlo'
+  | 'pharmacy-web'
+  | 'pharmacy-desktop'
+  | 'backup'
+  | 'bingo-online'
+  | 'studio-16bit'
+  | 'amarchay'
+  | 'comprobante-ok'
+  | 'servicop'
+  | 'ecopiel'
+  | 'restaurante-saas'
+  | 'easy-farma'
+  | 'agroacopio';
 
-export interface GitHubProject {
-  order: string;
+export interface PortfolioProject {
   id: string;
-  repoName: string;
   name: string;
-  date: string;
-  category: string;
+  platformBadge: string;
+  category: Exclude<PortfolioCategory, 'todos'>;
   accentColor: string;
   iconKey: ProjectIconKey;
   logoUrl?: string;
   desc: string;
   techs: string[];
-  repoUrl: string;
   liveUrl?: string;
+  repoUrl?: string;
   linkedServiceId: string;
+  featured?: boolean;
+}
+
+export interface TechItem {
+  name: string;
+  cat: string;
+  group: Exclude<TechCategory, 'todos'>;
+  level: number;
+  logo: string;
+  useCase: string;
+  usedIn: string[];
 }
 
 export const CONTACT_INFO = {
@@ -76,13 +92,13 @@ export const CONTACT_INFO = {
 
 export const ABOUT_PROFILE = {
   fullName: 'Ing. Jordan Chacón Villacís',
-  role: 'Ingeniero de Sistemas • Full-Stack, Apps Móviles & Automatización',
+  role: 'Ingeniero de Sistemas • Software, Apps Móviles & Automatización',
   location: 'San Martín, Perú',
-  bio: 'Ingeniero de Sistemas especializado en crear software a medida, aplicaciones móviles, automatización de procesos y soluciones de soporte y seguridad TI. Combino experiencia real en el sector salud (DIRESA San Martín — sistemas SISMED y respaldos automáticos) con el desarrollo de productos digitales propios como Yupana, Pagadia y Tenlo.',
+  bio: 'Soy Ingeniero de Sistemas enfocado en construir software a medida, aplicativos móviles, automatización de procesos, redes, soporte técnico y seguridad informática. Desarrollo soluciones prácticas para negocios, comercios y el sector salud.',
   highlights: [
-    'Creador de Yupana (control automático de caja para Yape/Plin), Pagadia (control inteligente de tarjetas de crédito) y Tenlo (gestor de documentos personales).',
-    'Desarrollador de ToolKit SISMED (escritorio Python + web React/Supabase) y Autobackup SISMED para logística farmacéutica en la DIRESA San Martín.',
-    'Experto en automatización con n8n, Google AppScript, AppSheet, bots de WhatsApp, servidores Linux/Docker y soporte técnico empresarial.',
+    'Creador de aplicativos propios en producción: Yupana (control automático de caja para Yape/Plin), Pagadia (tarjetas de crédito) y Tenlo (documentos personales).',
+    'Desarrollador de sistemas sectoriales: ToolKit SISMED (web y escritorio), Easy Farma, Agroacopio, Restaurante SaaS, Servicop Finanzas y Comprobante OK.',
+    'Especialista en automatización empresarial (n8n, AppScript, AppSheet, bots WhatsApp), soporte técnico TI, redes y seguridad informática.',
   ],
 };
 
@@ -97,7 +113,7 @@ export function buildMailtoUrl(subject?: string, body?: string): string {
   const s = subject || 'Consulta de Proyecto Tecnológico — Jordan Chacón';
   const b =
     body ||
-    'Hola Ing. Jordan,\n\nVisité tu estudio interactivo 16-bit y me gustaría cotizar el siguiente servicio:\n\n';
+    'Hola Ing. Jordan,\n\nVisité tu página web y me gustaría cotizar el siguiente servicio:\n\n';
   return `mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b)}`;
 }
 
@@ -107,24 +123,23 @@ export const ALL_SERVICES: ServiceItem[] = [
     code: '01',
     shortLabel: 'SOFTWARE',
     title: 'Desarrollo de Software a Medida',
-    tagline: 'Sistemas web y de escritorio diseñados 100% para hacer crecer tu negocio',
-    desc: 'Diseño y desarrollo sistemas administrativos, control de inventarios, ventas, facturación, reportes institucionales y plataformas web/desktop a medida.',
+    tagline: 'Sistemas web, SaaS y escritorio diseñados para ordenar y escalar tu negocio',
+    desc: 'Diseño y desarrollo sistemas comerciales, control de inventarios, ventas, comprobantes, farmacias, restaurantes, acopio y plataformas a medida según tu operación real.',
     roiBadge: '+Control y Ventas',
     responseTime: 'Cotización < 1h',
     accentColor: '#22d3ee',
     pose: 'coding',
     effect: 'coding',
     dockSide: 'left',
-    cameraFocus: 'scale(1.04) translate(-1%, -1%)',
-    speechBubble: '¡Programando tu sistema a medida!',
+    speechBubble: 'Programando tu sistema a medida...',
     deliverables: [
-      'Sistemas web administrativos, CRMs, inventarios y software Windows',
-      'Bases de datos rápidas, seguras y listas para escalar (MySQL / Supabase / Firebase)',
-      'Despliegue en la nube + capacitación para tu equipo',
+      'Sistemas web administrativos, SaaS, inventarios y software Windows',
+      'Bases de datos rápidas, seguras y en tiempo real (MySQL / Supabase / Firebase)',
+      'Puesta en marcha + capacitación para tu equipo',
     ],
-    techs: ['React', 'TypeScript', 'Python', 'Node.js', 'PHP', 'MySQL', 'Supabase'],
+    techs: ['React', 'TypeScript', 'Python', 'Node.js', 'PHP', 'Supabase', 'MySQL'],
     whatsappMsg:
-      'Hola Ing. Jordan, toqué la estación de *Desarrollo de Software a Medida* en tu estudio 16-bit y quiero cotizar un sistema para mi negocio.',
+      'Hola Ing. Jordan, vi tu servicio de *Desarrollo de Software a Medida* y quiero cotizar un sistema para mi negocio.',
     roomPin: {
       x: '61%',
       y: '58%',
@@ -139,22 +154,21 @@ export const ALL_SERVICES: ServiceItem[] = [
     code: '02',
     shortLabel: 'APPS MÓVILES',
     title: 'Aplicaciones Móviles & PWAs',
-    tagline: 'Lleva tu negocio al bolsillo de tus clientes o equipo de campo',
-    desc: 'Creo aplicaciones móviles reales y rápidas (como Yupana, Pagadia y Tenlo) para Android, iOS, PWAs instalables y apps empresariales en AppSheet.',
-    roiBadge: 'Android / iOS / AppSheet',
+    tagline: 'Apps rápidas en el celular conectadas a tu panel web en tiempo real',
+    desc: 'Creo aplicativos móviles (como Yupana, Pagadia y Tenlo) para finanzas, cobros Yape/Plin, ventas, documentos y operaciones en campo con sincronización web.',
+    roiBadge: 'Android / iOS / Web',
     responseTime: 'Prototipo Rápido',
     accentColor: '#a78bfa',
     pose: 'mobile',
     effect: 'mobile',
     dockSide: 'left',
-    cameraFocus: 'scale(1.04) translate(-1%, -1%)',
-    speechBubble: '¡Probando tu app en el móvil!',
+    speechBubble: 'Probando tu app en el móvil...',
     deliverables: [
-      'Apps móviles nativas/PWA para finanzas, ventas, pedidos y documentos',
-      'Apps internas en AppSheet para inventario, visitas y personal en campo',
-      'Sincronización en tiempo real con Firebase, Supabase y paneles web',
+      'Apps móviles nativas y PWAs instalables con panel web sincronizado',
+      'Apps internas en AppSheet para inventarios, entregas y equipo en campo',
+      'Notificaciones, alertas inteligentes y funcionamiento rápido en celular',
     ],
-    techs: ['AppSheet', 'React', 'PWA', 'Firebase', 'TypeScript', 'REST APIs'],
+    techs: ['React', 'PWA', 'AppSheet', 'Firebase', 'Supabase', 'TypeScript'],
     whatsappMsg:
       'Hola Ing. Jordan, me interesa cotizar una *Aplicación Móvil* para mi negocio.',
     roomPin: {
@@ -171,20 +185,19 @@ export const ALL_SERVICES: ServiceItem[] = [
     code: '03',
     shortLabel: 'AUTOMATIZACIÓN',
     title: 'Automatización y Soluciones Digitales',
-    tagline: 'Bots 24/7 y flujos automáticos que ahorran decenas de horas semanales',
-    desc: 'Conecto WhatsApp, Google Workspace, Drive, correos, hojas de cálculo y sistemas mediante bots y workflows inteligentes que eliminan el trabajo repetitivo.',
+    tagline: 'Bots 24/7 y flujos automáticos que ahorran horas de trabajo manual',
+    desc: 'Conecto WhatsApp, Google Workspace, Drive, correos y hojas de cálculo con flujos automáticos y bots inteligentes que trabajan sin errores.',
     roiBadge: 'Ahorra +15h/semana',
     responseTime: 'Entrega Ágil',
     accentColor: '#ff9f38',
     pose: 'automation',
     effect: 'automation',
     dockSide: 'left',
-    cameraFocus: 'scale(1.04) translate(-2%, 0%)',
-    speechBubble: '¡Programando bots en los monitores!',
+    speechBubble: 'Programando bots y automatizaciones...',
     deliverables: [
       'Bots de atención al cliente, cotización y seguimiento por WhatsApp',
-      'Automatizaciones en n8n, Google AppScript y respaldos automáticos a Drive',
-      'Reportes automáticos, alertas en tiempo real e integración de APIs',
+      'Automatizaciones en n8n, Google AppScript y respaldos a Drive',
+      'Reportes automáticos, alertas e integración de APIs',
     ],
     techs: ['n8n', 'AppScript', 'AppSheet', 'Bots WhatsApp', 'Python', 'APIs'],
     whatsappMsg:
@@ -203,22 +216,21 @@ export const ALL_SERVICES: ServiceItem[] = [
     code: '04',
     shortLabel: 'SOPORTE TI',
     title: 'Soporte Técnico Informático',
-    tagline: 'Tus equipos, redes e impresoras operando al 100% sin paradas',
-    desc: 'Mantenimiento preventivo y correctivo, instalación, optimización y solución rápida de fallas en computadoras, laptops, impresoras, software y redes.',
+    tagline: 'Tus equipos, laptops, impresoras y software funcionando al 100%',
+    desc: 'Mantenimiento preventivo y correctivo, instalación de sistemas y software, optimización de rendimiento y solución rápida de fallas en equipos.',
     roiBadge: 'Cero Tiempos Muertos',
     responseTime: 'Atención Inmediata',
     accentColor: '#4ade80',
     pose: 'hardware',
     effect: 'hardware',
     dockSide: 'right',
-    cameraFocus: 'scale(1.04) translate(2%, 0%)',
-    speechBubble: '¡Revisando hardware y diagnóstico!',
+    speechBubble: 'Diagnosticando equipos y hardware...',
     deliverables: [
-      'Diagnóstico, reparación y aceleración de PCs y Laptops',
-      'Instalación de sistemas Windows/Linux, licencias y software empresarial',
-      'Soporte remoto inmediato o planes de mantenimiento mensual TI',
+      'Diagnóstico, reparación y optimización de PCs y Laptops',
+      'Instalación de Windows, programas empresariales e impresoras',
+      'Soporte remoto inmediato o mantenimiento preventivo para oficinas',
     ],
-    techs: ['Hardware', 'Windows', 'Linux', 'Redes LAN/WiFi', 'Mantenimiento'],
+    techs: ['Hardware', 'Windows', 'Software', 'Impresoras', 'Mantenimiento'],
     whatsappMsg:
       'Hola Ing. Jordan, necesito *Soporte Técnico Informático* para mis equipos o empresa.',
     roomPin: {
@@ -234,25 +246,24 @@ export const ALL_SERVICES: ServiceItem[] = [
     id: 'seguridad',
     code: '05',
     shortLabel: 'SEGURIDAD',
-    title: 'Consultoría Tecnológica y Seguridad Informática',
-    tagline: 'Protege los datos críticos de tu empresa contra pérdidas y ataques',
-    desc: 'Asesoría experta para optimizar tu arquitectura TI e implementar buenas prácticas de seguridad, respaldos automáticos, firewalls y protección continua.',
-    roiBadge: 'Datos 100% Blindados',
-    responseTime: 'Auditoría Preventiva',
+    title: 'Consultoría Tecnológica, Redes y Seguridad Informática',
+    tagline: 'Asesoría TI, redes ordenadas y protección de tu información crítica',
+    desc: 'Asesoría para optimizar tus herramientas tecnológicas, configuración de redes LAN/WiFi, respaldos automáticos anti-pérdidas y buenas prácticas de seguridad informática.',
+    roiBadge: 'Redes & Datos Seguros',
+    responseTime: 'Asesoría Preventiva',
     accentColor: '#fb7185',
     pose: 'server',
     effect: 'server',
     dockSide: 'right',
-    cameraFocus: 'scale(1.04) translate(3%, 0%)',
-    speechBubble: '¡Auditando el servidor y backups!',
+    speechBubble: 'Auditando redes, backups y seguridad...',
     deliverables: [
-      'Copias de seguridad automáticas locales y en la nube anti-pérdidas',
-      'Configuración de Firewalls, VPNs, antivirus corporativo y accesos',
-      'Auditoría de vulnerabilidades y consultoría estratégica tecnológica',
+      'Copias de seguridad automáticas locales y en la nube (Google Drive)',
+      'Configuración y mejora de redes WiFi/LAN, routers y accesos seguros',
+      'Auditoría tecnológica, antivirus corporativo y protección de información',
     ],
-    techs: ['Auditoría TI', 'Backups', 'Firewalls', 'Antivirus', 'Linux Security'],
+    techs: ['Redes LAN/WiFi', 'Backups', 'Firewalls', 'Antivirus', 'Auditoría TI'],
     whatsappMsg:
-      'Hola Ing. Jordan, busco *Consultoría Tecnológica / Seguridad Informática y Backups* para proteger mi negocio.',
+      'Hola Ing. Jordan, busco *Consultoría Tecnológica, Redes o Seguridad Informática* para proteger mi negocio.',
     roomPin: {
       x: '8%',
       y: '33%',
@@ -267,236 +278,326 @@ export const ALL_SERVICES: ServiceItem[] = [
     code: '06',
     shortLabel: 'PÁGINAS WEB',
     title: 'Diseño Web, Landing Pages & Tiendas Online',
-    tagline: 'Sitios rápidos, memorables y optimizados para convertir visitas en clientes',
-    desc: 'Creo páginas web corporativas, landing pages de alta conversión, catálogos digitales y tiendas online conectadas directamente a tu WhatsApp.',
+    tagline: 'Sitios rápidos, atractivos y optimizados para vender por WhatsApp',
+    desc: 'Creo páginas web corporativas, landing pages de alta conversión, catálogos digitales y tiendas online modernas adaptadas al celular.',
     roiBadge: 'Enfoque 100% Ventas',
     responseTime: 'Entrega Rápida',
     accentColor: '#38bdf8',
     pose: 'coding',
     effect: 'coding',
     dockSide: 'left',
-    cameraFocus: 'scale(1.04) translate(-1%, -1%)',
-    speechBubble: '¡Diseñando una web que vende!',
+    speechBubble: 'Diseñando una web que vende...',
     deliverables: [
       'Landing pages comerciales rápidas y 100% adaptadas a celular',
-      'Integración directa con WhatsApp, formularios y métricas en vivo',
-      'Optimización SEO para posicionarte en Google',
+      'Botones de contacto directo a WhatsApp, formularios y métricas',
+      'Posicionamiento SEO básico y publicación lista para compartir',
     ],
-    techs: ['React', 'Vite', 'TypeScript', 'SEO', 'Firebase', 'NGINX'],
+    techs: ['React', 'TypeScript', 'Vite', 'SEO', 'Firebase'],
     whatsappMsg:
-      'Hola Ing. Jordan, quiero cotizar una *Página Web / Landing Page* profesional que venda para mi negocio.',
-  },
-  {
-    id: 'cloud',
-    code: '07',
-    shortLabel: 'SERVIDORES & CLOUD',
-    title: 'Redes, Servidores Linux & Cloud',
-    tagline: 'Infraestructura estable, rápida y lista para operar 24/7',
-    desc: 'Implemento, migro y administro servidores Linux, contenedores Docker, proxies NGINX, bases de datos y redes corporativas de alto rendimiento.',
-    roiBadge: 'Disponibilidad 99.9%',
-    responseTime: 'Soporte Experto',
-    accentColor: '#f59e0b',
-    pose: 'server',
-    effect: 'server',
-    dockSide: 'right',
-    cameraFocus: 'scale(1.04) translate(3%, 0%)',
-    speechBubble: '¡Revisando servidores y Docker!',
-    deliverables: [
-      'Despliegue de servidores VPS/Cloud con Docker y NGINX + SSL',
-      'Monitoreo, optimización de rendimiento y migraciones sin caídas',
-      'Diseño y ordenamiento de redes empresariales',
-    ],
-    techs: ['Linux', 'Docker', 'NGINX', 'MySQL', 'Firebase', 'Redes'],
-    whatsappMsg:
-      'Hola Ing. Jordan, necesito ayuda con *Servidores, Docker, Linux o Infraestructura Cloud*.',
+      'Hola Ing. Jordan, quiero cotizar una *Página Web / Landing Page* profesional para mi negocio.',
   },
 ];
 
 /**
- * ALL 11 public projects from github.com/jchaconv94 ordered from the very first (Nov 2024)
- * to the latest (Oct 2026) as requested!
+ * Full verified portfolio: ONLY working live URLs (HTTP 200 verified) + all real systems
+ * built by Jordan (apps móviles, web SaaS, salud/SISMED y automatización).
  */
-export const GITHUB_PROJECTS: GitHubProject[] = [
+export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
-    order: '01',
+    id: 'yupana',
+    name: 'Yupana — ¡Tu caja se anota sola!',
+    platformBadge: 'APP MÓVIL + WEB POS',
+    category: 'movil',
+    accentColor: '#4ade80',
+    iconKey: 'yupana',
+    logoUrl: 'https://raw.githubusercontent.com/jchaconv94/yupana-web/main/icono.svg',
+    desc: 'Aplicativo móvil + plataforma web POS: cada Yape y Plin que llega al celular se anota solo, cuadra tu caja al cierre y controla cuánto cobró cada miembro del equipo.',
+    techs: ['App Móvil', 'Web POS', 'Yape / Plin', 'Automatización'],
+    liveUrl: 'https://jchaconv94.github.io/yupana-web/',
+    repoUrl: 'https://github.com/jchaconv94/yupana-web',
+    linkedServiceId: 'moviles',
+    featured: true,
+  },
+  {
+    id: 'pagadia',
+    name: 'Pagadia',
+    platformBadge: 'APP MÓVIL + WEB',
+    category: 'movil',
+    accentColor: '#a78bfa',
+    iconKey: 'pagadia',
+    logoUrl: 'https://raw.githubusercontent.com/jchaconv94/pagadia-web/main/icono.svg',
+    desc: 'Aplicativo móvil para controlar tarjetas de crédito: te indica con qué tarjeta comprar hoy, te avisa antes de cada fecha de pago y organiza consumos y cuotas en tu celular.',
+    techs: ['App Móvil', 'Finanzas', 'Alertas', 'Web'],
+    liveUrl: 'https://jchaconv94.github.io/pagadia-web/',
+    repoUrl: 'https://github.com/jchaconv94/pagadia-web',
+    linkedServiceId: 'moviles',
+    featured: true,
+  },
+  {
+    id: 'tenlo',
+    name: 'Tenlo',
+    platformBadge: 'APP MÓVIL + WEB',
+    category: 'movil',
+    accentColor: '#ff9f38',
+    iconKey: 'tenlo',
+    logoUrl: 'https://raw.githubusercontent.com/jchaconv94/tenlo-web/main/icono.png',
+    desc: 'Aplicativo móvil que guarda tu SOAT, DNI, licencia de conducir y documentos clave siempre a la mano en tu celular, con alertas automáticas antes de que venzan.',
+    techs: ['App Móvil', 'Documentos', 'Recordatorios', 'Web'],
+    liveUrl: 'https://jchaconv94.github.io/tenlo-web/',
+    repoUrl: 'https://github.com/jchaconv94/tenlo-web',
+    linkedServiceId: 'moviles',
+    featured: true,
+  },
+  {
+    id: 'toolkit-sismed-web',
+    name: 'ToolKit SISMED Web',
+    platformBadge: 'WEB EN VIVO • SALUD',
+    category: 'salud',
+    accentColor: '#34d399',
+    iconKey: 'pharmacy-web',
+    desc: 'Plataforma web institucional para logística de salud en DIRESA San Martín: análisis de requerimiento, stock, redistribución, claves de envío y gestión de backups SISMED.',
+    techs: ['React 19', 'TypeScript', 'Supabase', 'Salud / SISMED'],
+    liveUrl: 'https://jchaconv94.github.io/ToolkitSISMED/',
+    repoUrl: 'https://github.com/jchaconv94/ToolkitSISMED',
+    linkedServiceId: 'software',
+    featured: true,
+  },
+  {
     id: 'toolkit-ogm',
-    repoName: 'Toolkit-OGM',
     name: 'ToolKit SISMED (Desktop)',
-    date: 'Nov 2024',
-    category: 'Software Desktop • Salud',
+    platformBadge: 'SOFTWARE WINDOWS',
+    category: 'salud',
     accentColor: '#22d3ee',
     iconKey: 'pharmacy-desktop',
-    desc: 'Herramienta Windows para farmacias de la DIRESA San Martín (Perú): procesa tablas DBF de SISMED, genera el Informe de Consumo Integrado (ICI en Excel/PDF), corrige datos, sincroniza stock con Google Sheets y sube backups.',
+    desc: 'Software de escritorio en Python para farmacias SISMED: lee tablas DBF, genera el Informe de Consumo Integrado (ICI Excel/PDF), corrige datos y sincroniza con Google Sheets.',
     techs: ['Python', 'DBF / SISMED', 'Excel / PDF', 'Google Sheets'],
     repoUrl: 'https://github.com/jchaconv94/Toolkit-OGM',
     linkedServiceId: 'software',
   },
   {
-    order: '02',
-    id: 'sorpresa-web',
-    repoName: 'jchaconv94.github.io',
-    name: 'Una Sorpresa Para Ti',
-    date: 'Jun 2025',
-    category: 'Experiencia Web Interactiva',
-    accentColor: '#f472b6',
-    iconKey: 'gift-web',
-    desc: 'Aplicación web interactiva personalizada construida con React, TypeScript y Vite, desplegada en GitHub Pages.',
-    techs: ['TypeScript', 'React', 'Vite', 'GitHub Pages'],
-    repoUrl: 'https://github.com/jchaconv94/jchaconv94.github.io',
-    liveUrl: 'https://jchaconv94.github.io/',
-    linkedServiceId: 'web',
-  },
-  {
-    order: '03',
-    id: 'bingo-pro',
-    repoName: 'Bingo',
-    name: 'Virtual Bingo Pro',
-    date: 'Nov 2025',
-    category: 'Aplicación Web Interactiva',
-    accentColor: '#fbbf24',
-    iconKey: 'bingo',
-    desc: 'Sistema de bingo virtual profesional con generación de cartillas, control de sorteos en vivo e integración con Google Apps Script.',
-    techs: ['TypeScript', 'React', 'Google Apps Script'],
-    repoUrl: 'https://github.com/jchaconv94/Bingo',
+    id: 'easy-farma',
+    name: 'Easy Farma',
+    platformBadge: 'SISTEMA FARMACIAS',
+    category: 'salud',
+    accentColor: '#2dd4bf',
+    iconKey: 'easy-farma',
+    desc: 'Sistema de gestión diseñado para boticas y farmacias: control rápido de ventas, inventario por lotes y fechas de vencimiento, caja diaria y reportes comerciales.',
+    techs: ['Sistema Web', 'Inventario', 'Lotes & Vencimientos', 'POS'],
     linkedServiceId: 'software',
   },
   {
-    order: '04',
-    id: 'virtual-bingo-online',
-    repoName: 'VirtualBingoProOnline',
-    name: 'Virtual Bingo Pro Online',
-    date: 'Nov 2025',
-    category: 'Plataforma Web Multijugador',
+    id: 'comprobante-ok',
+    name: 'Comprobante OK',
+    platformBadge: 'PLATAFORMA WEB',
+    category: 'web-saas',
+    accentColor: '#38bdf8',
+    iconKey: 'comprobante-ok',
+    desc: 'Plataforma web para verificación, control y gestión ágil de comprobantes de pago electrónicos y operaciones comerciales para negocios.',
+    techs: ['Web App', 'Comprobantes', 'Validación', 'Gestión'],
+    linkedServiceId: 'software',
+  },
+  {
+    id: 'restaurante-saas',
+    name: 'Restaurante SaaS',
+    platformBadge: 'SISTEMA SAAS WEB',
+    category: 'web-saas',
     accentColor: '#fb923c',
+    iconKey: 'restaurante-saas',
+    desc: 'Sistema SaaS integral para restaurantes y pollerías: toma de pedidos por mesa, cocina, carta digital, control de caja, reportes de ventas y multi-sucursal.',
+    techs: ['SaaS Web', 'Mesas & Cocina', 'Caja', 'Carta Digital'],
+    linkedServiceId: 'software',
+  },
+  {
+    id: 'servicop-finanzas',
+    name: 'Servicop Finanzas',
+    platformBadge: 'SISTEMA FINANCIERO',
+    category: 'web-saas',
+    accentColor: '#60a5fa',
+    iconKey: 'servicop',
+    desc: 'Sistema web de gestión financiera y control administrativo para seguimiento de ingresos, egresos, cuotas, cartera de clientes y reportes gerenciales.',
+    techs: ['Web App', 'Finanzas', 'Reportes', 'Control de Caja'],
+    linkedServiceId: 'software',
+  },
+  {
+    id: 'agroacopio',
+    name: 'Agroacopio',
+    platformBadge: 'SISTEMA AGRÍCOLA',
+    category: 'web-saas',
+    accentColor: '#84cc16',
+    iconKey: 'agroacopio',
+    desc: 'Sistema de control para centros de acopio agrícola: registro de productores, pesaje, control de calidad/humedad, liquidaciones de compra y trazabilidad de lotes.',
+    techs: ['Sistema Web', 'Acopio', 'Liquidaciones', 'Trazabilidad'],
+    linkedServiceId: 'software',
+  },
+  {
+    id: 'amarchay',
+    name: 'Amarchay',
+    platformBadge: 'PLATAFORMA WEB',
+    category: 'web-saas',
+    accentColor: '#f472b6',
+    iconKey: 'amarchay',
+    desc: 'Sistema y plataforma digital a medida desarrollada para optimizar la gestión operativa, atención y presencia comercial del negocio.',
+    techs: ['Web App', 'Gestión Digital', 'Responsive'],
+    linkedServiceId: 'web',
+  },
+  {
+    id: 'ecopiel',
+    name: 'Ecopiel',
+    platformBadge: 'WEB & GESTIÓN',
+    category: 'web-saas',
+    accentColor: '#34d399',
+    iconKey: 'ecopiel',
+    desc: 'Solución web comercial orientada a ventas y catálogo digital para potenciar la marca y agilizar pedidos directos de clientes.',
+    techs: ['Web Comercial', 'Catálogo', 'UX Móvil'],
+    linkedServiceId: 'web',
+  },
+  {
+    id: 'virtual-bingo-online',
+    name: 'Virtual Bingo Pro Online',
+    platformBadge: 'WEB EN VIVO • TIEMPO REAL',
+    category: 'web-saas',
+    accentColor: '#fbbf24',
     iconKey: 'bingo-online',
-    desc: 'Evolución online de Virtual Bingo Pro con sistema completo de roles, salas en línea, sincronización en tiempo real, Google Apps Script y despliegue continuo en Render.',
-    techs: ['TypeScript', 'Roles & Auth', 'Render', 'GAS'],
+    desc: 'Aplicación web de bingo virtual online con sistema de roles, salas en vivo, generación de cartillas e integración con Google Apps Script.',
+    techs: ['TypeScript', 'React', 'Roles', 'Google Apps Script'],
+    liveUrl: 'https://virtualbingoproonline.onrender.com',
     repoUrl: 'https://github.com/jchaconv94/VirtualBingoProOnline',
     linkedServiceId: 'software',
   },
   {
-    order: '05',
     id: 'autobackup-sismed',
-    repoName: 'Autobackup_SISMED',
     name: 'Autobackup SISMED',
-    date: 'Nov 2025',
-    category: 'Automatización & Backups',
+    platformBadge: 'AUTOMATIZACIÓN & BACKUP',
+    category: 'automatizacion',
     accentColor: '#fb7185',
     iconKey: 'backup',
-    desc: 'Sistema automático de respaldo de bases de datos SISMED hacia Google Drive para proteger la información crítica de farmacias ante fallas o pérdidas.',
+    desc: 'Herramienta automática de respaldo de bases de datos SISMED hacia Google Drive para evitar pérdida de información en establecimientos de salud.',
     techs: ['Automatización', 'Google Drive', 'Backups SISMED'],
     repoUrl: 'https://github.com/jchaconv94/Autobackup_SISMED',
     linkedServiceId: 'seguridad',
   },
   {
-    order: '06',
-    id: 'toolkit-sismed-web',
-    repoName: 'ToolkitSISMED',
-    name: 'ToolKit SISMED Web',
-    date: 'Ene 2026',
-    category: 'Sistema Web Institucional',
-    accentColor: '#34d399',
-    iconKey: 'pharmacy-web',
-    desc: 'Plataforma web de logística de salud para la DIRESA San Martín: análisis de requerimiento, consulta de stock, redistribución, claves de envío, gestión de backups SISMED y administración.',
-    techs: ['React 19', 'TypeScript', 'Supabase', 'NGINX'],
-    repoUrl: 'https://github.com/jchaconv94/ToolkitSISMED',
-    liveUrl: 'https://jchaconv94.github.io/ToolkitSISMED/',
-    linkedServiceId: 'software',
-  },
-  {
-    order: '07',
-    id: 'jordandev',
-    repoName: 'JordanDev',
-    name: 'JordanDev Portafolio v1',
-    date: 'Mar 2026',
-    category: 'Landing Page Profesional',
-    accentColor: '#60a5fa',
-    iconKey: 'portfolio-v1',
-    desc: 'Primera versión de portafolio de servicios tecnológicos con despliegue automatizado en GitHub Pages.',
-    techs: ['React', 'TypeScript', 'Tailwind CSS'],
-    repoUrl: 'https://github.com/jchaconv94/JordanDev',
-    liveUrl: 'https://jchaconv94.github.io/JordanDev/',
-    linkedServiceId: 'web',
-  },
-  {
-    order: '08',
     id: 'jchaconvdev',
-    repoName: 'JChaconVDev',
     name: 'JChaconVDev Estudio 16-Bit',
-    date: 'Mar 2026',
-    category: 'Web Interactiva 16-Bit',
+    platformBadge: 'WEB EN VIVO • 16-BIT',
+    category: 'web-saas',
     accentColor: '#38bdf8',
     iconKey: 'studio-16bit',
-    desc: 'Landing y estudio interactivo point-and-click en pixel art de 16 bits con contador de visitas en tiempo real con Firebase y cotización rápida por WhatsApp.',
-    techs: ['React 19', 'Firebase', 'TypeScript', '16-Bit UI'],
-    repoUrl: 'https://github.com/jchaconv94/JChaconVDev',
+    desc: 'Estudio interactivo point-and-click en pixel art de 16 bits con animaciones de personaje, contador de visitas live en Firebase y cotización rápida por WhatsApp.',
+    techs: ['React 19', 'TypeScript', 'Firebase', '16-Bit UI'],
     liveUrl: 'https://jchaconv94.github.io/JChaconVDev/',
+    repoUrl: 'https://github.com/jchaconv94/JChaconVDev',
     linkedServiceId: 'web',
-  },
-  {
-    order: '09',
-    id: 'pagadia',
-    repoName: 'pagadia-web',
-    name: 'Pagadia',
-    date: 'Oct 2026',
-    category: 'App Móvil Finanzas & Web',
-    accentColor: '#a78bfa',
-    iconKey: 'pagadia',
-    logoUrl: 'https://raw.githubusercontent.com/jchaconv94/pagadia-web/main/icono.svg',
-    desc: 'App móvil para controlar tus tarjetas de crédito: te dice con qué tarjeta comprar hoy, te avisa antes de cada fecha de pago y lleva tus consumos y cuotas en tu celular con privacidad total.',
-    techs: ['App Móvil', 'Finanzas', 'HTML / CSS', 'GitHub Pages'],
-    repoUrl: 'https://github.com/jchaconv94/pagadia-web',
-    liveUrl: 'https://jchaconv94.github.io/pagadia-web/',
-    linkedServiceId: 'moviles',
-  },
-  {
-    order: '10',
-    id: 'yupana',
-    repoName: 'yupana-web',
-    name: 'Yupana — ¡Tu caja se anota sola!',
-    date: 'Oct 2026',
-    category: 'App Móvil POS • Yape & Plin',
-    accentColor: '#4ade80',
-    iconKey: 'yupana',
-    logoUrl: 'https://raw.githubusercontent.com/jchaconv94/yupana-web/main/icono.svg',
-    desc: 'Cada Yape y Plin que llega al celular se anota solo. Al cerrar el día, Yupana te dice si tu caja cuadra y controla cuánto cobró cada miembro de tu equipo, con panel web y módulo POS.',
-    techs: ['App Móvil', 'POS Web', 'Yape / Plin', 'Automatización'],
-    repoUrl: 'https://github.com/jchaconv94/yupana-web',
-    liveUrl: 'https://jchaconv94.github.io/yupana-web/',
-    linkedServiceId: 'moviles',
-  },
-  {
-    order: '11',
-    id: 'tenlo',
-    repoName: 'tenlo-web',
-    name: 'Tenlo',
-    date: 'Oct 2026',
-    category: 'App Móvil Utilidad & Web',
-    accentColor: '#ff9f38',
-    iconKey: 'tenlo',
-    logoUrl: 'https://raw.githubusercontent.com/jchaconv94/tenlo-web/main/icono.png',
-    desc: 'Tus documentos siempre a la mano: guarda tu SOAT, DNI, licencia de conducir y documentos clave en el celular, los muestra al instante y te avisa antes de que venzan.',
-    techs: ['App Móvil', 'Alertas', 'Documentos', 'GitHub Pages'],
-    repoUrl: 'https://github.com/jchaconv94/tenlo-web',
-    liveUrl: 'https://jchaconv94.github.io/tenlo-web/',
-    linkedServiceId: 'moviles',
   },
 ];
 
-export const TECHNOLOGIES = [
-  { name: 'Python', cat: 'Backend & Desktop', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg' },
-  { name: 'React', cat: 'Web & Apps', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg' },
-  { name: 'TypeScript', cat: 'Full-Stack', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg' },
-  { name: 'JavaScript', cat: 'Web App', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg' },
-  { name: 'Node.js', cat: 'APIs', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg' },
-  { name: 'PHP', cat: 'Sistemas Web', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg' },
-  { name: 'n8n', cat: 'Automatización', logo: 'https://cdn.simpleicons.org/n8n/EA4B71' },
-  { name: 'AppScript', cat: 'Google Auto', logo: 'https://cdn.simpleicons.org/googleappsscript/4285F4' },
-  { name: 'Supabase', cat: 'Postgres Cloud', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg' },
-  { name: 'Firebase', cat: 'Cloud Live', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-plain.svg' },
-  { name: 'MySQL', cat: 'Base de Datos', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg' },
-  { name: 'Docker', cat: 'Servidores', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg' },
-  { name: 'Linux', cat: 'Sistemas', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg' },
-  { name: 'NGINX', cat: 'Seguridad', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nginx/nginx-original.svg' },
-  { name: 'GitHub', cat: 'DevOps', logo: 'https://cdn.simpleicons.org/github/white' },
+export const TECHNOLOGIES: TechItem[] = [
+  {
+    name: 'React',
+    cat: 'Web & PWAs',
+    group: 'frontend',
+    level: 95,
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg',
+    useCase: 'Interfaces rápidas, sistemas administrativos web, dashboards en tiempo real y apps instalables (PWA).',
+    usedIn: ['ToolKit SISMED Web', 'Virtual Bingo Pro Online', 'JChaconVDev'],
+  },
+  {
+    name: 'TypeScript',
+    cat: 'Código Robusto',
+    group: 'frontend',
+    level: 92,
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg',
+    useCase: 'Desarrollo tipado y mantenible para aplicaciones web y móviles sin errores inesperados en producción.',
+    usedIn: ['ToolKit SISMED Web', 'Virtual Bingo Pro Online', 'JChaconVDev'],
+  },
+  {
+    name: 'JavaScript',
+    cat: 'Full-Stack Web',
+    group: 'frontend',
+    level: 95,
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg',
+    useCase: 'Interactividad en navegador, lógica POS en tiempo real y scripts para sistemas web ligeros.',
+    usedIn: ['Yupana Web POS', 'Pagadia', 'Tenlo'],
+  },
+  {
+    name: 'Python',
+    cat: 'Desktop & Datos',
+    group: 'backend',
+    level: 93,
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg',
+    useCase: 'Software de escritorio Windows, procesamiento masivo de archivos DBF/Excel/PDF y automatización de datos.',
+    usedIn: ['ToolKit SISMED Desktop', 'Reportes ICI'],
+  },
+  {
+    name: 'Supabase',
+    cat: 'Backend & Postgres',
+    group: 'backend',
+    level: 90,
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg',
+    useCase: 'Base de datos PostgreSQL en la nube, autenticación con roles y sincronización instantánea para sistemas SaaS.',
+    usedIn: ['ToolKit SISMED Web', 'Sistemas SaaS'],
+  },
+  {
+    name: 'Firebase',
+    cat: 'Tiempo Real',
+    group: 'backend',
+    level: 90,
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-plain.svg',
+    useCase: 'Bases de datos Firestore en vivo, autenticación rápida y almacenamiento para apps móviles y webs.',
+    usedIn: ['JChaconVDev', 'Apps Móviles'],
+  },
+  {
+    name: 'Node.js',
+    cat: 'APIs & Bots',
+    group: 'backend',
+    level: 88,
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg',
+    useCase: 'Servicios backend, integraciones REST API, webhooks y bots conectados a WhatsApp.',
+    usedIn: ['Bots WhatsApp', 'APIs Comerciales'],
+  },
+  {
+    name: 'PHP',
+    cat: 'Sistemas Web',
+    group: 'backend',
+    level: 86,
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg',
+    useCase: 'Sistemas administrativos empresariales, facturación y mantenimiento de plataformas web existentes.',
+    usedIn: ['Sistemas Comerciales', 'Web Corporativas'],
+  },
+  {
+    name: 'MySQL',
+    cat: 'Bases de Datos',
+    group: 'backend',
+    level: 90,
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg',
+    useCase: 'Modelado relacional para inventarios, facturación, caja, clientes y reportes gerenciales.',
+    usedIn: ['Easy Farma', 'Restaurante SaaS', 'Agroacopio'],
+  },
+  {
+    name: 'n8n',
+    cat: 'Workflows & Bots',
+    group: 'automatizacion',
+    level: 92,
+    logo: 'https://cdn.simpleicons.org/n8n/EA4B71',
+    useCase: 'Orquestación de flujos automáticos conectando WhatsApp, CRM, correos, Google Sheets e IA.',
+    usedIn: ['Bots de Ventas', 'Alertas Automáticas'],
+  },
+  {
+    name: 'AppScript',
+    cat: 'Google Workspace',
+    group: 'automatizacion',
+    level: 94,
+    logo: 'https://cdn.simpleicons.org/googleappsscript/4285F4',
+    useCase: 'Automatización de Google Sheets, Drive, Gmail y creación de webhooks/APIs sin costo de servidor.',
+    usedIn: ['Virtual Bingo Pro', 'Sincronización SISMED'],
+  },
+  {
+    name: 'GitHub',
+    cat: 'Control & Deploy',
+    group: 'automatizacion',
+    level: 90,
+    logo: 'https://cdn.simpleicons.org/github/white',
+    useCase: 'Versionado seguro de código, publicación automatizada con GitHub Actions y GitHub Pages.',
+    usedIn: ['Yupana', 'Pagadia', 'Tenlo', 'ToolKit SISMED'],
+  },
 ];
