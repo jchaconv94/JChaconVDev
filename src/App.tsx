@@ -146,17 +146,38 @@ export default function App() {
     setTimeout(() => setCoffeeToast(false), 2000);
   };
 
-  // Comic speech cloud bubble anchored by bottom% directly above Jordan's hair crown in all 6 scenes
-  const bubblePos =
+  // Responsive comic speech bubble anchored directly above Jordan's hair in all 6 poses,
+  // safely edge-clamped on mobile so text NEVER clips off the left or right edge
+  const bubbleConfig =
     currentPose === 'server'
-      ? { left: '23%', bottom: '67%', tail: 'tail-left' }
+      ? {
+          containerClass: 'left-[3%] md:left-[23%] md:-translate-x-1/2',
+          bottom: '67%',
+          tailClass: 'left-[52px] md:left-[24%] -translate-x-1/2',
+        }
       : currentPose === 'hardware'
-      ? { left: '40.5%', bottom: '63.5%', tail: 'tail-center' }
+      ? {
+          containerClass: 'left-[40.5%] -translate-x-1/2',
+          bottom: '63.5%',
+          tailClass: 'left-1/2 -translate-x-1/2',
+        }
       : currentPose === 'automation'
-      ? { left: '71.5%', bottom: '63%', tail: 'tail-center' }
+      ? {
+          containerClass: 'right-[3%] md:right-auto md:left-[71.5%] md:-translate-x-1/2',
+          bottom: '63%',
+          tailClass: 'right-[92px] md:right-auto md:left-1/2 md:-translate-x-1/2',
+        }
       : currentPose === 'mobile'
-      ? { left: '50.5%', bottom: '68%', tail: 'tail-center' }
-      : { left: '51%', bottom: '67.5%', tail: 'tail-center' };
+      ? {
+          containerClass: 'left-[50.5%] -translate-x-1/2',
+          bottom: '68%',
+          tailClass: 'left-1/2 -translate-x-1/2',
+        }
+      : {
+          containerClass: 'left-[51%] -translate-x-1/2',
+          bottom: '67.5%',
+          tailClass: 'left-1/2 -translate-x-1/2',
+        };
 
   const POSE_FRAMES: { pose: CharacterPose; src: string; alt: string }[] = [
     { pose: 'idle', src: roomIdleImg, alt: 'Jordan Chacón en su estudio 16-bit — Bienvenida' },
@@ -392,15 +413,19 @@ export default function App() {
             {/* COMIC SPEECH CLOUD BUBBLE DIRECTLY ABOVE JORDAN'S HEAD (BOTH DESKTOP & MOBILE!) */}
             {!activeModalTab && !notebookOpen && (
               <>
-                {/* Active service bubble — visible on BOTH desktop and mobile */}
+                {/* Active service bubble — visible on BOTH desktop and mobile, never clips edges */}
                 {activeService && (
                   <div
                     id="jordan-speech-bubble"
                     key={activeService.id}
-                    style={{ left: bubblePos.left, bottom: bubblePos.bottom }}
-                    className={`speech-cloud-bubble ${bubblePos.tail} absolute z-25 pointer-events-none anim-bubble-pop px-2.5 py-1 md:px-4 md:py-1.5 font-tech font-bold text-[10px] sm:text-xs md:text-[13px] max-w-[70%] sm:max-w-none text-center leading-tight`}
+                    style={{ bottom: bubbleConfig.bottom }}
+                    className={`speech-cloud-bubble ${bubbleConfig.containerClass} z-25 pointer-events-none anim-bubble-pop px-2.5 py-1 md:px-4 md:py-1.5 font-tech font-bold text-[10px] sm:text-xs md:text-[13px] text-center leading-tight`}
                   >
-                    <span>{activeService.speechBubble}</span>
+                    <span className="relative z-10">{activeService.speechBubble}</span>
+                    <span
+                      aria-hidden="true"
+                      className={`absolute -bottom-[6px] w-2.5 h-2.5 bg-[#fff6e6] border-r-[2.5px] border-b-[2.5px] border-[#050711] rotate-45 ${bubbleConfig.tailClass}`}
+                    />
                   </div>
                 )}
 
@@ -408,10 +433,14 @@ export default function App() {
                 {!activeService && (
                   <div
                     id="jordan-mobile-greeting-bubble"
-                    style={{ left: '50.5%', bottom: '67.5%' }}
-                    className="md:hidden speech-cloud-bubble tail-center absolute z-25 pointer-events-none anim-bubble-pop px-2.5 py-1 font-tech font-bold text-[10px] whitespace-nowrap leading-tight"
+                    style={{ bottom: '67.5%' }}
+                    className="md:hidden speech-cloud-bubble left-[50.5%] -translate-x-1/2 z-25 pointer-events-none anim-bubble-pop px-2.5 py-1 font-tech font-bold text-[10px] whitespace-nowrap leading-tight"
                   >
-                    <span>¡Hola! Elige un servicio abajo</span>
+                    <span className="relative z-10">¡Hola! Elige un servicio abajo</span>
+                    <span
+                      aria-hidden="true"
+                      className="absolute -bottom-[6px] left-1/2 -translate-x-1/2 w-2.5 h-2.5 bg-[#fff6e6] border-r-[2.5px] border-b-[2.5px] border-[#050711] rotate-45"
+                    />
                   </div>
                 )}
               </>
