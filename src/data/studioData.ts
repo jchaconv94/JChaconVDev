@@ -108,51 +108,19 @@ export const CONTACT_INFO = {
 export const ABOUT_PROFILE = {
   fullName: 'Ing. Jordan Chacón Villacís',
   cip: 'CIP N.º 263541',
-  role: 'Ingeniero de Sistemas Colegiado • Egresado Maestría en TI',
-  location: 'Rioja, San Martín, Perú',
-  bio: 'Ingeniero de Sistemas colegiado y habilitado (CIP N.º 263541), egresado de la Maestría en Ciencias con mención en Tecnologías de la Información (UNSM) y 1.er puesto (Quinto Superior) en la UCV Tarapoto. Cuento con más de 8 años de experiencia en desarrollo de software, gestión de TI, soporte tecnológico y transformación digital en el sector público y privado.',
+  role: 'Ing. de Sistemas Colegiado • Maestría en TI',
+  location: 'San Martín, Perú',
+  bio: 'Soy Ingeniero de Sistemas colegiado (CIP N.º 263541) con más de 8 años creando software a medida, aplicativos móviles, automatizaciones con bots, soporte técnico, redes y seguridad informática. Ayudo a negocios, emprendedores e instituciones a ordenar su operación, ahorrar horas de trabajo manual y vender más con tecnología práctica.',
   highlights: [
-    '2.º Puesto Nacional del MINSA (2026) y 1.er Puesto Regional DIRESA San Martín con Toolkit SISMED: redujo informes de farmacia de 1 día a menos de 1 hora, usado por 7 de las 10 UNGET de San Martín.',
-    'Creador de aplicativos y plataformas en producción: Yupana + Yupana POS, Khipuy, Pagadia, Tenlo, Inmunia, Serviqo Finanzas, Comprobante OK y EcoPiel.',
-    'Especialista en automatización empresarial (n8n, AppScript, AppSheet, bots WhatsApp), soporte técnico TI, redes, backups y seguridad informática.',
+    'Desarrollo apps y plataformas reales en producción: Yupana + Yupana POS (Yape/Plin y facturación), Khipuy, Pagadia, Tenlo, Inmunia, Serviqo Finanzas, Comprobante OK y EcoPiel.',
+    'Resultados medibles y reconocidos: creador de Toolkit SISMED (2.º Puesto Nacional MINSA 2026), reduciendo reportes de 1 día a menos de 1 hora en 7 redes de salud.',
+    'Acompañamiento completo sin intermediarios: desde la idea y el diseño hasta la publicación, capacitación, soporte técnico TI, redes y backups automáticos.',
   ],
-  experience: [
-    {
-      period: '2022 – Actualidad',
-      role: 'Responsable Informático SISMED',
-      org: 'UNGET Bellavista • DIRESA San Martín (Sector Público)',
-      summary: 'Creador de Toolkit SISMED y herramientas internas de automatización de datos y disponibilidad de medicamentos.',
-    },
-    {
-      period: '2019 – 2022',
-      role: 'Coordinador de Innovación y Soporte Tecnológico (CIST)',
-      org: 'UGEL San Martín • I.E. San Juan Bautista / I.E. Daniel Alcides Carrión',
-      summary: 'Implementación de plataforma web institucional, Google Workspace for Education, soporte TI y capacitación docente.',
-    },
-    {
-      period: '2018 – 2019',
-      role: 'Analista Programador & Diseñador Web',
-      org: 'Gokiebox E.I.R.L. (Sector Privado)',
-      summary: 'Desarrollo de sistemas de información a medida y páginas web optimizadas (+60% visibilidad SEO).',
-    },
-    {
-      period: '2015 – 2017',
-      role: 'Encargado de Soporte Técnico e Informático',
-      org: 'Ábaco Ingenieros S.A.C. (Sector Privado)',
-      summary: 'Soporte técnico de equipos de cómputo, sistemas empresariales y elaboración de guías de usuario.',
-    },
-  ],
-  certifications: [
-    'Maestría en TI (UNSM – Egresado)',
+  credentials: [
     'Colegiado CIP N.º 263541',
-    '1.er Puesto Quinto Superior (UCV)',
-    '2.º Puesto Nacional MINSA (2026)',
-    'Scrum Foundation (CertiProf)',
-    'Python Essentials (Cisco)',
-    'IA Servidores Públicos (ENAP – Nota 20)',
-    'IA en Salud (INSN San Borja)',
-    'Diplomados SIGA · SIAF · Contrataciones',
-    'Pruebas Web con Cypress',
+    'Egresado Maestría en TI (UNSM)',
+    '2.º Puesto Nacional MINSA 2026',
+    'Scrum Foundation · Python · IA',
   ],
 };
 

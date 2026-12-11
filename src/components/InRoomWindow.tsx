@@ -238,31 +238,24 @@ export function ServiceDetailWindow({
         </div>
       </div>
 
-      {/* Sticky Footer CTA */}
-      <div className="p-3 bg-[#0c1229] border-t-2 border-[#253363] space-y-2 shrink-0">
-        <a
-          id="window-quote-whatsapp-btn"
-          href={buildWhatsAppUrl(service.whatsappMsg)}
-          target="_blank"
-          rel="noreferrer"
-          onClick={() => playQuestConfirmSfx(sfxEnabled)}
-          className="pixel-btn pixel-btn-emerald w-full py-2.5 px-3 text-xs sm:text-sm"
-        >
-          <WhatsappIcon className="w-4 h-4 shrink-0" />
-          <span>COTIZAR POR WHATSAPP</span>
-        </a>
+      {/* Sticky Footer CTA — 2 Clean Side-by-Side Buttons (Cotizar + Siguiente) */}
+      <div className="p-3 bg-[#0c1229] border-t-2 border-[#253363] shrink-0">
         <div className="grid grid-cols-2 gap-2">
-          <button
-            type="button"
-            onClick={onOpenAllServices}
-            className="pixel-btn pixel-btn-slate py-1.5 px-2 text-[11px]"
+          <a
+            id="window-quote-whatsapp-btn"
+            href={buildWhatsAppUrl(service.whatsappMsg)}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => playQuestConfirmSfx(sfxEnabled)}
+            className="pixel-btn pixel-btn-emerald py-2.5 px-2.5 text-[11px] sm:text-xs"
           >
-            <span>VER TODOS ({ALL_SERVICES.length})</span>
-          </button>
+            <WhatsappIcon className="w-4 h-4 shrink-0" />
+            <span className="truncate">COTIZAR WHATSAPP</span>
+          </a>
           <button
             type="button"
             onClick={() => onSelectService(nextService.id)}
-            className="pixel-btn pixel-btn-cyan py-1.5 px-2 text-[11px]"
+            className="pixel-btn pixel-btn-cyan py-2.5 px-2.5 text-[11px] sm:text-xs"
           >
             <span className="truncate">SIG: {nextService.shortLabel}</span>
             <ChevronRight className="w-3.5 h-3.5 shrink-0" />
@@ -351,15 +344,35 @@ export function MenuModalWindow({
     { id: 'automatizacion', label: 'Automatización & Flujo' },
   ];
 
+  const activeTabTitle =
+    tab === 'portafolio'
+      ? `Portafolio (${PORTFOLIO_PROJECTS.length})`
+      : tab === 'servicios'
+      ? `Servicios (${ALL_SERVICES.length})`
+      : tab === 'stack'
+      ? 'Stack Tecnológico'
+      : tab === 'sobre'
+      ? 'Sobre Mí'
+      : 'Contacto Directo';
+
   return (
     <div
       role="dialog"
       aria-label={`Ventana ${tab}`}
-      className="pixel-frame bg-[#101733]/97 flex flex-col max-h-full min-h-0 overflow-hidden anim-window-in"
+      className="flex-1 h-full md:h-auto md:pixel-frame bg-[#0c1228] md:bg-[#101733]/97 flex flex-col max-h-full min-h-0 overflow-hidden anim-window-in"
     >
-      {/* Top Tabs + Close */}
-      <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 bg-[#18234c] border-b-2 border-[#050711] shrink-0">
-        <div className="flex items-center gap-1.5 overflow-x-auto retro-scroll">
+      {/* Top Bar: Native screen header on Mobile (NO duplicate tabs!) • Full tab bar on Desktop */}
+      <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 bg-[#152047] md:bg-[#18234c] border-b-2 border-[#050711] shrink-0">
+        {/* Mobile Native Title (no repeated bottom nav tabs!) */}
+        <div className="flex md:hidden items-center gap-2 min-w-0">
+          <span className="w-2 h-2 rounded-full bg-[#ff9f38] shrink-0" />
+          <span className="font-tech font-bold text-sm text-[#fff7eb] uppercase tracking-wide truncate">
+            {activeTabTitle}
+          </span>
+        </div>
+
+        {/* Desktop Tab Switcher */}
+        <div className="hidden md:flex items-center gap-1.5 overflow-x-auto retro-scroll">
           {TABS.map((t) => (
             <button
               key={t.id}
@@ -379,46 +392,48 @@ export function MenuModalWindow({
             </button>
           ))}
         </div>
+
         <button
           id={`${idPrefix}close-menu-modal-btn`}
           type="button"
           onClick={onClose}
           aria-label="Cerrar ventana"
-          className="w-8 h-8 bg-[#0b1024] border border-[#3d4f85] hover:border-[#ff9f38] text-[#ccd6f2] hover:text-white flex items-center justify-center cursor-pointer shrink-0"
+          className="w-8 h-8 bg-[#0b1024] border border-[#3d4f85] hover:border-[#ff9f38] text-[#ccd6f2] hover:text-white flex items-center justify-center cursor-pointer shrink-0 rounded-md md:rounded-none"
         >
           <X className="w-4 h-4" />
         </button>
       </div>
 
       {/* Scrollable Content Area */}
-      <div className="flex-1 min-h-0 p-4 sm:p-5 overflow-y-auto retro-scroll">
+      <div className="flex-1 min-h-0 p-3.5 sm:p-5 overflow-y-auto retro-scroll">
         {/* ==============================================================
-            TAB 1: PORTAFOLIO (ALL 15 VERIFIED SYSTEMS WITH CATEGORY FILTERS)
+            TAB 1: PORTAFOLIO (17 VERIFIED SYSTEMS WITH CLEAN FILTERS)
             ============================================================== */}
         {tab === 'portafolio' && (
-          <div className="space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-              <div>
-                <h2 className="font-tech font-bold text-lg sm:text-xl text-[#fff7eb] uppercase">
+          <div className="space-y-3.5">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <h2 className="hidden md:block font-tech font-bold text-xl text-[#fff7eb] uppercase">
                   PORTAFOLIO DE SISTEMAS, APPS Y WEBS ({filteredProjects.length})
                 </h2>
-                <p className="text-xs sm:text-sm text-[#9eb0db] mt-0.5">
-                  Aplicativos móviles, plataformas SaaS, sistemas de salud y herramientas reales en producción.
+                <p className="text-xs sm:text-sm text-[#9eb0db] leading-snug">
+                  Aplicativos móviles, plataformas web, salud y automatizaciones en producción.
                 </p>
               </div>
               <a
                 href={CONTACT_INFO.github}
                 target="_blank"
                 rel="noreferrer"
-                className="pixel-btn pixel-btn-slate px-3 py-1.5 text-[11px] shrink-0"
+                className="pixel-btn pixel-btn-slate px-2.5 py-1.5 text-[11px] shrink-0"
               >
                 <Github className="w-3.5 h-3.5" />
-                <span>GITHUB.COM/JCHACONV94</span>
+                <span className="sm:hidden">GITHUB</span>
+                <span className="hidden sm:inline">GITHUB.COM/JCHACONV94</span>
               </a>
             </div>
 
-            {/* Category Filter Strip */}
-            <div className="flex flex-wrap items-center gap-1.5 pb-1">
+            {/* Single-Row Scrollable Category Filter Strip on Mobile, Wrapped on Desktop */}
+            <div className="flex items-center gap-1.5 overflow-x-auto flex-nowrap sm:flex-wrap retro-scroll pb-1">
               {PORTFOLIO_FILTERS.map((f) => {
                 const active = portfolioFilter === f.id;
                 return (
@@ -429,10 +444,10 @@ export function MenuModalWindow({
                       playPixelBlip(sfxEnabled);
                       setPortfolioFilter(f.id);
                     }}
-                    className={`px-3 py-1 font-tech font-bold text-xs uppercase cursor-pointer border-2 transition-colors ${
+                    className={`px-3 py-1.5 font-tech font-bold text-[11px] sm:text-xs uppercase cursor-pointer whitespace-nowrap shrink-0 border-2 rounded-lg md:rounded-none transition-colors ${
                       active
                         ? 'bg-[#22d3ee] text-[#051221] border-[#050711]'
-                        : 'bg-[#0b1126] text-[#ccd6f2] border-[#2a3a6d] hover:border-[#67e8f9]'
+                        : 'bg-[#121a38] text-[#ccd6f2] border-[#2a3a6d] hover:border-[#67e8f9]'
                     }`}
                   >
                     {f.label}
@@ -607,17 +622,17 @@ export function MenuModalWindow({
             TAB 3: INTERACTIVE TECH STACK INSPECTOR
             ============================================================== */}
         {tab === 'stack' && (
-          <div className="space-y-4">
+          <div className="space-y-3.5">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
               <div>
-                <h2 className="font-tech font-bold text-lg sm:text-xl text-[#fff7eb] uppercase">
+                <h2 className="hidden md:block font-tech font-bold text-xl text-[#fff7eb] uppercase">
                   STACK TECNOLÓGICO INTERACTIVO
                 </h2>
-                <p className="text-xs sm:text-sm text-[#9eb0db] mt-0.5">
-                  Haz clic en cualquier herramienta para ver cómo la aplico en proyectos reales.
+                <p className="text-xs sm:text-sm text-[#9eb0db]">
+                  Toca cualquier herramienta para ver cómo la aplico en proyectos reales.
                 </p>
               </div>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex items-center gap-1.5 overflow-x-auto flex-nowrap sm:flex-wrap retro-scroll pb-1">
                 {TECH_FILTERS.map((tf) => (
                   <button
                     key={tf.id}
@@ -626,10 +641,10 @@ export function MenuModalWindow({
                       playPixelBlip(sfxEnabled);
                       setTechFilter(tf.id);
                     }}
-                    className={`px-2.5 py-1 font-tech font-bold text-[11px] uppercase cursor-pointer border-2 transition-colors ${
+                    className={`px-3 py-1.5 font-tech font-bold text-[11px] uppercase cursor-pointer whitespace-nowrap shrink-0 border-2 rounded-lg md:rounded-none transition-colors ${
                       techFilter === tf.id
                         ? 'bg-[#22d3ee] text-[#051221] border-[#050711]'
-                        : 'bg-[#0b1126] text-[#ccd6f2] border-[#2a3a6d] hover:border-[#67e8f9]'
+                        : 'bg-[#121a38] text-[#ccd6f2] border-[#2a3a6d] hover:border-[#67e8f9]'
                     }`}
                   >
                     {tf.label}
@@ -753,19 +768,19 @@ export function MenuModalWindow({
         )}
 
         {/* ==============================================================
-            TAB 4: SOBRE MÍ (COMPLETE CV PROFILE, AWARDS, TIMELINE & SOCIALS)
+            TAB 4: SOBRE MÍ (CLIENT-FOCUSED PROFILE + CENTERED PORTRAIT)
             ============================================================== */}
         {tab === 'sobre' && (
           <div className="space-y-4">
-            {/* Hero Profile Card */}
-            <div className="flex flex-col sm:flex-row items-start gap-4 bg-[#0b1126] border-2 border-[#2a3a6d] p-4">
+            {/* Hero Profile Card — Portrait Centered Vertically on Desktop & Horizontally on Mobile */}
+            <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-5 bg-[#0b1126] border-2 border-[#2a3a6d] p-4 sm:p-5">
               <img
                 src={jordanPortraitImg}
                 alt={ABOUT_PROFILE.fullName}
-                className="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover object-center shrink-0 shadow-[0_0_22px_rgba(34,211,238,0.28)]"
+                className="w-28 h-28 sm:w-32 sm:h-32 rounded-full object-cover object-center shrink-0 shadow-[0_0_24px_rgba(34,211,238,0.32)]"
               />
-              <div className="space-y-2 min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
+              <div className="space-y-2 min-w-0 flex-1">
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
                   <span className="inline-block px-2.5 py-0.5 bg-[#162654] border border-[#38bdf8] font-tech font-bold text-[11px] text-[#67e8f9] uppercase">
                     {ABOUT_PROFILE.cip}
                   </span>
@@ -787,7 +802,7 @@ export function MenuModalWindow({
             </div>
 
             {/* Key KPI Stats */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 text-center">
               <div className="p-3 bg-[#0b1126] border-2 border-[#2a3a6d]">
                 <div className="font-tech font-bold text-xl text-[#ffc470]">+8</div>
                 <div className="font-tech font-bold text-[11px] text-[#9eb0db]">AÑOS EXP</div>
@@ -810,95 +825,70 @@ export function MenuModalWindow({
               </div>
             </div>
 
-            {/* Awards & Impact Highlights */}
-            <div className="bg-[#0b1126] border-2 border-[#2a3a6d] p-4 space-y-2">
-              <div className="font-tech font-bold text-xs text-[#ffc470] uppercase flex items-center gap-1.5">
-                <Award className="w-4 h-4" />
-                <span>LOGROS Y RECONOCIMIENTOS DESTACADOS</span>
-              </div>
-              <ul className="space-y-2">
-                {ABOUT_PROFILE.highlights.map((hl, i) => (
-                  <li key={i} className="flex items-start gap-2 text-xs sm:text-[13px] text-[#dbe4fa] leading-relaxed">
-                    <CheckCircle2 className="w-4 h-4 text-[#4ade80] shrink-0 mt-0.5" />
-                    <span>{hl}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Career Timeline & Certifications (2 Columns on Desktop) */}
+            {/* Client Value & Professional Credibility (Clean, Concise 2-Column Split) */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-              <div className="lg:col-span-7 bg-[#0b1126] border-2 border-[#2a3a6d] p-4 space-y-3">
-                <div className="font-tech font-bold text-xs text-[#67e8f9] uppercase flex items-center gap-1.5">
-                  <Briefcase className="w-4 h-4" />
-                  <span>TRAYECTORIA PROFESIONAL (+8 AÑOS)</span>
+              <div className="lg:col-span-7 bg-[#0b1126] border-2 border-[#2a3a6d] p-4 space-y-2.5">
+                <div className="font-tech font-bold text-xs text-[#ffc470] uppercase flex items-center gap-1.5">
+                  <Award className="w-4 h-4" />
+                  <span>QUÉ CONSTRUYO Y CÓMO TE AYUDO</span>
                 </div>
-                <div className="space-y-2.5">
-                  {ABOUT_PROFILE.experience.map((exp, i) => (
-                    <div key={i} className="border-l-2 border-[#38bdf8] pl-3 space-y-0.5">
-                      <div className="flex flex-wrap items-center justify-between gap-1">
-                        <span className="font-tech font-bold text-xs text-[#fff7eb]">
-                          {exp.role}
-                        </span>
-                        <span className="font-tech font-bold text-[10px] text-[#ffc470] uppercase">
-                          {exp.period}
-                        </span>
-                      </div>
-                      <div className="text-[11px] text-[#67e8f9] font-medium">{exp.org}</div>
-                      <p className="text-[11px] sm:text-xs text-[#b8c7ea] leading-snug">
-                        {exp.summary}
-                      </p>
-                    </div>
+                <ul className="space-y-2">
+                  {ABOUT_PROFILE.highlights.map((hl, i) => (
+                    <li key={i} className="flex items-start gap-2 text-xs sm:text-[13px] text-[#dbe4fa] leading-relaxed">
+                      <CheckCircle2 className="w-4 h-4 text-[#4ade80] shrink-0 mt-0.5" />
+                      <span>{hl}</span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
 
-              <div className="lg:col-span-5 bg-[#0b1126] border-2 border-[#2a3a6d] p-4 space-y-3 flex flex-col justify-between">
-                <div className="space-y-2.5">
-                  <div className="font-tech font-bold text-xs text-[#ffc470] uppercase flex items-center gap-1.5">
+              <div className="lg:col-span-5 bg-[#0b1126] border-2 border-[#2a3a6d] p-4 flex flex-col justify-between gap-3">
+                <div className="space-y-2">
+                  <div className="font-tech font-bold text-xs text-[#67e8f9] uppercase flex items-center gap-1.5">
                     <GraduationCap className="w-4 h-4" />
-                    <span>FORMACIÓN Y CERTIFICACIONES</span>
+                    <span>RESPALDO PROFESIONAL</span>
                   </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {ABOUT_PROFILE.certifications.map((cert) => (
-                      <span
-                        key={cert}
-                        className="px-2 py-1 bg-[#141f44] border border-[#2d3e73] font-tech font-semibold text-[11px] text-[#dbe4fa]"
+                  <div className="grid grid-cols-1 gap-1.5">
+                    {ABOUT_PROFILE.credentials.map((cred) => (
+                      <div
+                        key={cred}
+                        className="px-2.5 py-1.5 bg-[#131d40] border border-[#2d3e73] font-tech font-semibold text-xs text-[#dbe4fa] flex items-center gap-2"
                       >
-                        {cert}
-                      </span>
+                        <Briefcase className="w-3.5 h-3.5 text-[#ffc470] shrink-0" />
+                        <span>{cred}</span>
+                      </div>
                     ))}
                   </div>
                 </div>
 
                 {/* All Social Links Preserved */}
-                <div className="pt-3 border-t border-[#243261] space-y-2">
+                <div className="pt-2.5 border-t border-[#243261] space-y-2">
                   <div className="font-tech font-bold text-[11px] text-[#9eb0db] uppercase">
-                    CONECTA CONMIGO
+                    REDES Y CONTACTO DIRECTO
                   </div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <a href={CONTACT_INFO.linkedin} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-cyan px-2.5 py-1.5 text-[11px]">
-                      <Linkedin className="w-3.5 h-3.5" />
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+                    <a href={CONTACT_INFO.linkedin} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-cyan px-2 py-1.5 text-[11px]">
+                      <Linkedin className="w-3.5 h-3.5 shrink-0" />
                       <span>LINKEDIN</span>
                     </a>
-                    <a href={CONTACT_INFO.github} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-slate px-2.5 py-1.5 text-[11px]">
-                      <Github className="w-3.5 h-3.5" />
+                    <a href={CONTACT_INFO.github} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-slate px-2 py-1.5 text-[11px]">
+                      <Github className="w-3.5 h-3.5 shrink-0" />
                       <span>GITHUB</span>
                     </a>
-                    <a href={CONTACT_INFO.youtube} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-slate px-2.5 py-1.5 text-[11px]">
-                      <Youtube className="w-3.5 h-3.5 text-[#fb7185]" />
+                    <a href={CONTACT_INFO.youtube} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-slate px-2 py-1.5 text-[11px]">
+                      <Youtube className="w-3.5 h-3.5 text-[#fb7185] shrink-0" />
                       <span>YOUTUBE</span>
                     </a>
-                    <a href={CONTACT_INFO.tiktok} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-slate px-2.5 py-1.5 text-[11px]">
-                      <TiktokIcon className="w-3.5 h-3.5 text-[#f472b6]" />
+                    <a href={CONTACT_INFO.tiktok} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-slate px-2 py-1.5 text-[11px]">
+                      <TiktokIcon className="w-3.5 h-3.5 text-[#f472b6] shrink-0" />
                       <span>TIKTOK</span>
                     </a>
-                    <a href={CONTACT_INFO.facebook} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-slate px-2.5 py-1.5 text-[11px]">
-                      <Facebook className="w-3.5 h-3.5 text-[#60a5fa]" />
+                    <a href={CONTACT_INFO.facebook} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-slate px-2 py-1.5 text-[11px]">
+                      <Facebook className="w-3.5 h-3.5 text-[#60a5fa] shrink-0" />
                       <span>FACEBOOK</span>
                     </a>
-                    <a href={buildWhatsAppUrl()} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-emerald px-2.5 py-1.5 text-[11px]">
-                      <WhatsappIcon className="w-3.5 h-3.5" />
+                    <a href={buildWhatsAppUrl()} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-emerald px-2 py-1.5 text-[11px]">
+                      <WhatsappIcon className="w-3.5 h-3.5 shrink-0" />
                       <span>WHATSAPP</span>
                     </a>
                   </div>
@@ -1111,7 +1101,7 @@ export function NotebookModalWindow({
     <div
       role="dialog"
       aria-label="Cuaderno de notas de Jordan"
-      className="pixel-frame bg-[#1a223f] flex flex-col max-h-full min-h-0 overflow-hidden anim-window-in"
+      className="flex-1 h-full md:h-auto md:pixel-frame bg-[#1a223f] flex flex-col max-h-full min-h-0 overflow-hidden anim-window-in"
     >
       {/* Notebook Leather Cover Top Bar */}
       <div className="flex items-center justify-between gap-2 px-4 py-2.5 bg-[#111830] border-b-[3px] border-[#050711] shrink-0">

@@ -189,7 +189,7 @@ export default function App() {
             className="text-left font-tech font-bold text-sm sm:text-base md:text-lg text-[#fff7eb] leading-none truncate cursor-pointer hover:text-[#ffc470] transition-colors tracking-wide"
             title="Volver al inicio del cuarto"
           >
-            <span className="sm:hidden">JORDAN CHACÓN</span>
+            <span className="sm:hidden">ING. JORDAN</span>
             <span className="hidden sm:inline">JORDAN CHACÓN - ING. DE SISTEMAS</span>
           </button>
 
@@ -609,7 +609,11 @@ export default function App() {
             Clean, breathable, large icons & touch targets, clear guidance
             ============================================================== */}
         <div className="md:hidden flex-1 min-h-0 flex flex-col bg-[#090e20] border-t-2 border-[#334478] overflow-hidden">
-          <div className="flex-1 min-h-0 overflow-y-auto retro-scroll p-3 flex flex-col">
+          <div
+            className={`flex-1 min-h-0 overflow-y-auto retro-scroll flex flex-col ${
+              activeModalTab || notebookOpen ? 'p-0' : 'p-3'
+            }`}
+          >
             {notebookOpen ? (
               <div className="flex-1 min-h-0 flex flex-col">
                 <NotebookModalWindow
