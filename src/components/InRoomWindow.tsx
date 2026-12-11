@@ -97,8 +97,7 @@ function ProjectIcon({ project }: { project: PortfolioProject }) {
         src={project.logoUrl}
         alt={`Icono de ${project.name}`}
         onError={() => setImgFailed(true)}
-        className="w-7 h-7 object-contain"
-        referrerPolicy="no-referrer"
+        className="w-8 h-8 rounded-md object-contain"
       />
     );
   }

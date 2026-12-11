@@ -1,3 +1,16 @@
+import iconYupana from '../assets/project-icons/yupana.svg';
+import iconYupanaPos from '../assets/project-icons/yupana-pos.svg';
+import iconKhipuy from '../assets/project-icons/khipuy.svg';
+import iconPagadia from '../assets/project-icons/pagadia.svg';
+import iconTenlo from '../assets/project-icons/tenlo.webp';
+import iconInmunia from '../assets/project-icons/inmunia.webp';
+import iconServiqo from '../assets/project-icons/serviqo.webp';
+import iconComprobanteOk from '../assets/project-icons/comprobante-ok.webp';
+import iconToolkitSismed from '../assets/project-icons/toolkit-sismed.webp';
+import iconToolkitOgm from '../assets/project-icons/toolkit-ogm.webp';
+import iconEcopiel from '../assets/project-icons/ecopiel.webp';
+import iconBingoOnline from '../assets/project-icons/bingo-online.svg';
+
 export type CharacterPose = 'idle' | 'coding' | 'hardware' | 'server' | 'automation' | 'mobile';
 
 export type StationEffect = 'none' | 'coding' | 'hardware' | 'server' | 'automation' | 'mobile';
@@ -99,7 +112,7 @@ export const ABOUT_PROFILE = {
   bio: 'Soy Ingeniero de Sistemas enfocado en construir software a medida, aplicativos móviles, automatización de procesos, redes, soporte técnico y seguridad informática. Desarrollo soluciones prácticas para negocios, comercios y el sector salud.',
   highlights: [
     'Creador de aplicativos propios en producción: Yupana + Yupana POS (Yape/Plin y facturación), Khipuy (finanzas), Pagadia (tarjetas de crédito) y Tenlo (documentos personales).',
-    'Desarrollador de sistemas web y sectoriales: Inmunia, ToolKit SISMED (web y escritorio), Easy Farma, Comprobante OK, EcoPiel, ServiQ Finanzas, Restaurante SaaS y Agroacopio.',
+    'Desarrollador de sistemas web y sectoriales: Inmunia, ToolKit SISMED (web y escritorio), Easy Farma, Comprobante OK, EcoPiel, Serviqo Finanzas, Restaurante SaaS y Agroacopio.',
     'Especialista en automatización empresarial (n8n, AppScript, AppSheet, bots WhatsApp), soporte técnico TI, redes y seguridad informática.',
   ],
 };
@@ -143,7 +156,7 @@ export const NOTEBOOK_DATA = {
     'Yupana + Yupana POS (Yape/Plin y facturación)',
     'Khipuy (App móvil de finanzas compartidas)',
     'Inmunia & ToolKit SISMED (Sector Salud)',
-    'Comprobante OK, EcoPiel y ServiQ Finanzas',
+    'Comprobante OK, EcoPiel y Serviqo Finanzas',
   ],
 };
 
@@ -355,7 +368,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'movil',
     accentColor: '#4ade80',
     iconKey: 'yupana',
-    logoUrl: 'https://raw.githubusercontent.com/jchaconv94/yupana-web/main/icono.svg',
+    logoUrl: iconYupana,
     desc: 'Aplicativo móvil Android + web: cada Yape y Plin que llega al celular se anota solo, cuadra tu caja al cierre y controla cuánto cobró cada miembro del equipo.',
     techs: ['App Móvil', 'Yape / Plin', 'Caja Automática', 'Web'],
     liveUrl: 'https://jchaconv94.github.io/yupana-web/',
@@ -370,7 +383,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'web-saas',
     accentColor: '#22c55e',
     iconKey: 'yupana-pos',
-    logoUrl: 'https://raw.githubusercontent.com/jchaconv94/yupana-web/main/pos/icono.svg',
+    logoUrl: iconYupanaPos,
     desc: 'Sistema Punto de Venta web conectado al ecosistema Yupana para emitir boletas y facturas electrónicas, consultar DNI al instante y sincronizar turnos y caja en tiempo real.',
     techs: ['Web POS', 'Boletas & Facturas', 'Consulta DNI', 'PWA'],
     liveUrl: 'https://jchaconv94.github.io/yupana-web/pos/',
@@ -385,7 +398,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'movil',
     accentColor: '#f43f5e',
     iconKey: 'khipuy',
-    logoUrl: 'https://raw.githubusercontent.com/jchaconv94/yupana-web/main/khipuy/icono.svg',
+    logoUrl: iconKhipuy,
     desc: 'Aplicativo móvil de finanzas personales y grupales para Android: registra ingresos, gastos y metas compartidas mediante invitaciones rápidas con sincronización en la nube.',
     techs: ['App Móvil', 'Finanzas', 'Android', 'Invitaciones'],
     linkedServiceId: 'moviles',
@@ -398,7 +411,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'movil',
     accentColor: '#a78bfa',
     iconKey: 'pagadia',
-    logoUrl: 'https://raw.githubusercontent.com/jchaconv94/pagadia-web/main/icono.svg',
+    logoUrl: iconPagadia,
     desc: 'Aplicativo móvil para controlar tarjetas de crédito: te indica con qué tarjeta comprar hoy, te avisa antes de cada fecha de pago y organiza consumos y cuotas en tu celular.',
     techs: ['App Móvil', 'Finanzas', 'Alertas', 'Web'],
     liveUrl: 'https://jchaconv94.github.io/pagadia-web/',
@@ -413,7 +426,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'movil',
     accentColor: '#ff9f38',
     iconKey: 'tenlo',
-    logoUrl: 'https://raw.githubusercontent.com/jchaconv94/tenlo-web/main/icono.png',
+    logoUrl: iconTenlo,
     desc: 'Aplicativo móvil que guarda tu SOAT, DNI, licencia de conducir y documentos clave siempre a la mano en tu celular, con alertas automáticas antes de que venzan.',
     techs: ['App Móvil', 'Documentos', 'Recordatorios', 'Web'],
     liveUrl: 'https://jchaconv94.github.io/tenlo-web/',
@@ -428,9 +441,10 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'salud',
     accentColor: '#34d399',
     iconKey: 'pharmacy-web',
-    desc: 'Plataforma web institucional para logística de salud en DIRESA San Martín: análisis de requerimiento, stock, redistribución, claves de envío y gestión de backups SISMED.',
+    logoUrl: iconToolkitSismed,
+    desc: 'Herramientas del SISMED para la DIRESA San Martín: análisis de requerimiento, stock, redistribución, claves de envío y gestión de backups SISMED.',
     techs: ['React 19', 'TypeScript', 'Supabase', 'Salud / SISMED'],
-    liveUrl: 'https://jchaconv94.github.io/ToolkitSISMED/',
+    liveUrl: 'https://jchaconv94.github.io/ToolkitSISMED/inicio',
     repoUrl: 'https://github.com/jchaconv94/ToolkitSISMED',
     linkedServiceId: 'software',
     featured: true,
@@ -438,23 +452,41 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: 'inmunia',
     name: 'Inmunia',
-    platformBadge: 'APLICATIVO WEB • SALUD',
+    platformBadge: 'WEB EN VIVO • SALUD',
     category: 'salud',
-    accentColor: '#38bdf8',
+    accentColor: '#2195a5',
     iconKey: 'inmunia',
-    desc: 'Aplicativo web especializado para gestión, seguimiento y control de inmunizaciones y registros de salud con reportes rápidos y trazabilidad.',
-    techs: ['Web App', 'Salud', 'Inmunizaciones', 'Reportes'],
+    logoUrl: iconInmunia,
+    desc: 'Tus vacunas, siempre bajo control. Aplicativo web PWA para el control y trazabilidad de biológicos por lote de la DIRESA San Martín.',
+    techs: ['PWA Web', 'Biológicos por Lote', 'DIRESA San Martín', 'Salud'],
+    liveUrl: 'https://inmunia.duckdns.org/',
     linkedServiceId: 'software',
+    featured: true,
+  },
+  {
+    id: 'serviqo-finanzas',
+    name: 'Serviqo Finanzas',
+    platformBadge: 'WEB EN VIVO • FINANZAS',
+    category: 'web-saas',
+    accentColor: '#38bdf8',
+    iconKey: 'serviq',
+    logoUrl: iconServiqo,
+    desc: 'Gestión integral de finanzas, espacios compartidos y microcréditos con seguimiento en tiempo real, control de cuotas y reportes claros.',
+    techs: ['PWA Web', 'Finanzas', 'Microcréditos', 'Espacios Compartidos'],
+    liveUrl: 'https://serviqo-finanzas.vercel.app/',
+    linkedServiceId: 'software',
+    featured: true,
   },
   {
     id: 'comprobante-ok',
     name: 'Comprobante OK',
     platformBadge: 'WEB EN VIVO • SUNAT',
     category: 'web-saas',
-    accentColor: '#38bdf8',
+    accentColor: '#14b8a6',
     iconKey: 'comprobante-ok',
-    desc: 'Plataforma web validadora de facturas y comprobantes electrónicos SUNAT al instante, con organización por lotes y verificación rápida para empresas y contadores.',
-    techs: ['Next.js', 'Validador SUNAT', 'Comprobantes', 'Lotes'],
+    logoUrl: iconComprobanteOk,
+    desc: 'Valida tus comprobantes y facturas electrónicas en SUNAT al instante y descarga cada constancia en PDF A4 con organización por lotes.',
+    techs: ['Next.js', 'Validador SUNAT', 'Constancia PDF A4', 'Lotes'],
     liveUrl: 'https://comprobante-ok.vercel.app/',
     linkedServiceId: 'software',
   },
@@ -465,21 +497,11 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'web-saas',
     accentColor: '#34d399',
     iconKey: 'ecopiel',
+    logoUrl: iconEcopiel,
     desc: 'Tienda web y catálogo interactivo de jabones artesanales de glicerina vegetal hechos a mano en San Martín, Perú, con explorador de ingredientes y pedidos rápidos.',
     techs: ['Next.js', 'Catálogo Web', 'PWA', 'UX Móvil'],
     liveUrl: 'https://ecopielperu.vercel.app/',
     linkedServiceId: 'web',
-  },
-  {
-    id: 'serviq-finanzas',
-    name: 'ServiQ Finanzas',
-    platformBadge: 'APLICATIVO WEB • FINANZAS',
-    category: 'web-saas',
-    accentColor: '#60a5fa',
-    iconKey: 'serviq',
-    desc: 'Sistema web de gestión financiera y control administrativo para seguimiento de ingresos, egresos, cuotas, cartera de clientes y reportes gerenciales.',
-    techs: ['Web App', 'Finanzas', 'Reportes', 'Control de Caja'],
-    linkedServiceId: 'software',
   },
   {
     id: 'toolkit-ogm',
@@ -488,6 +510,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'salud',
     accentColor: '#22d3ee',
     iconKey: 'pharmacy-desktop',
+    logoUrl: iconToolkitOgm,
     desc: 'Software de escritorio en Python para farmacias SISMED: lee tablas DBF, genera el Informe de Consumo Integrado (ICI Excel/PDF), corrige datos y sincroniza con Google Sheets.',
     techs: ['Python', 'DBF / SISMED', 'Excel / PDF', 'Google Sheets'],
     repoUrl: 'https://github.com/jchaconv94/Toolkit-OGM',
@@ -533,6 +556,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'web-saas',
     accentColor: '#fbbf24',
     iconKey: 'bingo-online',
+    logoUrl: iconBingoOnline,
     desc: 'Aplicación web de bingo virtual online con sistema de roles, salas en vivo, generación de cartillas e integración con Google Apps Script.',
     techs: ['TypeScript', 'React', 'Roles', 'Google Apps Script'],
     liveUrl: 'https://virtualbingoproonline.onrender.com',
