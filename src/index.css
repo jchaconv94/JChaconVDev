@@ -431,3 +431,86 @@ body,
   );
   pointer-events: none;
 }
+
+/* =========================================================
+   COMIC SPEECH BUBBLE ("NUBECITA DE DIÁLOGO" ABOVE JORDAN)
+   ========================================================= */
+.speech-cloud-bubble {
+  position: absolute;
+  width: max-content;
+  background: linear-gradient(180deg, #ffffff 0%, #fff6e6 100%);
+  color: #0b1024;
+  border: 2.5px solid #050711;
+  border-radius: 18px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.95),
+    0 4px 0 #050711,
+    0 8px 18px rgba(4, 7, 18, 0.5);
+}
+
+.speech-cloud-bubble::before {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  width: 0;
+  height: 0;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-top: 10px solid #050711;
+}
+
+.speech-cloud-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 8px solid #fff6e6;
+}
+
+.speech-cloud-bubble.tail-center::before {
+  left: 50%;
+  transform: translateX(-50%);
+}
+.speech-cloud-bubble.tail-center::after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.speech-cloud-bubble.tail-left::before {
+  left: 24%;
+  transform: translateX(-50%);
+}
+.speech-cloud-bubble.tail-left::after {
+  left: 24%;
+  transform: translateX(-50%);
+}
+
+.speech-cloud-bubble.tail-right::before {
+  left: 74%;
+  transform: translateX(-50%);
+}
+.speech-cloud-bubble.tail-right::after {
+  left: 74%;
+  transform: translateX(-50%);
+}
+
+/* =========================================================
+   OPEN SPIRAL NOTEBOOK PAPER EFFECT
+   ========================================================= */
+.notebook-paper {
+  background-color: #fbf4e4;
+  background-image:
+    linear-gradient(to right, transparent 34px, rgba(239, 68, 68, 0.28) 34px, rgba(239, 68, 68, 0.28) 35.5px, transparent 35.5px),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 27px,
+      rgba(59, 130, 246, 0.16) 27px,
+      rgba(59, 130, 246, 0.16) 28px
+    );
+  color: #172038;
+}
+

@@ -35,6 +35,10 @@ import {
   Layers,
   Send,
   PiggyBank,
+  BookOpen,
+  Pin,
+  CheckSquare,
+  Lightbulb,
 } from 'lucide-react';
 import jordanPortraitImg from '../assets/jordan-neon-portrait.webp';
 import {
@@ -43,6 +47,7 @@ import {
   TECHNOLOGIES,
   CONTACT_INFO,
   ABOUT_PROFILE,
+  NOTEBOOK_DATA,
   ServiceItem,
   PortfolioProject,
   PortfolioCategory,
@@ -1026,3 +1031,217 @@ export function MenuModalWindow({
     </div>
   );
 }
+
+interface NotebookModalWindowProps {
+  sfxEnabled: boolean;
+  onClose: () => void;
+  onOpenPortfolio: () => void;
+  idPrefix?: string;
+}
+
+export function NotebookModalWindow({
+  sfxEnabled,
+  onClose,
+  onOpenPortfolio,
+  idPrefix = '',
+}: NotebookModalWindowProps) {
+  const [mobilePage, setMobilePage] = useState<'proceso' | 'apuntes'>('proceso');
+
+  return (
+    <div
+      role="dialog"
+      aria-label="Cuaderno de notas de Jordan"
+      className="pixel-frame bg-[#1a223f] flex flex-col max-h-full min-h-0 overflow-hidden anim-window-in"
+    >
+      {/* Notebook Leather Cover Top Bar */}
+      <div className="flex items-center justify-between gap-2 px-4 py-2.5 bg-[#111830] border-b-[3px] border-[#050711] shrink-0">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="w-8 h-8 bg-[#ff9f38] text-[#140902] border-2 border-[#050711] flex items-center justify-center shrink-0">
+            <BookOpen className="w-4 h-4" />
+          </div>
+          <div className="min-w-0">
+            <h2 className="font-tech font-bold text-sm sm:text-base text-[#fff7eb] uppercase leading-tight truncate">
+              {NOTEBOOK_DATA.title}
+            </h2>
+            <p className="text-[11px] text-[#9eb0db] truncate">
+              {NOTEBOOK_DATA.subtitle}
+            </p>
+          </div>
+        </div>
+        <button
+          id={`${idPrefix}close-notebook-modal-btn`}
+          type="button"
+          onClick={onClose}
+          aria-label="Cerrar cuaderno"
+          className="w-8 h-8 bg-[#0b1024] border-2 border-[#3d4f85] hover:border-[#ff9f38] text-[#ccd6f2] hover:text-white flex items-center justify-center cursor-pointer shrink-0"
+        >
+          <X className="w-4 h-4" />
+        </button>
+      </div>
+
+      {/* Mobile Page Switcher */}
+      <div className="flex md:hidden bg-[#141c38] border-b-2 border-[#050711] px-3 py-2 gap-2 shrink-0">
+        <button
+          type="button"
+          onClick={() => {
+            playPixelBlip(sfxEnabled);
+            setMobilePage('proceso');
+          }}
+          className={`flex-1 py-1.5 font-tech font-bold text-xs uppercase border-2 cursor-pointer ${
+            mobilePage === 'proceso'
+              ? 'bg-[#fbf4e4] text-[#172038] border-[#050711]'
+              : 'bg-[#0b1126] text-[#dbe4fa] border-[#2d3e73]'
+          }`}
+        >
+          Página 1: Cómo Trabajo
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            playPixelBlip(sfxEnabled);
+            setMobilePage('apuntes');
+          }}
+          className={`flex-1 py-1.5 font-tech font-bold text-xs uppercase border-2 cursor-pointer ${
+            mobilePage === 'apuntes'
+              ? 'bg-[#fbf4e4] text-[#172038] border-[#050711]'
+              : 'bg-[#0b1126] text-[#dbe4fa] border-[#2d3e73]'
+          }`}
+        >
+          Página 2: Apuntes Clave
+        </button>
+      </div>
+
+      {/* Open Two-Page Spiral Notebook Body */}
+      <div className="flex-1 min-h-0 overflow-y-auto retro-scroll p-3 sm:p-4 bg-[#1c2547]">
+        <div className="relative grid grid-cols-1 md:grid-cols-2 border-[3px] border-[#050711] shadow-[0_8px_0_rgba(5,7,17,0.7)] bg-[#2a3358]">
+          {/* Center Spiral Rings (Desktop) */}
+          <div
+            aria-hidden="true"
+            className="hidden md:flex flex-col justify-evenly items-center absolute top-3 bottom-3 left-1/2 -translate-x-1/2 z-20 w-7 pointer-events-none"
+          >
+            {Array.from({ length: 11 }).map((_, idx) => (
+              <div key={idx} className="w-7 h-3 flex items-center justify-between">
+                <span className="w-2 h-2 rounded-full bg-[#1a223f] border border-[#050711]" />
+                <span className="flex-1 h-1.5 -mx-1 bg-gradient-to-b from-[#cbd5e1] via-[#64748b] to-[#1e293b] rounded-full border border-[#050711]" />
+                <span className="w-2 h-2 rounded-full bg-[#1a223f] border border-[#050711]" />
+              </div>
+            ))}
+          </div>
+
+          {/* LEFT PAGE: CÓMO TRABAJO (4-STEP PROCESS) */}
+          <div
+            className={`notebook-paper p-4 sm:p-5 pl-11 sm:pl-12 md:pr-8 border-b-2 md:border-b-0 md:border-r-2 border-[#d4c4a2] ${
+              mobilePage === 'proceso' ? 'block' : 'hidden md:block'
+            }`}
+          >
+            <div className="flex items-center justify-between gap-2 pb-1.5 mb-2.5 border-b-2 border-[#1e293b]/20">
+              <div className="flex items-center gap-2 font-tech font-bold text-sm text-[#102a5c] uppercase">
+                <Lightbulb className="w-4 h-4 text-[#d97706]" />
+                <span>CÓMO TRABAJO CONTIGO</span>
+              </div>
+              <span className="font-arcade text-xs text-[#64748b]">PÁG. 01</span>
+            </div>
+
+            <div className="space-y-3">
+              {NOTEBOOK_DATA.workSteps.map((item) => (
+                <div key={item.step} className="flex items-start gap-2.5">
+                  <span className="w-6 h-6 bg-[#102a5c] text-[#fff7eb] font-tech font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5 shadow-[0_2px_0_#050711]">
+                    {item.step}
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="font-tech font-bold text-[13px] text-[#0f172a] leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-[#334155] leading-relaxed mt-0.5">
+                      {item.detail}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* RIGHT PAGE: KEY NOTES + STICKY NOTE + ACTIVE LAB */}
+          <div
+            className={`notebook-paper p-4 sm:p-5 pl-11 sm:pl-12 md:pl-11 ${
+              mobilePage === 'apuntes' ? 'block' : 'hidden md:block'
+            }`}
+          >
+            <div className="flex items-center justify-between gap-2 pb-1.5 mb-2.5 border-b-2 border-[#1e293b]/20">
+              <div className="flex items-center gap-2 font-tech font-bold text-sm text-[#102a5c] uppercase">
+                <CheckSquare className="w-4 h-4 text-[#15803d]" />
+                <span>APUNTES IMPORTANTES</span>
+              </div>
+              <span className="font-arcade text-xs text-[#64748b]">PÁG. 02</span>
+            </div>
+
+            <ul className="space-y-1.5 mb-3">
+              {NOTEBOOK_DATA.quickNotes.map((note, idx) => (
+                <li
+                  key={idx}
+                  className="flex items-start gap-2 text-xs text-[#1e293b] leading-snug"
+                >
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#16a34a] shrink-0 mt-0.5" />
+                  <span>{note}</span>
+                </li>
+              ))}
+            </ul>
+
+            {/* Yellow Pinned Sticky Note */}
+            <div className="relative bg-[#fef08a] border-2 border-[#ca8a04] p-3 shadow-[3px_4px_0_rgba(15,23,42,0.22)] -rotate-[0.5deg] mb-3">
+              <div className="flex items-center gap-1.5 font-tech font-bold text-[11px] text-[#854d0e] uppercase mb-1">
+                <Pin className="w-3.5 h-3.5 text-[#dc2626]" />
+                <span>{NOTEBOOK_DATA.stickyNote.label}</span>
+              </div>
+              <p className="text-xs text-[#422006] leading-snug font-medium">
+                {NOTEBOOK_DATA.stickyNote.text}
+              </p>
+            </div>
+
+            {/* Active Lab Projects */}
+            <div className="bg-[#f2e7cc] border border-[#cbb78b] p-2.5">
+              <div className="font-tech font-bold text-[11px] text-[#102a5c] uppercase mb-1">
+                EN PRODUCCIÓN ACTUALMENTE:
+              </div>
+              <div className="grid grid-cols-1 gap-0.5">
+                {NOTEBOOK_DATA.activeLab.map((item) => (
+                  <div key={item} className="text-[11px] text-[#334155] flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 bg-[#102a5c] shrink-0" />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Notebook Footer CTAs */}
+      <div className="px-4 py-3 bg-[#111830] border-t-2 border-[#050711] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 shrink-0">
+        <button
+          type="button"
+          onClick={() => {
+            playPixelBlip(sfxEnabled);
+            onOpenPortfolio();
+          }}
+          className="pixel-btn pixel-btn-cyan px-4 py-2 text-xs"
+        >
+          <span>VER PORTAFOLIO ({PORTFOLIO_PROJECTS.length})</span>
+        </button>
+        <a
+          href={buildWhatsAppUrl(
+            'Hola Ing. Jordan, leí tu cuaderno de notas en tu web y quiero conversar sobre un proyecto.'
+          )}
+          target="_blank"
+          rel="noreferrer"
+          onClick={() => playQuestConfirmSfx(sfxEnabled)}
+          className="pixel-btn pixel-btn-emerald px-5 py-2 text-xs"
+        >
+          <WhatsappIcon className="w-4 h-4 shrink-0" />
+          <span>CONVERSAR POR WHATSAPP</span>
+        </a>
+      </div>
+    </div>
+  );
+}
+

@@ -104,6 +104,49 @@ export const ABOUT_PROFILE = {
   ],
 };
 
+export const NOTEBOOK_DATA = {
+  title: 'Cuaderno de Ingeniería — Jordan Chacón',
+  subtitle: 'Notas del escritorio • Proceso de trabajo y apuntes clave',
+  workSteps: [
+    {
+      step: '01',
+      title: 'Diagnóstico gratuito (15 min)',
+      detail: 'Me escribes por WhatsApp y analizamos tu negocio, proceso manual o idea sin compromiso.',
+    },
+    {
+      step: '02',
+      title: 'Propuesta y alcance claros',
+      detail: 'Definimos pantallas, tiempo real de entrega y presupuesto cerrado antes de escribir código.',
+    },
+    {
+      step: '03',
+      title: 'Desarrollo ágil con avances reales',
+      detail: 'Ves tu sistema, app o bot funcionando en etapas cortas para validar cada detalle contigo.',
+    },
+    {
+      step: '04',
+      title: 'Puesta en marcha + acompañamiento',
+      detail: 'Dejo tu solución publicada, capacito a tu equipo y sigo disponible para soporte y mejoras.',
+    },
+  ],
+  quickNotes: [
+    'Trato directo conmigo de inicio a fin (sin agencias ni intermediarios).',
+    'Soluciones pensadas para funcionar rápido en celular y en la realidad de negocios peruanos (Yape, Plin, SUNAT, SISMED).',
+    'Backups automáticos y buenas prácticas de seguridad para que nunca pierdas tu información.',
+    'Cotizaciones claras el mismo día por WhatsApp (+51 956 606 972).',
+  ],
+  stickyNote: {
+    label: 'NOTA IMPORTANTE',
+    text: '¿Tienes una idea para tu negocio o un proceso repetitivo que te quita horas? Escríbeme y te muestro en 10 minutos cómo automatizarlo o convertirlo en app.',
+  },
+  activeLab: [
+    'Yupana + Yupana POS (Yape/Plin y facturación)',
+    'Khipuy (App móvil de finanzas compartidas)',
+    'Inmunia & ToolKit SISMED (Sector Salud)',
+    'Comprobante OK, EcoPiel y ServiQ Finanzas',
+  ],
+};
+
 export function buildWhatsAppUrl(customMessage?: string): string {
   const msg =
     customMessage ||
