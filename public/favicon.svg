@@ -1,4 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <polyline points="16 18 22 12 16 6"></polyline>
-  <polyline points="8 6 2 12 8 18"></polyline>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <rect width="16" height="16" fill="#0b1024"/>
+  <rect x="1" y="1" width="14" height="14" fill="#182653"/>
+  <rect x="1" y="1" width="14" height="1" fill="#38bdf8"/>
+  <rect x="1" y="14" width="14" height="1" fill="#38bdf8"/>
+  <rect x="1" y="1" width="1" height="14" fill="#38bdf8"/>
+  <rect x="14" y="1" width="1" height="14" fill="#38bdf8"/>
+  <!-- Pixel < -->
+  <rect x="4" y="6" width="1" height="1" fill="#67e8f9"/>
+  <rect x="3" y="7" width="1" height="2" fill="#67e8f9"/>
+  <rect x="4" y="9" width="1" height="1" fill="#67e8f9"/>
+  <!-- Pixel / -->
+  <rect x="8" y="5" width="1" height="2" fill="#ff9f38"/>
+  <rect x="7" y="7" width="1" height="2" fill="#ff9f38"/>
+  <rect x="6" y="9" width="1" height="2" fill="#ff9f38"/>
+  <!-- Pixel > -->
+  <rect x="11" y="6" width="1" height="1" fill="#67e8f9"/>
+  <rect x="12" y="7" width="1" height="2" fill="#67e8f9"/>
+  <rect x="11" y="9" width="1" height="1" fill="#67e8f9"/>
 </svg>

@@ -1,30 +1,397 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
-@theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  
-  --color-brand-500: #0ea5e9; /* Sky 500 */
-  --color-brand-400: #38bdf8; /* Sky 400 */
-  --color-dark-900: #0f172a; /* Slate 900 */
-  --color-dark-950: #020617; /* Slate 950 */
+:root {
+  --bg-void: #070b1a;
+  --bg-hud: #0d132b;
+  --bg-panel: #141c3c;
+  --bg-panel-deep: #0b1024;
+  --bg-panel-hi: #1d2954;
+
+  --border-ink: #050711;
+  --border-steel: #3d4f85;
+  --border-hi: #677ec0;
+
+  --text-cream: #fff7eb;
+  --text-soft: #ccd6f2;
+  --text-muted: #8d9dc7;
+
+  --accent-emerald: #22c55e;
+  --accent-emerald-hi: #4ade80;
+  --accent-emerald-lo: #15803d;
+
+  --accent-amber: #ff9f38;
+  --accent-amber-hi: #ffc470;
+  --accent-amber-lo: #b85d14;
+
+  --accent-cyan: #22d3ee;
+  --accent-cyan-hi: #67e8f9;
+
+  --font-pixel: "Silkscreen", monospace;
+  --font-arcade: "Press Start 2P", monospace;
+  --font-body: "Chakra Petch", system-ui, -apple-system, sans-serif;
 }
 
-body {
-  background-color: var(--color-dark-950);
-  color: #f8fafc;
-  font-family: var(--font-sans);
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-void);
+  color: var(--text-cream);
+  font-family: var(--font-body);
+  overflow: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display);
+.font-pixel {
+  font-family: var(--font-pixel);
+  letter-spacing: 0.02em;
 }
 
-/* Custom subtle grid background */
-.bg-grid-pattern {
-  background-image: linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
-  background-size: 40px 40px;
+.font-arcade {
+  font-family: var(--font-arcade);
+  letter-spacing: 0.04em;
+}
+
+.pixel-art-img {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* =========================================================
+   16-BIT FRAMES, BUTTONS & HUD BAR
+   ========================================================= */
+@layer components {
+  .pixel-frame {
+    background-color: var(--bg-panel);
+    border: 3px solid var(--border-steel);
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.1),
+      inset 0 -3px 0 rgba(0, 0, 0, 0.45),
+      0 0 0 2px var(--border-ink),
+      0 8px 0 0 rgba(4, 6, 16, 0.85);
+  }
+
+  .pixel-frame-amber {
+    background-color: var(--bg-panel);
+    border: 3px solid var(--accent-amber);
+    box-shadow:
+      inset 0 2px 0 rgba(255, 196, 112, 0.22),
+      inset 0 -3px 0 rgba(0, 0, 0, 0.5),
+      0 0 0 2px var(--border-ink),
+      0 8px 0 0 rgba(4, 6, 16, 0.9);
+  }
+
+  .pixel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    font-family: var(--font-pixel);
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    transition: transform 0.08s steps(2), filter 0.12s ease;
+  }
+
+  .pixel-btn-emerald {
+    background-color: var(--accent-emerald);
+    color: #03150a;
+    border: 3px solid var(--border-ink);
+    box-shadow:
+      inset 0 3px 0 var(--accent-emerald-hi),
+      inset 0 -4px 0 var(--accent-emerald-lo),
+      0 4px 0 0 var(--border-ink),
+      0 0 18px rgba(34, 197, 94, 0.35);
+  }
+
+  .pixel-btn-emerald:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  .pixel-btn-emerald:active {
+    transform: translateY(2px);
+    box-shadow: inset 0 2px 0 var(--accent-emerald-hi), 0 1px 0 0 var(--border-ink);
+  }
+
+  .pixel-btn-amber {
+    background-color: var(--accent-amber);
+    color: #1a0c02;
+    border: 3px solid var(--border-ink);
+    box-shadow:
+      inset 0 3px 0 var(--accent-amber-hi),
+      inset 0 -4px 0 var(--accent-amber-lo),
+      0 4px 0 0 var(--border-ink);
+  }
+
+  .pixel-btn-amber:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  .pixel-btn-cyan {
+    background-color: #16254c;
+    color: var(--accent-cyan-hi);
+    border: 2px solid var(--accent-cyan);
+    box-shadow: 0 3px 0 0 var(--border-ink);
+  }
+
+  .pixel-btn-cyan:hover {
+    background-color: #1e3368;
+  }
+
+  .pixel-btn-slate {
+    background-color: var(--bg-panel-hi);
+    color: var(--text-cream);
+    border: 2px solid var(--border-steel);
+    box-shadow: 0 3px 0 0 var(--border-ink);
+  }
+
+  .pixel-btn-slate:hover {
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan-hi);
+  }
+}
+
+/* =========================================================
+   SPEECH-POINTER ROOM TAGS (EXACT STYLE OF REFERENCE IMAGE)
+   ========================================================= */
+.room-tag {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: rgba(15, 22, 49, 0.94);
+  color: #fff7eb;
+  border: 2px solid #7589c7;
+  box-shadow: 0 0 0 2px #050711, 0 4px 0 #050711;
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+  animation: tagBob 2.8s ease-in-out infinite;
+}
+
+.room-tag::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  transform: translateX(-50%) rotate(45deg);
+  width: 10px;
+  height: 10px;
+  background: inherit;
+  border-right: 2px solid #7589c7;
+  border-bottom: 2px solid #7589c7;
+}
+
+.room-tag:hover {
+  background: #1d2b5c;
+  border-color: #22d3ee;
+  z-index: 40;
+}
+
+.room-tag.is-active {
+  background: #ff9f38;
+  color: #160a02;
+  border-color: #050711;
+  box-shadow: 0 0 0 2px #ffc470, 0 4px 0 #050711;
+  z-index: 40;
+}
+
+.room-tag.is-active::after {
+  border-right-color: #050711;
+  border-bottom-color: #050711;
+}
+
+.room-tag-whatsapp {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: rgba(10, 48, 30, 0.94);
+  color: #6ee7b7;
+  border: 2px solid #22c55e;
+  box-shadow: 0 0 0 2px #050711, 0 0 18px rgba(34, 197, 94, 0.55);
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.14s ease;
+  animation: tagBob 2.4s ease-in-out infinite;
+}
+
+.room-tag-whatsapp:hover {
+  background: #16a34a;
+  color: #03150a;
+  filter: brightness(1.08);
+}
+
+@keyframes tagBob {
+  0%, 100% {
+    transform: translate(-50%, -50%) translateY(0px);
+  }
+  50% {
+    transform: translate(-50%, -50%) translateY(-4px);
+  }
+}
+
+/* =========================================================
+   LED SCOREBOARD (LIVE FIREBASE COUNTER ON UPPER-LEFT WALL)
+   ========================================================= */
+.led-board {
+  background: #0b1020;
+  border: 3px solid #2d3c68;
+  box-shadow:
+    inset 0 0 12px rgba(0, 0, 0, 0.92),
+    0 0 0 2px #050711,
+    0 6px 14px rgba(0, 0, 0, 0.7);
+}
+
+.led-digits {
+  font-family: var(--font-arcade);
+  color: #ff6b4a;
+  text-shadow: 0 0 8px rgba(255, 107, 74, 0.8), 0 2px 0 #260702;
+}
+
+/* =========================================================
+   BOTTOM-LEFT DIAGONAL BEVELED BAR (EXACT REFERENCE LOOK)
+   ========================================================= */
+.bevel-bottom-nav {
+  background: linear-gradient(180deg, #162044 0%, #0d142e 100%);
+  border-top: 3px solid #485b96;
+  border-right: 3px solid #485b96;
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 100%, 0 100%);
+  box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.55);
+}
+
+/* =========================================================
+   LIVE 16-BIT IN-ROOM STATION ANIMATIONS
+   ========================================================= */
+@keyframes scanBeam {
+  0% {
+    top: 4%;
+    opacity: 0.9;
+  }
+  50% {
+    top: 86%;
+    opacity: 1;
+  }
+  100% {
+    top: 4%;
+    opacity: 0.9;
+  }
+}
+
+.anim-scan-beam {
+  animation: scanBeam 2.1s linear infinite;
+}
+
+@keyframes floatGlyph {
+  0% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-28px);
+    opacity: 0;
+  }
+}
+
+.anim-code-glyph {
+  animation: floatGlyph 1.8s steps(6) infinite;
+}
+
+@keyframes sparkBlink {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+.anim-spark {
+  animation: sparkBlink 0.7s steps(2) infinite;
+}
+
+@keyframes steamRise {
+  0% {
+    transform: translateY(0px);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(-16px);
+    opacity: 0;
+  }
+}
+
+.anim-steam {
+  animation: steamRise 2.4s steps(5) infinite;
+}
+
+@keyframes bubblePop {
+  0% {
+    transform: translate(-50%, 6px) scale(0.85);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, 0px) scale(1);
+    opacity: 1;
+  }
+}
+
+.anim-bubble-pop {
+  animation: bubblePop 0.22s steps(3) forwards;
+}
+
+@keyframes windowSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+.anim-window-in {
+  animation: windowSlideIn 0.2s ease-out forwards;
+}
+
+/* Custom thin retro scrollbar ONLY inside modal windows */
+.retro-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.retro-scroll::-webkit-scrollbar-track {
+  background: #0a0f24;
+}
+
+.retro-scroll::-webkit-scrollbar-thumb {
+  background: #3d4f85;
+}
+
+.crt-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 3px,
+    rgba(4, 7, 18, 0.14) 3px,
+    rgba(4, 7, 18, 0.14) 4px
+  );
+  pointer-events: none;
 }
