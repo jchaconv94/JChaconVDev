@@ -380,13 +380,11 @@ body,
 @keyframes bubblePop {
   0% {
     opacity: 0;
-    scale: 0.88;
-    translate: 0 5px;
+    transform: translateY(6px) scale(0.9);
   }
   100% {
     opacity: 1;
-    scale: 1;
-    translate: 0 0;
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -438,9 +436,9 @@ body,
    COMIC SPEECH BUBBLE ("NUBECITA DE DIÁLOGO" ABOVE JORDAN)
    ========================================================= */
 .speech-cloud-bubble {
-  position: absolute;
+  position: relative;
   width: max-content;
-  max-width: calc(100% - 16px);
+  max-width: 100%;
   background: linear-gradient(180deg, #ffffff 0%, #fff6e6 100%);
   color: #0b1024;
   border: 2.5px solid #050711;

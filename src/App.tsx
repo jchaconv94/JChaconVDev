@@ -223,36 +223,36 @@ export default function App() {
     setTimeout(() => setCoffeeToast(false), 2000);
   };
 
-  // Responsive comic speech bubble anchored directly above Jordan's hair in all 6 poses,
-  // safely edge-clamped on mobile so text NEVER clips off the left or right edge
+  // Responsive comic speech bubble anchored directly above Jordan's hair in all 6 poses.
+  // Outer wrapper handles exact (x, bottom) placement so CSS pop animation NEVER shifts it off-head.
   const bubbleConfig =
     currentPose === 'server'
       ? {
-          containerClass: 'left-[3%] md:left-[23%] md:-translate-x-1/2',
-          bottom: '67%',
-          tailClass: 'left-[52px] md:left-[24%] -translate-x-1/2',
+          anchorClass: 'left-[3%] md:left-[17.5%] md:-translate-x-1/2',
+          bottom: '67.5%',
+          tailClass: 'left-[56px] md:left-1/2 -translate-x-1/2',
         }
       : currentPose === 'hardware'
       ? {
-          containerClass: 'left-[40.5%] -translate-x-1/2',
+          anchorClass: 'left-[40%] -translate-x-1/2',
           bottom: '63.5%',
           tailClass: 'left-1/2 -translate-x-1/2',
         }
       : currentPose === 'automation'
       ? {
-          containerClass: 'right-[3%] md:right-auto md:left-[71.5%] md:-translate-x-1/2',
-          bottom: '63%',
-          tailClass: 'right-[92px] md:right-auto md:left-1/2 md:-translate-x-1/2',
+          anchorClass: 'right-[3%] md:right-auto md:left-[72%] md:-translate-x-1/2',
+          bottom: '63.5%',
+          tailClass: 'right-[97px] md:right-auto md:left-1/2 md:-translate-x-1/2',
         }
       : currentPose === 'mobile'
       ? {
-          containerClass: 'left-[50.5%] -translate-x-1/2',
-          bottom: '68%',
+          anchorClass: 'left-[50.5%] -translate-x-1/2',
+          bottom: '68.5%',
           tailClass: 'left-1/2 -translate-x-1/2',
         }
       : {
-          containerClass: 'left-[51%] -translate-x-1/2',
-          bottom: '67.5%',
+          anchorClass: 'left-[51%] -translate-x-1/2',
+          bottom: '68%',
           tailClass: 'left-1/2 -translate-x-1/2',
         };
 
@@ -508,19 +508,21 @@ export default function App() {
             {/* COMIC SPEECH CLOUD BUBBLE DIRECTLY ABOVE JORDAN'S HEAD (BOTH DESKTOP & MOBILE!) */}
             {!activeModalTab && !notebookOpen && (
               <>
-                {/* Active service bubble — visible on BOTH desktop and mobile, never clips edges */}
+                {/* Active service bubble — outer anchor handles exact head coordinates, inner cloud animates cleanly */}
                 {activeService && (
                   <div
                     id="jordan-speech-bubble"
                     key={activeService.id}
                     style={{ bottom: bubbleConfig.bottom }}
-                    className={`speech-cloud-bubble ${bubbleConfig.containerClass} z-25 pointer-events-none anim-bubble-pop px-2.5 py-1 md:px-4 md:py-1.5 font-tech font-bold text-[10px] sm:text-xs md:text-[13px] text-center leading-tight`}
+                    className={`absolute ${bubbleConfig.anchorClass} max-w-[calc(100%-16px)] z-45 pointer-events-none`}
                   >
-                    <span className="relative z-10">{activeService.speechBubble}</span>
-                    <span
-                      aria-hidden="true"
-                      className={`absolute -bottom-[6px] w-2.5 h-2.5 bg-[#fff6e6] border-r-[2.5px] border-b-[2.5px] border-[#050711] rotate-45 ${bubbleConfig.tailClass}`}
-                    />
+                    <div className="speech-cloud-bubble anim-bubble-pop px-2.5 py-1 md:px-4 md:py-1.5 font-tech font-bold text-[10px] sm:text-xs md:text-[13px] text-center leading-tight">
+                      <span className="relative z-10">{activeService.speechBubble}</span>
+                      <span
+                        aria-hidden="true"
+                        className={`absolute -bottom-[6px] w-2.5 h-2.5 bg-[#fff6e6] border-r-[2.5px] border-b-[2.5px] border-[#050711] rotate-45 ${bubbleConfig.tailClass}`}
+                      />
+                    </div>
                   </div>
                 )}
 
@@ -528,14 +530,16 @@ export default function App() {
                 {!activeService && (
                   <div
                     id="jordan-mobile-greeting-bubble"
-                    style={{ bottom: '67.5%' }}
-                    className="md:hidden speech-cloud-bubble left-[50.5%] -translate-x-1/2 z-25 pointer-events-none anim-bubble-pop px-2.5 py-1 font-tech font-bold text-[10px] whitespace-nowrap leading-tight"
+                    style={{ bottom: '68.5%' }}
+                    className="md:hidden absolute left-[50.5%] -translate-x-1/2 max-w-[calc(100%-16px)] z-25 pointer-events-none"
                   >
-                    <span className="relative z-10">¡Hola! Elige un servicio abajo</span>
-                    <span
-                      aria-hidden="true"
-                      className="absolute -bottom-[6px] left-1/2 -translate-x-1/2 w-2.5 h-2.5 bg-[#fff6e6] border-r-[2.5px] border-b-[2.5px] border-[#050711] rotate-45"
-                    />
+                    <div className="speech-cloud-bubble anim-bubble-pop px-2.5 py-1 font-tech font-bold text-[10px] whitespace-nowrap leading-tight">
+                      <span className="relative z-10">¡Hola! Elige un servicio abajo</span>
+                      <span
+                        aria-hidden="true"
+                        className="absolute -bottom-[6px] left-1/2 -translate-x-1/2 w-2.5 h-2.5 bg-[#fff6e6] border-r-[2.5px] border-b-[2.5px] border-[#050711] rotate-45"
+                      />
+                    </div>
                   </div>
                 )}
               </>
