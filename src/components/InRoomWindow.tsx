@@ -36,7 +36,7 @@ import {
   Send,
   PiggyBank,
 } from 'lucide-react';
-import jordanPortraitImg from '../assets/jordan-pixel-portrait.webp';
+import jordanPortraitImg from '../assets/jordan-neon-portrait.webp';
 import {
   ALL_SERVICES,
   PORTFOLIO_PROJECTS,
@@ -754,7 +754,7 @@ export function MenuModalWindow({
               <img
                 src={jordanPortraitImg}
                 alt={ABOUT_PROFILE.fullName}
-                className="w-20 h-24 object-cover object-top border-2 border-[#050711] shadow-[0_4px_0_#050711] shrink-0"
+                className="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover object-center shrink-0 shadow-[0_0_22px_rgba(34,211,238,0.28)]"
               />
               <div className="space-y-2 min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
