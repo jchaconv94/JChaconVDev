@@ -15,6 +15,7 @@ import {
   Youtube,
   Facebook,
   Github,
+  ChevronLeft,
   ChevronRight,
   ExternalLink,
   Pill,
@@ -290,6 +291,7 @@ export function MenuModalWindow({
   const [selectedTechName, setSelectedTechName] = useState<string>(TECHNOLOGIES[0].name);
   const [contactServiceId, setContactServiceId] = useState<string>('software');
   const [contactNote, setContactNote] = useState<string>('');
+  const [contactSubTab, setContactSubTab] = useState<'cotizar' | 'canales'>('cotizar');
   const [copied, setCopied] = useState<boolean>(false);
 
   const selectedContactService =
@@ -620,152 +622,238 @@ export function MenuModalWindow({
 
         {/* ==============================================================
             TAB 3: INTERACTIVE TECH STACK INSPECTOR
+            Mobile: Top horizontal tech carousel + instant detail card below (zero scroll ping-pong!)
+            Desktop: Category filters + detail inspector + 4-column interactive grid
             ============================================================== */}
-        {tab === 'stack' && (
-          <div className="space-y-3.5">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-              <div>
-                <h2 className="hidden md:block font-tech font-bold text-xl text-[#fff7eb] uppercase">
-                  STACK TECNOLÓGICO INTERACTIVO
-                </h2>
-                <p className="text-xs sm:text-sm text-[#9eb0db]">
-                  Toca cualquier herramienta para ver cómo la aplico en proyectos reales.
-                </p>
-              </div>
-              <div className="flex items-center gap-1.5 overflow-x-auto flex-nowrap sm:flex-wrap retro-scroll pb-1">
-                {TECH_FILTERS.map((tf) => (
-                  <button
-                    key={tf.id}
-                    type="button"
-                    onClick={() => {
-                      playPixelBlip(sfxEnabled);
-                      setTechFilter(tf.id);
-                    }}
-                    className={`px-3 py-1.5 font-tech font-bold text-[11px] uppercase cursor-pointer whitespace-nowrap shrink-0 border-2 rounded-lg md:rounded-none transition-colors ${
-                      techFilter === tf.id
-                        ? 'bg-[#22d3ee] text-[#051221] border-[#050711]'
-                        : 'bg-[#121a38] text-[#ccd6f2] border-[#2a3a6d] hover:border-[#67e8f9]'
-                    }`}
-                  >
-                    {tf.label}
-                  </button>
-                ))}
-              </div>
-            </div>
+        {tab === 'stack' && (() => {
+          const activeIdx = Math.max(
+            0,
+            TECHNOLOGIES.findIndex((t) => t.name === activeTech.name)
+          );
+          const prevTech =
+            TECHNOLOGIES[(activeIdx - 1 + TECHNOLOGIES.length) % TECHNOLOGIES.length];
+          const nextTech = TECHNOLOGIES[(activeIdx + 1) % TECHNOLOGIES.length];
 
-            {/* Active Tech Detail Inspector Card */}
-            <div className="bg-[#0b1126] border-2 border-[#ff9f38] p-4 grid md:grid-cols-12 gap-4 items-center">
-              <div className="md:col-span-8 flex items-start gap-3.5">
-                <div className="w-14 h-14 bg-[#141d3f] border-2 border-[#3d4f85] flex items-center justify-center p-2.5 shrink-0">
-                  <img
-                    src={activeTech.logo}
-                    alt={activeTech.name}
-                    className="w-9 h-9 object-contain"
-                    referrerPolicy="no-referrer"
-                  />
-                </div>
-                <div className="min-w-0 flex-1 space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="font-tech font-bold text-base sm:text-lg text-[#fff7eb]">
-                      {activeTech.name}
-                    </h3>
-                    <span className="px-2 py-0.5 bg-[#162654] border border-[#38bdf8]/60 font-tech font-bold text-[10px] text-[#67e8f9] uppercase">
-                      {activeTech.cat}
-                    </span>
-                  </div>
-                  <p className="text-xs sm:text-sm text-[#dbe4fa] leading-relaxed">
-                    {activeTech.useCase}
-                  </p>
-                  <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                    <span className="font-tech font-bold text-[10px] text-[#9eb0db] uppercase">
-                      APLICADO EN:
-                    </span>
-                    {activeTech.usedIn.map((proj) => (
-                      <span
-                        key={proj}
-                        className="px-2 py-0.5 bg-[#141d3f] border border-[#2d3e73] font-tech font-semibold text-[10px] text-[#ffc470]"
-                      >
-                        {proj}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <div className="md:col-span-4 space-y-2.5 border-t md:border-t-0 md:border-l border-[#253363] pt-3 md:pt-0 md:pl-4">
+          return (
+            <div className="space-y-3.5">
+              {/* Desktop Header + Category Filters */}
+              <div className="hidden md:flex items-end justify-between gap-2">
                 <div>
-                  <div className="flex justify-between font-tech font-bold text-[11px] mb-1">
-                    <span className="text-[#9eb0db]">DOMINIO PRÁCTICO</span>
-                    <span className="text-[#4ade80]">{activeTech.level}%</span>
-                  </div>
-                  <div className="h-3 bg-[#070b1a] border-2 border-[#3d4f85] p-[1px]">
-                    <div
-                      className="h-full bg-[#22c55e] transition-all duration-300"
-                      style={{ width: `${activeTech.level}%` }}
+                  <h2 className="font-tech font-bold text-xl text-[#fff7eb] uppercase">
+                    STACK TECNOLÓGICO INTERACTIVO
+                  </h2>
+                  <p className="text-sm text-[#9eb0db]">
+                    Haz clic en cualquier herramienta para ver cómo la aplico en proyectos reales.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {TECH_FILTERS.map((tf) => (
+                    <button
+                      key={tf.id}
+                      type="button"
+                      onClick={() => {
+                        playPixelBlip(sfxEnabled);
+                        setTechFilter(tf.id);
+                      }}
+                      className={`px-3 py-1.5 font-tech font-bold text-[11px] uppercase cursor-pointer whitespace-nowrap border-2 transition-colors ${
+                        techFilter === tf.id
+                          ? 'bg-[#22d3ee] text-[#051221] border-[#050711]'
+                          : 'bg-[#121a38] text-[#ccd6f2] border-[#2a3a6d] hover:border-[#67e8f9]'
+                      }`}
+                    >
+                      {tf.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Mobile Top Horizontal Tech Carousel (replaces filters + bottom grid -> ZERO scroll ping-pong!) */}
+              <div className="md:hidden space-y-2">
+                <div className="flex items-center justify-between text-[11px] font-tech font-bold text-[#9eb0db] uppercase">
+                  <span>DESLIZA Y TOCA UNA TECNOLOGÍA</span>
+                  <span className="text-[#ffc470]">
+                    {activeIdx + 1} / {TECHNOLOGIES.length}
+                  </span>
+                </div>
+                <div
+                  id={`${idPrefix}stack-carousel`}
+                  className="flex items-center gap-2 overflow-x-auto flex-nowrap retro-scroll pb-1.5"
+                >
+                  {TECHNOLOGIES.map((tech) => {
+                    const isSelected = tech.name === activeTech.name;
+                    return (
+                      <button
+                        key={`mob-stack-${tech.name}`}
+                        type="button"
+                        onClick={() => {
+                          playPixelBlip(sfxEnabled);
+                          setSelectedTechName(tech.name);
+                        }}
+                        className={`flex flex-col items-center justify-center gap-1.5 px-3 py-2.5 min-w-[78px] rounded-xl border-2 shrink-0 cursor-pointer transition-all ${
+                          isSelected
+                            ? 'bg-[#1b2b5e] border-[#ff9f38] shadow-[0_3px_0_#050711]'
+                            : 'bg-[#121a38] border-[#2a3a6d]'
+                        }`}
+                      >
+                        <img
+                          src={tech.logo}
+                          alt={tech.name}
+                          className="w-7 h-7 object-contain"
+                          referrerPolicy="no-referrer"
+                        />
+                        <span
+                          className={`font-tech font-bold text-[10px] whitespace-nowrap ${
+                            isSelected ? 'text-[#ffc470]' : 'text-[#dbe4fa]'
+                          }`}
+                        >
+                          {tech.name}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Active Tech Detail Inspector Card */}
+              <div className="bg-[#0b1126] border-2 border-[#ff9f38] p-4 grid md:grid-cols-12 gap-4 items-center">
+                <div className="md:col-span-8 flex items-start gap-3.5">
+                  <div className="w-14 h-14 bg-[#141d3f] border-2 border-[#3d4f85] flex items-center justify-center p-2.5 shrink-0">
+                    <img
+                      src={activeTech.logo}
+                      alt={activeTech.name}
+                      className="w-9 h-9 object-contain"
+                      referrerPolicy="no-referrer"
                     />
                   </div>
+                  <div className="min-w-0 flex-1 space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="font-tech font-bold text-base sm:text-lg text-[#fff7eb]">
+                        {activeTech.name}
+                      </h3>
+                      <span className="px-2 py-0.5 bg-[#162654] border border-[#38bdf8]/60 font-tech font-bold text-[10px] text-[#67e8f9] uppercase">
+                        {activeTech.cat}
+                      </span>
+                    </div>
+                    <p className="text-xs sm:text-sm text-[#dbe4fa] leading-relaxed">
+                      {activeTech.useCase}
+                    </p>
+                    <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                      <span className="font-tech font-bold text-[10px] text-[#9eb0db] uppercase">
+                        APLICADO EN:
+                      </span>
+                      {activeTech.usedIn.map((proj) => (
+                        <span
+                          key={proj}
+                          className="px-2 py-0.5 bg-[#141d3f] border border-[#2d3e73] font-tech font-semibold text-[10px] text-[#ffc470]"
+                        >
+                          {proj}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 </div>
-                <a
-                  href={buildWhatsAppUrl(
-                    `Hola Ing. Jordan, necesito desarrollar o mejorar un proyecto usando *${activeTech.name}*.`
-                  )}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={() => playQuestConfirmSfx(sfxEnabled)}
-                  className="pixel-btn pixel-btn-emerald w-full py-2 px-3 text-[11px]"
-                >
-                  <WhatsappIcon className="w-3.5 h-3.5" />
-                  <span>COTIZAR CON {activeTech.name}</span>
-                </a>
-              </div>
-            </div>
 
-            {/* Interactive Selectable Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
-              {filteredTechs.map((tech) => {
-                const isSelected = tech.name === activeTech.name;
-                return (
-                  <button
-                    key={tech.name}
-                    type="button"
-                    onClick={() => {
-                      playPixelBlip(sfxEnabled);
-                      setSelectedTechName(tech.name);
-                    }}
-                    className={`p-3 border-2 text-left cursor-pointer transition-all flex items-center gap-3 ${
-                      isSelected
-                        ? 'bg-[#1a2857] border-[#ff9f38] shadow-[0_3px_0_#050711]'
-                        : 'bg-[#0b1126] border-[#2a3a6d] hover:border-[#67e8f9]'
-                    }`}
-                  >
-                    <div className="w-10 h-10 bg-[#141d3f] border border-[#304178] flex items-center justify-center p-1.5 shrink-0">
-                      <img
-                        src={tech.logo}
-                        alt={tech.name}
-                        className="w-6 h-6 object-contain"
-                        referrerPolicy="no-referrer"
+                <div className="md:col-span-4 space-y-2.5 border-t md:border-t-0 md:border-l border-[#253363] pt-3 md:pt-0 md:pl-4">
+                  <div>
+                    <div className="flex justify-between font-tech font-bold text-[11px] mb-1">
+                      <span className="text-[#9eb0db]">DOMINIO PRÁCTICO</span>
+                      <span className="text-[#4ade80]">{activeTech.level}%</span>
+                    </div>
+                    <div className="h-3 bg-[#070b1a] border-2 border-[#3d4f85] p-[1px]">
+                      <div
+                        className="h-full bg-[#22c55e] transition-all duration-300"
+                        style={{ width: `${activeTech.level}%` }}
                       />
                     </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="font-tech font-bold text-xs text-[#fff7eb] truncate">
-                        {tech.name}
-                      </div>
-                      <div className="text-[11px] text-[#9eb0db] truncate">
-                        {tech.cat}
-                      </div>
-                      <div className="mt-1.5 h-1.5 bg-[#070b1a] w-full overflow-hidden">
-                        <div
-                          className="h-full bg-[#22d3ee]"
-                          style={{ width: `${tech.level}%` }}
+                  </div>
+                  <a
+                    href={buildWhatsAppUrl(
+                      `Hola Ing. Jordan, necesito desarrollar o mejorar un proyecto usando *${activeTech.name}*.`
+                    )}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => playQuestConfirmSfx(sfxEnabled)}
+                    className="pixel-btn pixel-btn-emerald w-full py-2.5 px-3 text-[11px]"
+                  >
+                    <WhatsappIcon className="w-3.5 h-3.5" />
+                    <span>COTIZAR CON {activeTech.name}</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Mobile Quick Prev / Next Tech Buttons */}
+              <div className="grid grid-cols-2 gap-2 md:hidden">
+                <button
+                  type="button"
+                  onClick={() => {
+                    playPixelBlip(sfxEnabled);
+                    setSelectedTechName(prevTech.name);
+                  }}
+                  className="pixel-btn pixel-btn-slate py-2 px-3 text-[11px] rounded-lg"
+                >
+                  <ChevronLeft className="w-4 h-4 shrink-0" />
+                  <span className="truncate">{prevTech.name}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    playPixelBlip(sfxEnabled);
+                    setSelectedTechName(nextTech.name);
+                  }}
+                  className="pixel-btn pixel-btn-cyan py-2 px-3 text-[11px] rounded-lg"
+                >
+                  <span className="truncate">{nextTech.name}</span>
+                  <ChevronRight className="w-4 h-4 shrink-0" />
+                </button>
+              </div>
+
+              {/* Desktop 4-Column Interactive Selectable Grid */}
+              <div className="hidden md:grid md:grid-cols-4 gap-2.5">
+                {filteredTechs.map((tech) => {
+                  const isSelected = tech.name === activeTech.name;
+                  return (
+                    <button
+                      key={tech.name}
+                      type="button"
+                      onClick={() => {
+                        playPixelBlip(sfxEnabled);
+                        setSelectedTechName(tech.name);
+                      }}
+                      className={`p-3 border-2 text-left cursor-pointer transition-all flex items-center gap-3 ${
+                        isSelected
+                          ? 'bg-[#1a2857] border-[#ff9f38] shadow-[0_3px_0_#050711]'
+                          : 'bg-[#0b1126] border-[#2a3a6d] hover:border-[#67e8f9]'
+                      }`}
+                    >
+                      <div className="w-10 h-10 bg-[#141d3f] border border-[#304178] flex items-center justify-center p-1.5 shrink-0">
+                        <img
+                          src={tech.logo}
+                          alt={tech.name}
+                          className="w-6 h-6 object-contain"
+                          referrerPolicy="no-referrer"
                         />
                       </div>
-                    </div>
-                  </button>
-                );
-              })}
+                      <div className="min-w-0 flex-1">
+                        <div className="font-tech font-bold text-xs text-[#fff7eb] truncate">
+                          {tech.name}
+                        </div>
+                        <div className="text-[11px] text-[#9eb0db] truncate">
+                          {tech.cat}
+                        </div>
+                        <div className="mt-1.5 h-1.5 bg-[#070b1a] w-full overflow-hidden">
+                          <div
+                            className="h-full bg-[#22d3ee]"
+                            style={{ width: `${tech.level}%` }}
+                          />
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
-        )}
+          );
+        })()}
 
         {/* ==============================================================
             TAB 4: SOBRE MÍ (CLIENT-FOCUSED PROFILE + CENTERED PORTRAIT)
@@ -902,176 +990,220 @@ export function MenuModalWindow({
             TAB 5: REDESIGNED 2-COLUMN FAST CONTACT & SOCIAL HUB
             ============================================================== */}
         {tab === 'contacto' && (
-          <div className="grid lg:grid-cols-12 gap-5 items-start">
-            {/* Left 7 cols: 10-Second Quote Builder */}
-            <div className="lg:col-span-7 bg-[#0b1126] border-2 border-[#ff9f38] p-4 sm:p-5 space-y-4">
-              <div>
-                <h2 className="font-tech font-bold text-lg sm:text-xl text-[#fff7eb] uppercase">
-                  COTIZA TU PROYECTO EN 10 SEGUNDOS
-                </h2>
-                <p className="text-xs sm:text-sm text-[#9eb0db] mt-0.5">
-                  Elige el servicio, cuéntame brevemente qué necesitas y envíamelo directo a WhatsApp.
-                </p>
-              </div>
-
-              <div>
-                <label className="block font-tech font-bold text-[11px] text-[#67e8f9] uppercase mb-2">
-                  1. SELECCIONA EL SERVICIO
-                </label>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                  {ALL_SERVICES.map((srv) => {
-                    const active = contactServiceId === srv.id;
-                    return (
-                      <button
-                        key={`ct-${srv.id}`}
-                        type="button"
-                        onClick={() => {
-                          playPixelBlip(sfxEnabled);
-                          setContactServiceId(srv.id);
-                        }}
-                        className={`p-2.5 font-tech font-bold text-xs text-left cursor-pointer border-2 transition-colors flex items-center gap-1.5 ${
-                          active
-                            ? 'bg-[#ff9f38] text-[#140902] border-[#050711]'
-                            : 'bg-[#121a38] text-[#dbe4fa] border-[#2a3a6d] hover:border-[#67e8f9]'
-                        }`}
-                      >
-                        <span className="truncate">{srv.shortLabel}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="modal-contact-note"
-                  className="block font-tech font-bold text-[11px] text-[#67e8f9] uppercase mb-2"
-                >
-                  2. CUÉNTAME TU IDEA O REQUERIMIENTO (OPCIONAL)
-                </label>
-                <textarea
-                  id="modal-contact-note"
-                  rows={3}
-                  value={contactNote}
-                  onChange={(e) => setContactNote(e.target.value)}
-                  placeholder="Ej: Necesito una app móvil o sistema web para mi negocio, bot de WhatsApp o soporte técnico..."
-                  className="w-full px-3.5 py-2.5 bg-[#070b1a] border-2 border-[#3d4f85] focus:border-[#ff9f38] focus:outline-none text-sm text-[#fff7eb] placeholder-[#6d7ea8] resize-none"
-                />
-              </div>
-
-              <div className="space-y-2.5">
-                <a
-                  id="modal-whatsapp-send"
-                  href={buildWhatsAppUrl(finalMessage)}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={() => playQuestConfirmSfx(sfxEnabled)}
-                  className="pixel-btn pixel-btn-emerald w-full py-3 px-4 text-xs sm:text-sm"
-                >
-                  <WhatsappIcon className="w-4 h-4 shrink-0" />
-                  <span>ENVIAR A WHATSAPP ({CONTACT_INFO.whatsappDisplay})</span>
-                </a>
-
-                <div className="grid grid-cols-2 gap-2.5">
-                  <a
-                    href={buildMailtoUrl(`Cotización: ${selectedContactService.title}`, finalMessage)}
-                    className="pixel-btn pixel-btn-cyan py-2.5 px-3 text-xs"
-                  >
-                    <Send className="w-3.5 h-3.5 shrink-0" />
-                    <span>ENVIAR CORREO</span>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    className="pixel-btn pixel-btn-slate py-2.5 px-3 text-xs"
-                  >
-                    {copied ? (
-                      <>
-                        <Check className="w-4 h-4 text-[#4ade80]" />
-                        <span className="text-[#4ade80]">EMAIL COPIADO</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-4 h-4 text-[#ffc470]" />
-                        <span>COPIAR CORREO</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-              </div>
+          <div className="space-y-3.5 lg:space-y-0">
+            {/* Mobile-only Segmented Tabs: Cotizar Proyecto | Canales y Redes */}
+            <div className="grid grid-cols-2 gap-2 lg:hidden">
+              <button
+                id={`${idPrefix}contact-tab-cotizar`}
+                type="button"
+                onClick={() => {
+                  playPixelBlip(sfxEnabled);
+                  setContactSubTab('cotizar');
+                }}
+                className={`py-2.5 px-3 font-tech font-bold text-xs uppercase rounded-lg border-2 cursor-pointer transition-colors ${
+                  contactSubTab === 'cotizar'
+                    ? 'bg-[#ff9f38] text-[#140902] border-[#050711] shadow-[0_3px_0_#050711]'
+                    : 'bg-[#121a38] text-[#cbd5e1] border-[#2a3a6d]'
+                }`}
+              >
+                Cotizar Proyecto
+              </button>
+              <button
+                id={`${idPrefix}contact-tab-canales`}
+                type="button"
+                onClick={() => {
+                  playPixelBlip(sfxEnabled);
+                  setContactSubTab('canales');
+                }}
+                className={`py-2.5 px-3 font-tech font-bold text-xs uppercase rounded-lg border-2 cursor-pointer transition-colors ${
+                  contactSubTab === 'canales'
+                    ? 'bg-[#22d3ee] text-[#051018] border-[#050711] shadow-[0_3px_0_#050711]'
+                    : 'bg-[#121a38] text-[#cbd5e1] border-[#2a3a6d]'
+                }`}
+              >
+                Canales y Redes
+              </button>
             </div>
 
-            {/* Right 5 cols: Direct Channels & Social Networks */}
-            <div className="lg:col-span-5 space-y-3">
-              <div className="bg-[#0b1126] border-2 border-[#2a3a6d] p-4 space-y-3">
-                <div className="font-tech font-bold text-xs text-[#ffc470] uppercase">
-                  CANALES DIRECTOS
+            <div className="grid lg:grid-cols-12 gap-5 items-start">
+              {/* Left 7 cols: 10-Second Quote Builder */}
+              <div
+                className={`lg:col-span-7 bg-[#0b1126] border-2 border-[#ff9f38] p-4 sm:p-5 space-y-4 ${
+                  contactSubTab === 'cotizar' ? 'block' : 'hidden lg:block'
+                }`}
+              >
+                <div>
+                  <h2 className="font-tech font-bold text-lg sm:text-xl text-[#fff7eb] uppercase">
+                    COTIZA TU PROYECTO EN 10 SEGUNDOS
+                  </h2>
+                  <p className="text-xs sm:text-sm text-[#9eb0db] mt-0.5">
+                    Elige el servicio, cuéntame brevemente qué necesitas y envíamelo directo a WhatsApp.
+                  </p>
                 </div>
 
-                <a
-                  href={buildWhatsAppUrl()}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center justify-between gap-3 p-3 bg-[#102920] border-2 border-[#22c55e] hover:brightness-110 transition-all"
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <WhatsappIcon className="w-5 h-5 text-[#4ade80] shrink-0" />
-                    <div className="min-w-0">
-                      <div className="font-tech font-bold text-[10px] text-[#86efac] uppercase">
-                        WHATSAPP DIRECTO
-                      </div>
-                      <div className="font-tech font-bold text-sm text-white truncate">
-                        {CONTACT_INFO.whatsappDisplay}
-                      </div>
-                    </div>
+                <div>
+                  <label className="block font-tech font-bold text-[11px] text-[#67e8f9] uppercase mb-2">
+                    1. SELECCIONA EL SERVICIO
+                  </label>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    {ALL_SERVICES.map((srv) => {
+                      const active = contactServiceId === srv.id;
+                      return (
+                        <button
+                          key={`ct-${srv.id}`}
+                          type="button"
+                          onClick={() => {
+                            playPixelBlip(sfxEnabled);
+                            setContactServiceId(srv.id);
+                          }}
+                          className={`p-2.5 font-tech font-bold text-xs text-left cursor-pointer border-2 transition-colors flex items-center gap-1.5 ${
+                            active
+                              ? 'bg-[#ff9f38] text-[#140902] border-[#050711]'
+                              : 'bg-[#121a38] text-[#dbe4fa] border-[#2a3a6d] hover:border-[#67e8f9]'
+                          }`}
+                        >
+                          <span className="truncate">{srv.shortLabel}</span>
+                        </button>
+                      );
+                    })}
                   </div>
-                  <ExternalLink className="w-4 h-4 text-[#4ade80] shrink-0" />
-                </a>
+                </div>
 
-                <a
-                  href={buildMailtoUrl()}
-                  className="flex items-center justify-between gap-3 p-3 bg-[#121c3e] border-2 border-[#38bdf8]/60 hover:border-[#67e8f9] transition-colors"
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <Mail className="w-5 h-5 text-[#67e8f9] shrink-0" />
-                    <div className="min-w-0">
-                      <div className="font-tech font-bold text-[10px] text-[#9eb0db] uppercase">
-                        CORREO ELECTRÓNICO
-                      </div>
-                      <div className="font-tech font-bold text-xs sm:text-sm text-white truncate">
-                        {CONTACT_INFO.email}
-                      </div>
-                    </div>
+                <div>
+                  <label
+                    htmlFor={`${idPrefix}modal-contact-note`}
+                    className="block font-tech font-bold text-[11px] text-[#67e8f9] uppercase mb-2"
+                  >
+                    2. CUÉNTAME TU IDEA O REQUERIMIENTO (OPCIONAL)
+                  </label>
+                  <textarea
+                    id={`${idPrefix}modal-contact-note`}
+                    rows={3}
+                    value={contactNote}
+                    onChange={(e) => setContactNote(e.target.value)}
+                    placeholder="Ej: Necesito una app móvil o sistema web para mi negocio, bot de WhatsApp o soporte técnico..."
+                    className="w-full px-3.5 py-2.5 bg-[#070b1a] border-2 border-[#3d4f85] focus:border-[#ff9f38] focus:outline-none text-sm text-[#fff7eb] placeholder-[#6d7ea8] resize-none"
+                  />
+                </div>
+
+                <div className="space-y-2.5">
+                  <a
+                    id={`${idPrefix}modal-whatsapp-send`}
+                    href={buildWhatsAppUrl(finalMessage)}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => playQuestConfirmSfx(sfxEnabled)}
+                    className="pixel-btn pixel-btn-emerald w-full py-3 px-4 text-xs sm:text-sm"
+                  >
+                    <WhatsappIcon className="w-4 h-4 shrink-0" />
+                    <span>ENVIAR A WHATSAPP ({CONTACT_INFO.whatsappDisplay})</span>
+                  </a>
+
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <a
+                      href={buildMailtoUrl(`Cotización: ${selectedContactService.title}`, finalMessage)}
+                      className="pixel-btn pixel-btn-cyan py-2.5 px-3 text-xs"
+                    >
+                      <Send className="w-3.5 h-3.5 shrink-0" />
+                      <span>ENVIAR CORREO</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      className="pixel-btn pixel-btn-slate py-2.5 px-3 text-xs"
+                    >
+                      {copied ? (
+                        <>
+                          <Check className="w-4 h-4 text-[#4ade80]" />
+                          <span className="text-[#4ade80]">EMAIL COPIADO</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-4 h-4 text-[#ffc470]" />
+                          <span>COPIAR CORREO</span>
+                        </>
+                      )}
+                    </button>
                   </div>
-                  <ExternalLink className="w-4 h-4 text-[#67e8f9] shrink-0" />
-                </a>
+                </div>
               </div>
 
-              <div className="bg-[#0b1126] border-2 border-[#2a3a6d] p-4 space-y-2.5">
-                <div className="font-tech font-bold text-xs text-[#ffc470] uppercase">
-                  REDES PROFESIONALES Y CONTENIDO
+              {/* Right 5 cols: Direct Channels & Social Networks */}
+              <div
+                className={`lg:col-span-5 space-y-3 ${
+                  contactSubTab === 'canales' ? 'block' : 'hidden lg:block'
+                }`}
+              >
+                <div className="bg-[#0b1126] border-2 border-[#2a3a6d] p-4 space-y-3">
+                  <div className="font-tech font-bold text-xs text-[#ffc470] uppercase">
+                    CANALES DIRECTOS
+                  </div>
+
+                  <a
+                    href={buildWhatsAppUrl()}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center justify-between gap-3 p-3 bg-[#102920] border-2 border-[#22c55e] hover:brightness-110 transition-all"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <WhatsappIcon className="w-5 h-5 text-[#4ade80] shrink-0" />
+                      <div className="min-w-0">
+                        <div className="font-tech font-bold text-[10px] text-[#86efac] uppercase">
+                          WHATSAPP DIRECTO
+                        </div>
+                        <div className="font-tech font-bold text-sm text-white truncate">
+                          {CONTACT_INFO.whatsappDisplay}
+                        </div>
+                      </div>
+                    </div>
+                    <ExternalLink className="w-4 h-4 text-[#4ade80] shrink-0" />
+                  </a>
+
+                  <a
+                    href={buildMailtoUrl()}
+                    className="flex items-center justify-between gap-3 p-3 bg-[#121c3e] border-2 border-[#38bdf8]/60 hover:border-[#67e8f9] transition-colors"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <Mail className="w-5 h-5 text-[#67e8f9] shrink-0" />
+                      <div className="min-w-0">
+                        <div className="font-tech font-bold text-[10px] text-[#9eb0db] uppercase">
+                          CORREO ELECTRÓNICO
+                        </div>
+                        <div className="font-tech font-bold text-xs sm:text-sm text-white truncate">
+                          {CONTACT_INFO.email}
+                        </div>
+                      </div>
+                    </div>
+                    <ExternalLink className="w-4 h-4 text-[#67e8f9] shrink-0" />
+                  </a>
                 </div>
-                <div className="grid grid-cols-2 gap-2">
-                  <a href={CONTACT_INFO.linkedin} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-slate py-2 px-2.5 text-[11px] justify-start">
-                    <Linkedin className="w-4 h-4 text-[#38bdf8] shrink-0" />
-                    <span className="truncate">LinkedIn</span>
-                  </a>
-                  <a href={CONTACT_INFO.github} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-slate py-2 px-2.5 text-[11px] justify-start">
-                    <Github className="w-4 h-4 text-[#fff7eb] shrink-0" />
-                    <span className="truncate">GitHub</span>
-                  </a>
-                  <a href={CONTACT_INFO.youtube} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-slate py-2 px-2.5 text-[11px] justify-start">
-                    <Youtube className="w-4 h-4 text-[#fb7185] shrink-0" />
-                    <span className="truncate">YouTube</span>
-                  </a>
-                  <a href={CONTACT_INFO.tiktok} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-slate py-2 px-2.5 text-[11px] justify-start">
-                    <TiktokIcon className="w-4 h-4 text-[#f472b6] shrink-0" />
-                    <span className="truncate">@jordanduk</span>
-                  </a>
-                  <a href={CONTACT_INFO.facebook} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-slate py-2 px-2.5 text-[11px] justify-start col-span-2">
-                    <Facebook className="w-4 h-4 text-[#60a5fa] shrink-0" />
-                    <span className="truncate">Facebook · owoweb</span>
-                  </a>
+
+                <div className="bg-[#0b1126] border-2 border-[#2a3a6d] p-4 space-y-2.5">
+                  <div className="font-tech font-bold text-xs text-[#ffc470] uppercase">
+                    REDES PROFESIONALES Y CONTENIDO
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <a href={CONTACT_INFO.linkedin} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-slate py-2 px-2.5 text-[11px] justify-start">
+                      <Linkedin className="w-4 h-4 text-[#38bdf8] shrink-0" />
+                      <span className="truncate">LinkedIn</span>
+                    </a>
+                    <a href={CONTACT_INFO.github} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-slate py-2 px-2.5 text-[11px] justify-start">
+                      <Github className="w-4 h-4 text-[#fff7eb] shrink-0" />
+                      <span className="truncate">GitHub</span>
+                    </a>
+                    <a href={CONTACT_INFO.youtube} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-slate py-2 px-2.5 text-[11px] justify-start">
+                      <Youtube className="w-4 h-4 text-[#fb7185] shrink-0" />
+                      <span className="truncate">YouTube</span>
+                    </a>
+                    <a href={CONTACT_INFO.tiktok} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-slate py-2 px-2.5 text-[11px] justify-start">
+                      <TiktokIcon className="w-4 h-4 text-[#f472b6] shrink-0" />
+                      <span className="truncate">@jordanduk</span>
+                    </a>
+                    <a href={CONTACT_INFO.facebook} target="_blank" rel="noreferrer" className="pixel-btn pixel-btn-slate py-2 px-2.5 text-[11px] justify-start col-span-2">
+                      <Facebook className="w-4 h-4 text-[#60a5fa] shrink-0" />
+                      <span className="truncate">Facebook · owoweb</span>
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>

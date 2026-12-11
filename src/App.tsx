@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Mail,
   Volume2,
@@ -19,6 +19,7 @@ import {
   User,
   Send,
   ArrowLeft,
+  Minimize2,
 } from 'lucide-react';
 import { db } from './firebase';
 import { doc, getDoc, setDoc, updateDoc, onSnapshot, increment } from 'firebase/firestore';
@@ -54,6 +55,82 @@ export default function App() {
   const [visitCount, setVisitCount] = useState<number | null>(null);
   const [hpLevel, setHpLevel] = useState<number>(88);
   const [coffeeToast, setCoffeeToast] = useState<boolean>(false);
+  const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
+  const hasTriggeredFullscreenRef = useRef<boolean>(false);
+
+  // Sync browser Fullscreen API state (works when exiting via button, ESC, or mobile Back)
+  useEffect(() => {
+    type WebkitDoc = Document & {
+      webkitFullscreenElement?: Element | null;
+    };
+    const syncFullscreenState = () => {
+      const doc = document as WebkitDoc;
+      setIsFullscreen(Boolean(doc.fullscreenElement || doc.webkitFullscreenElement));
+    };
+
+    syncFullscreenState();
+    document.addEventListener('fullscreenchange', syncFullscreenState);
+    document.addEventListener('webkitfullscreenchange', syncFullscreenState);
+    return () => {
+      document.removeEventListener('fullscreenchange', syncFullscreenState);
+      document.removeEventListener('webkitfullscreenchange', syncFullscreenState);
+    };
+  }, []);
+
+  // Enter fullscreen cleanly ONLY on the very first click of the session
+  const handleFirstClickFullscreen = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (hasTriggeredFullscreenRef.current) return;
+
+    const target = e.target as HTMLElement | null;
+    // Never hijack clicks on external links (WhatsApp, GitHub, demos, mailto)
+    if (target?.closest('a')) return;
+
+    hasTriggeredFullscreenRef.current = true;
+
+    type WebkitDoc = Document & {
+      webkitFullscreenElement?: Element | null;
+    };
+    type WebkitEl = HTMLElement & {
+      webkitRequestFullscreen?: () => Promise<void> | void;
+    };
+
+    const doc = document as WebkitDoc;
+    if (doc.fullscreenElement || doc.webkitFullscreenElement) return;
+
+    const rootEl = document.documentElement as WebkitEl;
+    try {
+      const req = rootEl.requestFullscreen
+        ? rootEl.requestFullscreen()
+        : rootEl.webkitRequestFullscreen?.();
+      if (req && typeof (req as Promise<void>).catch === 'function') {
+        (req as Promise<void>).catch(() => {
+          // Silently ignore browsers/environments that restrict Fullscreen API (e.g. iOS Safari)
+        });
+      }
+    } catch {
+      // Silently ignore unsupported browsers
+    }
+  };
+
+  const handleExitFullscreen = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
+    playPixelBlip(sfxEnabled);
+
+    type WebkitDoc = Document & {
+      webkitExitFullscreen?: () => Promise<void> | void;
+    };
+    const doc = document as WebkitDoc;
+    try {
+      const res = doc.exitFullscreen
+        ? doc.exitFullscreen()
+        : doc.webkitExitFullscreen?.();
+      if (res && typeof (res as Promise<void>).catch === 'function') {
+        (res as Promise<void>).catch(() => {});
+      }
+    } catch {
+      // Ignore if already exited
+    }
+  };
 
   // Preserve real-time Firebase visitor counter
   useEffect(() => {
@@ -197,7 +274,10 @@ export default function App() {
   ];
 
   return (
-    <div className="h-[100dvh] w-screen flex flex-col bg-[#070b1a] text-[#fff7eb] overflow-hidden select-none">
+    <div
+      onClickCapture={handleFirstClickFullscreen}
+      className="h-[100dvh] w-screen flex flex-col bg-[#070b1a] text-[#fff7eb] overflow-hidden select-none"
+    >
       {/* ================================================================
           TOP 16-BIT HUD HEADER BAR (EXACT REFERENCE AESTHETIC)
           ================================================================ */}
@@ -239,8 +319,23 @@ export default function App() {
           </div>
         </div>
 
-        {/* Right: Sound Toggle + COTIZAR AHORA + Mail Icon */}
+        {/* Right: Exit Fullscreen (only while fullscreen) + Sound Toggle + COTIZAR AHORA + Mail Icon */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          {isFullscreen && (
+            <button
+              id="hud-exit-fullscreen-btn"
+              type="button"
+              onClick={handleExitFullscreen}
+              aria-label="Volver a pantalla normal"
+              title="Salir de pantalla completa"
+              className="pixel-btn pixel-btn-amber px-2 py-1 sm:px-3 sm:py-1.5 text-[10px] sm:text-xs"
+            >
+              <Minimize2 className="w-3.5 h-3.5 shrink-0" />
+              <span className="hidden sm:inline">PANTALLA NORMAL</span>
+              <span className="sm:hidden">NORMAL</span>
+            </button>
+          )}
+
           <button
             id="hud-sfx-btn"
             type="button"
